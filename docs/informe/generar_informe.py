@@ -1,0 +1,875 @@
+# -*- coding: utf-8 -*-
+"""
+Genera el informe de la Fase I de Senda (Programación Móvil) a partir de la
+plantilla Word de UIDE (portada, encabezado y pie se conservan).
+
+Uso:   python generar_informe.py
+Salida: GA_S5_FaseI_Grupo.docx  (editable; los datos pendientes salen resaltados en amarillo)
+
+Convenciones del texto:  **negrita**   __cursiva__   [[dato pendiente]] -> resaltado en amarillo
+Capturas: si existen en ../capturas/{maria|aurora|steven}_{carga|error|vacio|datos}.png se insertan solas.
+"""
+import copy
+import os
+import re
+
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_COLOR_INDEX
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PLANTILLA = os.path.join(AQUI, "plantilla_UIDE.docx")
+FIGURAS = os.path.join(AQUI, "..", "figuras")
+CAPTURAS = os.path.join(AQUI, "..", "capturas")
+SALIDA = os.path.join(AQUI, "GA_S5_FaseI_Grupo.docx")
+
+BURDEOS = RGBColor(0x99, 0x18, 0x44)  # color del logo de UIDE
+FUENTE = "Calibri"
+
+# ---- Datos que solo el equipo conoce: complétalos aquí o directamente en el Word ----
+GRUPO = None  # por ejemplo "3"
+REPO = "https://github.com/majojgg/SENDA"
+VIDEOS = {"María": None, "Aurora": None, "Steven": None}  # pega aquí los enlaces a los videos
+
+# ----------------------------------------------------------------------------------------
+doc = Document(PLANTILLA)
+cuenta = {"tabla": 0, "figura": 0}
+
+
+# ------------------------- utilidades de formato -------------------------
+def _fuente(run, size=None, bold=None, italic=None, color=None):
+    run.font.name = FUENTE
+    rpr = run._element.get_or_add_rPr()
+    rfonts = rpr.find(qn("w:rFonts"))
+    if rfonts is None:
+        rfonts = OxmlElement("w:rFonts")
+        rpr.append(rfonts)
+    for atributo in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+        rfonts.set(qn(atributo), FUENTE)
+    if size:
+        run.font.size = Pt(size)
+    if bold is not None:
+        run.bold = bold
+    if italic is not None:
+        run.italic = italic
+    if color is not None:
+        run.font.color.rgb = color
+
+
+MARCAS = re.compile(r"(\*\*.+?\*\*|\[\[.+?\]\]|__.+?__)")
+
+
+def runs(par, texto, size=11, bold=None, italic=None, color=None):
+    for parte in MARCAS.split(texto):
+        if not parte:
+            continue
+        if parte.startswith("**"):
+            r = par.add_run(parte[2:-2])
+            _fuente(r, size, True, italic, color)
+        elif parte.startswith("[["):
+            r = par.add_run("[" + parte[2:-2] + "]")
+            _fuente(r, size, bold, italic, color)
+            r.font.highlight_color = WD_COLOR_INDEX.YELLOW
+        elif parte.startswith("__"):
+            r = par.add_run(parte[2:-2])
+            _fuente(r, size, bold, True, color)
+        else:
+            r = par.add_run(parte)
+            _fuente(r, size, bold, italic, color)
+
+
+def _formato(par, antes=0, despues=6, alinear=None, interlineado=1.15, sangria=None, primera=None, sigue=False):
+    pf = par.paragraph_format
+    pf.space_before = Pt(antes)
+    pf.space_after = Pt(despues)
+    pf.line_spacing = interlineado
+    if alinear is not None:
+        par.alignment = alinear
+    # El estilo Normal de la plantilla trae ~3,2 cm de sangría: se fija en 0 salvo que se pida otra.
+    pf.left_indent = Cm(sangria or 0)
+    pf.first_line_indent = Cm(primera or 0)
+    pf.right_indent = Cm(0)
+    pf.keep_with_next = sigue
+
+
+def P(texto, **kw):
+    par = doc.add_paragraph()
+    _formato(par, alinear=kw.pop("alinear", WD_ALIGN_PARAGRAPH.JUSTIFY), **{k: v for k, v in kw.items() if k in ("antes", "despues", "sigue")})
+    runs(par, texto, size=kw.get("size", 11))
+    return par
+
+
+def H1(texto):
+    par = doc.add_paragraph()
+    try:
+        par.style = doc.styles["Heading 1"]
+    except KeyError:
+        pass
+    _formato(par, antes=14, despues=6, alinear=WD_ALIGN_PARAGRAPH.LEFT, sigue=True)
+    runs(par, texto, size=15, bold=True, color=BURDEOS)
+    return par
+
+
+def H2(texto):
+    par = doc.add_paragraph()
+    try:
+        par.style = doc.styles["Heading 2"]
+    except KeyError:
+        pass
+    _formato(par, antes=8, despues=4, alinear=WD_ALIGN_PARAGRAPH.LEFT, sigue=True)
+    runs(par, texto, size=12, bold=True, color=RGBColor(0x33, 0x33, 0x33))
+    return par
+
+
+def VINETAS(items, size=11):
+    for texto in items:
+        par = doc.add_paragraph()
+        _formato(par, despues=3, alinear=WD_ALIGN_PARAGRAPH.JUSTIFY, sangria=0.9, primera=-0.5)
+        runs(par, "•  " + texto, size=size)
+
+
+def SALTO_PAGINA():
+    par = doc.add_paragraph()
+    par.add_run().add_break(WD_BREAK.PAGE)
+    _formato(par, despues=0)
+
+
+def _sombrear(celda, hex_color):
+    tcpr = celda._tc.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), hex_color)
+    tcpr.append(shd)
+
+
+def _antes_de_look(tblpr, elemento):
+    look = tblpr.find(qn("w:tblLook"))
+    if look is not None:
+        look.addprevious(elemento)
+    else:
+        tblpr.append(elemento)
+
+
+def _bordes(tabla, color="BFBFBF"):
+    tblpr = tabla._tbl.tblPr
+    bordes = OxmlElement("w:tblBorders")
+    for lado in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        b = OxmlElement(f"w:{lado}")
+        b.set(qn("w:val"), "single")
+        b.set(qn("w:sz"), "4")
+        b.set(qn("w:space"), "0")
+        b.set(qn("w:color"), color)
+        bordes.append(b)
+    _antes_de_look(tblpr, bordes)
+    margenes = OxmlElement("w:tblCellMar")
+    for lado, valor in (("top", 40), ("left", 80), ("bottom", 40), ("right", 80)):
+        m = OxmlElement(f"w:{lado}")
+        m.set(qn("w:w"), str(valor))
+        m.set(qn("w:type"), "dxa")
+        margenes.append(m)
+    _antes_de_look(tblpr, margenes)
+
+
+def _llenar_celda(celda, texto, size=9.5, bold=None, color=None):
+    primera = True
+    for linea in str(texto).split("\n"):
+        par = celda.paragraphs[0] if primera else celda.add_paragraph()
+        primera = False
+        _formato(par, despues=1, alinear=WD_ALIGN_PARAGRAPH.LEFT, interlineado=1.0)
+        if linea.startswith("• "):
+            par.paragraph_format.left_indent = Cm(0.35)
+            par.paragraph_format.first_line_indent = Cm(-0.35)
+        runs(par, linea, size=size, bold=bold, color=color)
+
+
+def LEYENDA(clase, titulo):
+    cuenta[clase] += 1
+    etiqueta = "Tabla" if clase == "tabla" else "Figura"
+    a = doc.add_paragraph()
+    _formato(a, antes=6, despues=0, alinear=WD_ALIGN_PARAGRAPH.LEFT, sigue=True)
+    runs(a, f"{etiqueta} {cuenta[clase]}", size=11, bold=True)
+    b = doc.add_paragraph()
+    _formato(b, despues=4, alinear=WD_ALIGN_PARAGRAPH.LEFT, sigue=True)
+    runs(b, titulo, size=11, italic=True)
+
+
+def NOTA(texto):
+    par = doc.add_paragraph()
+    _formato(par, antes=3, despues=8, alinear=WD_ALIGN_PARAGRAPH.LEFT, interlineado=1.0)
+    runs(par, "__Nota.__ " + texto, size=9)
+
+
+def TABLA(titulo, encabezados, filas, anchos, size=9.5, nota=None):
+    LEYENDA("tabla", titulo)
+    t = doc.add_table(rows=1, cols=len(encabezados))
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+    _bordes(t)
+    for i, e in enumerate(encabezados):
+        c = t.rows[0].cells[i]
+        _sombrear(c, "991844")
+        _llenar_celda(c, e, size=size, bold=True, color=RGBColor(0xFF, 0xFF, 0xFF))
+    trpr = t.rows[0]._tr.get_or_add_trPr()
+    rep = OxmlElement("w:tblHeader")
+    trpr.append(rep)
+    for fila in filas:
+        celdas = t.add_row().cells
+        for i, v in enumerate(fila):
+            if callable(v):
+                v(celdas[i])
+            else:
+                _llenar_celda(celdas[i], v, size=size)
+        trpr = t.rows[-1]._tr.get_or_add_trPr()
+        trpr.append(OxmlElement("w:cantSplit"))
+    for fila in t.rows:
+        for i, ancho in enumerate(anchos):
+            fila.cells[i].width = Cm(ancho)
+    tblpr = t._tbl.tblPr
+    tblw = tblpr.find(qn("w:tblW"))
+    if tblw is None:
+        tblw = OxmlElement("w:tblW")
+        tblpr.append(tblw)
+    tblw.set(qn("w:type"), "dxa")
+    tblw.set(qn("w:w"), str(int(sum(anchos) * 567)))
+    for gc, ancho in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), anchos):
+        gc.set(qn("w:w"), str(int(ancho * 567)))
+    if nota:
+        NOTA(nota)
+    else:
+        sp = doc.add_paragraph()
+        _formato(sp, despues=4)
+    return t
+
+
+def FIGURA(titulo, archivo, ancho_cm, nota):
+    LEYENDA("figura", titulo)
+    par = doc.add_paragraph()
+    _formato(par, despues=2, alinear=WD_ALIGN_PARAGRAPH.CENTER, interlineado=1.0)
+    par.add_run().add_picture(os.path.join(FIGURAS, archivo), width=Cm(ancho_cm))
+    NOTA(nota)
+
+
+# ------------------------- portada (se conserva la del modelo) -------------------------
+cuerpo = doc.element.body
+parrafos = list(doc.paragraphs)
+
+
+def poner_texto(par, texto):
+    for r in par.runs[1:]:
+        r._element.getparent().remove(r._element)
+    par.runs[0].text = texto
+
+
+def insertar_despues(par, texto, size=12, bold=False, resaltar=False):
+    nuevo = copy.deepcopy(par._p)
+    for hijo in list(nuevo):
+        if hijo.tag != qn("w:pPr"):
+            nuevo.remove(hijo)
+    par._p.addnext(nuevo)
+    from docx.text.paragraph import Paragraph
+
+    np_ = Paragraph(nuevo, par._parent)
+    np_.add_run()
+    np_.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    np_.runs[0].text = texto
+    np_.runs[0].font.size = Pt(size)
+    np_.runs[0].bold = bold
+    if resaltar:
+        np_.runs[0].font.highlight_color = WD_COLOR_INDEX.YELLOW
+    return np_
+
+
+TITULO = "Senda: orientación vocacional con inteligencia artificial y minería de datos para jóvenes de Catacocha"
+poner_texto(parrafos[4], TITULO)  # el tema principal, en negritas
+poner_texto(parrafos[26], "26 de Noviembre de 2026")
+poner_texto(parrafos[11], "María Guanca – Líder de la app")
+poner_texto(parrafos[12], "Aurora Zhuma – Líder de IA y datos; relación con el cliente")
+poner_texto(parrafos[13], "Steven Chininin – Líder de backend y seguridad; Scrum Master")
+
+# Datos que pide la actividad en la portada, con el mismo estilo del modelo
+x = insertar_despues(parrafos[4], "Proyecto integrador – Fase I", size=12)
+x = insertar_despues(x, "Cliente: Unidad Educativa Paltas (Catacocha) – Departamento de Consejería Estudiantil (DECE)", size=11)
+if GRUPO:
+    x = insertar_despues(x, f"Grupo {GRUPO}", size=11)
+else:
+    x = insertar_despues(x, "Grupo [N.º de grupo]", size=11, resaltar=True)
+y = insertar_despues(
+    parrafos[8],
+    "Materias que integra el proyecto: Programación Móvil · Minería de Datos · Inteligencia Artificial · "
+    "Estructura de Datos · Ingeniería de Software · Gestión y Seguridad en Redes",
+    size=10,
+)
+
+# Quitar algunos párrafos vacíos para que la portada siga cabiendo en una página
+for i in (0, 1, 2, 5, 6, 10, 15, 19, 24):
+    el = parrafos[i]._p
+    el.getparent().remove(el)
+
+# Quitar el contenido del informe anterior (desde el párrafo 28 en adelante) y empezar página nueva
+for par in parrafos[28:]:
+    el = par._p
+    if el.getparent() is not None:
+        el.getparent().remove(el)
+for tbl in list(doc.tables):
+    tbl._tbl.getparent().remove(tbl._tbl)
+
+seccion = doc.sections[0]
+seccion.left_margin = Cm(2.5)
+seccion.right_margin = Cm(2.5)
+seccion.top_margin = Cm(4.3)
+SALTO_PAGINA()
+
+# ------------------------- 1. Resumen -------------------------
+RESUMEN = (
+    "Senda es una aplicación Android, hecha en Flutter, que ayuda a los estudiantes de segundo y tercero de "
+    "bachillerato de la Unidad Educativa Paltas (Catacocha, Loja) a elegir carrera. En cinco sesiones, un tutor "
+    "conversacional llamado Brote (API de Claude, llamada desde nuestro backend) les pregunta por sus gustos, "
+    "materias, metas, valores y posibilidades reales de estudiar. Con esas respuestas, un modelo Random Forest, "
+    "que se entrenará con 145 828 respuestas reales al test RIASEC, estima su perfil vocacional y un motor de "
+    "similitud de coseno recomienda tres carreras con su porcentaje de afinidad. Luego la app muestra dónde "
+    "estudiarlas: instituciones cercanas, con modalidad, costo y distancia en bus. Si el estudiante escribe "
+    "frases de tristeza o ansiedad, lo deriva al DECE."
+)
+ESTADO = (
+    "**Estado actual (semana 5):** el problema, los datos y el plan de minería de datos están definidos y la "
+    "arquitectura en Firebase está diseñada. Cada integrante construyó una pantalla en Flutter que funciona en "
+    "el teléfono con una API simulada y con sus estados de carga, error y vacío; aún no están conectadas entre sí."
+)
+palabras = len((RESUMEN + " " + ESTADO.replace("**", "")).split())
+assert palabras <= 200, f"El resumen tiene {palabras} palabras (máximo 200)"
+print("Palabras del resumen:", palabras)
+
+H1("1. Resumen")
+P(RESUMEN)
+P(ESTADO)
+
+# ------------------------- 2. Cliente y problema -------------------------
+H1("2. Cliente y problema")
+H2("2.1 Quién es el cliente")
+P(
+    "El cliente es la **Unidad Educativa Paltas**, institución fiscal de Catacocha (cabecera del cantón Paltas, "
+    "provincia de Loja), con código AMIE 11H01150, Educación General Básica y Bachillerato, 929 estudiantes y "
+    "56 docentes (Escuelas Ecuador, 2026). Funciona en Ventura Encalada y avenida Panamericana; su teléfono "
+    "publicado es 07 268 3040 y su correo institucional, uepaltas@gmail.com. El rector, según una publicación "
+    "institucional del 14 de enero de 2026, es el Lcdo. Luis Alberto González Pardo (Unidad Educativa Paltas, 2026); "
+    "el rectorado autoriza el piloto."
+)
+P(
+    "El área con la que trabajamos es el **DECE** (Departamento de Consejería Estudiantil), responsable de la "
+    "orientación vocacional. Persona de contacto: [[nombre completo y cargo; confirmar con el DECE]]. Documentos "
+    "institucionales de 2024 mencionan a personal del DECE, pero no encontramos evidencia pública de quién lo "
+    "dirige hoy, por eso lo confirmamos directamente con el plantel."
+)
+
+H2("2.2 Qué problema tiene y cómo lo resuelve hoy")
+P(
+    "El proceso que queremos mejorar es la **orientación para elegir carrera** de los estudiantes de tercero de "
+    "bachillerato, unos [[n.º]] por año lectivo."
+)
+P(
+    "**Cómo debe funcionar un DECE.** El modelo oficial del Ministerio de Educación contempla entrevistas "
+    "individuales en un espacio privado, charlas y talleres grupales, atención a las familias y coordinación con "
+    "docentes y tutores. Ante una necesidad, el procedimiento es: identificar la situación, escuchar al "
+    "estudiante, entrevistar y recopilar información, valorar, elaborar un plan de intervención, aplicarlo y "
+    "hacer seguimiento (Ministerio de Educación del Ecuador, 2023). La intervención individual no tiene una "
+    "duración fija: depende del caso y puede requerir varias entrevistas durante semanas o meses."
+)
+P(
+    "**Cómo lo hace el plantel hoy.** Hay evidencia documental de que la U. E. Paltas tiene oficina del DECE, "
+    "que atiende a estudiantes en entrevista individual y que el DECE participa en las juntas de curso con un "
+    "«Informe del DECE» (convocatoria del 11 de septiembre de 2024). Un informe de rendición de cuentas del "
+    "Ministerio de 2020 registraba tres profesionales DECE para el plantel; es un dato histórico que no "
+    "atribuimos al equipo actual. Todavía no está confirmado cuántos profesionales tiene hoy, si usan Excel, "
+    "grupos de WhatsApp o charlas de universidades, ni cuánto dura el proceso: [[completar con lo que responda el "
+    "DECE: n.º de profesionales, instrumentos, tiempo de atención por estudiante y duración del proceso]]."
+)
+P("**Qué sale mal:**", despues=2)
+VINETAS(
+    [
+        "**No hay tiempo para cada estudiante.** La norma fija un profesional del DECE por cada 450 estudiantes, "
+        "pero se llegó a uno por cada 1300 (Beltrán, 2023). Aun después de las contrataciones de 2024 y 2025, solo "
+        "el 54,4 % de las instituciones fiscales tiene acompañamiento del DECE (El Diario, 2025).",
+        "**El resultado es genérico.** Los tests dan un tipo de personalidad, pero no explican por qué ni lo "
+        "relacionan con la oferta académica real de la zona.",
+        "**No se considera el dinero ni la distancia.** Loja está a unos 85 km (1 h 50 min en bus, de USD 3 a 11 "
+        "por trayecto; Rome2Rio, 2026). Una mala elección implica perder matrícula, transporte y vivienda.",
+        "**Consecuencia medible:** en 2023 el 20,46 % de los universitarios del país abandonó su carrera "
+        "(Teleamazonas, 2023), y los especialistas lo relacionan con elegir carreras que no coinciden con los "
+        "propios intereses (Cornejo Espinoza, 2025).",
+    ]
+)
+
+H2("2.3 Evidencia del contacto con el cliente")
+TABLA(
+    "Evidencia y registro del contacto con el cliente",
+    ["Campo", "Detalle"],
+    [
+        [
+            "Fuentes públicas revisadas",
+            "• Código AMIE, sostenimiento fiscal y datos de contacto de la U. E. Paltas.\n"
+            "• Publicación institucional del 14/01/2026 (rector).\n"
+            "• Convocatoria a junta de curso del 11/09/2024, con punto «Informe del DECE».\n"
+            "• Modelo de gestión del DECE (Ministerio de Educación, 2023).\n"
+            "• Informe de rendición de cuentas 2020, distrito 11D03.",
+        ],
+        ["Fecha y lugar de la reunión", "[[dd/mm/2026, presencial en la U. E. Paltas o virtual]]"],
+        ["Participantes", "[[nombres y cargos del DECE / rectorado]]; por Senda: [[integrantes]]"],
+        [
+            "Preguntas realizadas",
+            "1. ¿Cómo orientan hoy a los estudiantes de tercero para elegir carrera?\n"
+            "2. ¿Cuántos profesionales tiene el DECE y cuántos estudiantes atiende cada uno?\n"
+            "3. ¿Qué instrumentos usan (tests, fichas, Excel) y cuánto tiempo toma el proceso?\n"
+            "4. ¿Saben a qué carreras e instituciones fueron los bachilleres del año pasado?\n"
+            "5. ¿Qué dificultades económicas o de distancia mencionan las familias?\n"
+            "6. ¿Qué frases o situaciones deberían activar una derivación al DECE?\n"
+            "[[ajustar a las preguntas que realmente hicieron]]",
+        ],
+        ["Hallazgos principales", "[[3 o 4 respuestas concretas del cliente, con cifras si las dieron]]"],
+        ["Datos o documentos entregados", "[[p. ej. formato del test actual, n.º de bachilleres por año, lista de destinos universitarios]]"],
+        [
+            "Pendiente de confirmar con el plantel",
+            "• Quién es hoy el responsable del DECE y su título profesional.\n"
+            "• Cuántos profesionales conforman el departamento.\n"
+            "• Cómo se enteran de que un estudiante necesita ayuda (estudiante, docentes, padres u observación).\n"
+            "• Si hacen charlas, talleres, entrevistas individuales o actividades con universidades.\n"
+            "• Cada cuánto hacen el seguimiento y cuándo cierran un caso.",
+        ],
+        ["Fotos del proceso actual", "Anexo A [[insertar fotos del test en papel, la oficina del DECE o la reunión]]"],
+    ],
+    [4.2, 11.8],
+)
+
+# ------------------------- 3. Usuarios -------------------------
+H1("3. Usuarios")
+TABLA(
+    "Tipos de usuario de Senda",
+    ["Usuario", "Quién es", "Qué hace en la app"],
+    [
+        ["Estudiante", "Joven de 16 a 19 años de 2.º o 3.º de bachillerato",
+         "Se registra, completa las cinco sesiones con el tutor y los mini retos, ve su radar RIASEC, su top 3 de carreras y dónde estudiarlas, y puede borrar sus datos."],
+        ["Representante legal", "Padre, madre o tutor del menor de 18 años",
+         "Autoriza el uso de la app desde un enlace de consentimiento y revisa con el estudiante los costos del módulo «¿Dónde estudiar?»."],
+        ["Orientador del DECE", "Profesional del DECE de la U. E. Paltas",
+         "Entra con rol de orientador, ve los perfiles de los estudiantes que dieron permiso y recibe las alertas de apoyo."],
+        ["Administrador", "Integrante del equipo Senda",
+         "Carga y actualiza cada semestre el catálogo de instituciones y carreras (D4) y la lista de frases de riesgo validada con el DECE."],
+    ],
+    [3.2, 4.6, 8.2],
+)
+
+# ------------------------- 4. Objetivos -------------------------
+H1("4. Objetivos")
+P(
+    "**Objetivo general.** Desarrollar una aplicación móvil en Flutter que, mediante sesiones con un tutor de "
+    "inteligencia artificial y modelos de minería de datos, ayude a los estudiantes de bachillerato de la Unidad "
+    "Educativa Paltas a construir su perfil vocacional y a elegir una carrera que puedan costear y alcanzar."
+)
+P("**Objetivos específicos** (comprobables en la semana 16):", despues=3)
+VINETAS(
+    [
+        "**OE1.** Implementar las cinco sesiones con el tutor, con su perfil RIASEC en radar y el top 3 de carreras, en una app Android publicada en prueba interna de Google Play y demostrada en el teléfono.",
+        "**OE2.** Entrenar un modelo Random Forest que estime el perfil RIASEC dominante con un F1 macro mayor a 0,80 en validación cruzada de 5 particiones, consumido por la app a través de la API de Senda.",
+        "**OE3.** Ofrecer el módulo «¿Dónde estudiar?» con al menos 20 ofertas verificadas de instituciones de Paltas, Loja y la región, cada una con costo, modalidad, distancia, fuente y fecha de consulta.",
+        "**OE4.** Validar la app con al menos 20 estudiantes de la U. E. Paltas y lograr que al menos el 70 % considere útil la recomendación en una encuesta de utilidad, con el 100 % de las frases de riesgo de prueba detectadas por la alerta.",
+    ]
+)
+
+# ------------------------- 5. Alcance -------------------------
+H1("5. Alcance")
+P(
+    "Las funciones principales se expresan como historias de usuario. Cada una tiene criterios de aceptación que "
+    "usaremos como pruebas al cierre de cada sprint."
+)
+TABLA(
+    "Historias de usuario y criterios de aceptación",
+    ["ID", "Historia de usuario", "Criterios de aceptación"],
+    [
+        ["HU1", "Como **estudiante** quiero registrarme y dar mi consentimiento (y el de mi representante si soy menor) para usar la app de forma segura.",
+         "• Registro con correo en Firebase Authentication.\n• Si la edad es menor a 18, la cuenta queda pendiente hasta que el representante acepte el consentimiento.\n• En Firestore se guarda un código de usuario, nunca el nombre junto a las respuestas."],
+        ["HU2", "Como **estudiante** quiero conversar con el tutor en cinco sesiones para que conozca mis gustos, metas y posibilidades.",
+         "• Se muestran las 5 sesiones con su estado (pendiente, en curso, terminada).\n• El tutor responde en menos de 5 s o muestra un estado de error con «Reintentar».\n• El avance se conserva si cierro la app.\n• La app avisa que se conversa con una IA."],
+        ["HU3", "Como **estudiante** quiero ver mi perfil RIASEC y mis tres carreras recomendadas con su porcentaje de afinidad para entender qué me conviene.",
+         "• Radar con los 6 puntajes, visible desde la primera sesión.\n• Top 3 ordenado por afinidad (0–100 %) con una explicación en lenguaje sencillo.\n• Se presenta como orientación, no como decisión (LOPDP, art. 21)."],
+        ["HU4", "Como **estudiante y su familia** queremos ver dónde estudiar cada carrera, con costo y distancia, para planificar un presupuesto real.",
+         "• Lista de instituciones ordenada por distancia desde Catacocha.\n• Muestra tipo, modalidad, costo por semestre y costo estimado (costo × semestres).\n• Filtros por presupuesto, pública/particular y modalidad.\n• Las ofertas sin costo publicado aparecen como «consultar»."],
+        ["HU5", "Como **orientador del DECE** quiero recibir alertas y ver los perfiles de quienes me dieron permiso para acompañar a tiempo a los estudiantes.",
+         "• Una frase de riesgo genera una alerta visible en el panel del orientador.\n• El orientador solo ve perfiles con «compartir con DECE» activado.\n• El orientador puede marcar la alerta como atendida."],
+    ],
+    [1.3, 6.2, 8.5],
+)
+P(
+    "**Fuera del alcance de este semestre:** diagnóstico psicológico de cualquier tipo; versión para iPhone; "
+    "publicación abierta en Google Play (se llega a la prueba interna); instituciones fuera de la provincia de "
+    "Loja y ciudades vecinas; trámites de inscripción, pagos o becas dentro de la app; panel web completo con "
+    "reportes (solo un panel básico dentro de la app); chat entre estudiantes u orientadores; notificaciones a "
+    "los representantes. Cualquier pedido nuevo del cliente se registra en el backlog para una fase posterior."
+)
+
+# ------------------------- 6. Datos y modelo de IA -------------------------
+H1("6. Datos y modelo de IA")
+H2("6.1 Para qué sirve el modelo")
+P(
+    "Senda usa tres modelos. Un **Random Forest** clasifica el perfil RIASEC dominante (R, I, A, S, E o C) a "
+    "partir de respuestas parciales, para que el radar avance desde la primera sesión. Un **recomendador por "
+    "similitud de coseno** calcula la afinidad entre el estudiante y cada carrera y filtra por presupuesto y "
+    "modalidad. Un **clasificador de texto** (TF-IDF con regresión logística) extrae señales vocacionales de las "
+    "respuestas abiertas y detecta frases de riesgo. El tutor conversacional (Claude) formula las preguntas y "
+    "explica las recomendaciones, pero no calcula el perfil."
+)
+P(
+    "**Por qué no basta un if.** El perfil depende de 48 respuestas que se combinan entre sí; una persona puede "
+    "puntuar alto en tres tipos a la vez y las respuestas llegan incompletas. Una regla fija («si R > 4 entonces "
+    "Agronomía») no maneja esas combinaciones ni aprende de datos reales. El modelo aprende los patrones de "
+    "145 828 personas y compara al estudiante con unas 900 ocupaciones, algo inviable de escribir a mano. Para el "
+    "texto libre ocurre lo mismo: los estudiantes expresan lo mismo de muchas maneras."
+)
+H2("6.2 Datos")
+TABLA(
+    "Fuentes de datos, volumen y legalidad",
+    ["ID", "Fuente", "Registros y campos", "Autorización y anonimización"],
+    [
+        ["D1", "Respuestas al test RIASEC (Open-Source Psychometrics Project)", "145 828 tests; 48 ítems Likert 1–5, edad, educación, carrera", "Datos anónimos publicados para investigación; se descartan variables sensibles (religión, voto, orientación)"],
+        ["D2", "O*NET 30.3 Career Interest Types (Departamento de Trabajo de EE. UU.)", "8307 filas, ~900 ocupaciones con 6 puntajes", "CC BY 4.0"],
+        ["D3", "Oferta académica SENESCYT (datosabiertos.gob.ec)", "Carreras vigentes; se filtra la provincia de Loja", "CC BY 4.0"],
+        ["D4", "Instituciones cercanas a Catacocha (dataset propio)", "Decenas de ofertas; 20 variables (costo, modalidad, distancia, RIASEC, fuente y fecha)", "Información pública de sitios oficiales, con URL y fecha"],
+        ["D5", "Respuestas en Senda de estudiantes de la U. E. Paltas", "20 conversaciones de prueba al inicio; crece con cada usuario", "Consentimiento del estudiante y del representante (LOPDP); código en lugar de nombre; el backend borra nombres, teléfonos y correos antes de guardar o enviar a la IA"],
+    ],
+    [1.1, 4.4, 4.9, 5.6],
+)
+P(
+    "**Datos pendientes.** D1, D2 y D3 ya están descargados. D4 se completa en la semana 6. Las respuestas reales "
+    "de D5 se piden al rectorado y al DECE de la U. E. Paltas con el formulario de consentimiento; esperamos las "
+    "primeras en la semana 11. Mientras tanto, el desarrollo se hace con 20 conversaciones ficticias."
+)
+H2("6.3 Entrenamiento")
+P(
+    "Se entrena en **Google Colab** con Python, pandas y scikit-learn, siguiendo las fases de KDD: selección, "
+    "limpieza (respuestas al azar detectadas con la lista VCL, respuestas planas, duplicados), transformación a 6 "
+    "puntajes normalizados y modelado. El cuaderno de análisis exploratorio y preprocesamiento de D1 ya está hecho "
+    "y se versiona en la carpeta modelo/ del repositorio. **Métricas de éxito:** F1 macro mayor a 0,80 para el "
+    "Random Forest (validación cruzada de 5 particiones); coeficiente de silueta mayor a 0,25 para K-means; "
+    "carrera real dentro del top 3 en al menos el 40 % de una muestra de D1; recall del 100 % sobre 20 frases de "
+    "riesgo de prueba. Son metas planificadas: todavía no son resultados."
+)
+H2("6.4 Consumo desde la app")
+P(
+    "El modelo corre **detrás de una API**: el Random Forest se exporta a .pkl y los perfiles de carreras a JSON. "
+    "Una Cloud Function en Python los carga y devuelve a la app el perfil y el top 3 en JSON. Elegimos la API y "
+    "no TensorFlow Lite porque un Random Forest de scikit-learn no se convierte de forma directa a TFLite y porque "
+    "el catálogo de carreras y costos cambia cada semestre sin que haya que publicar una versión nueva. Lo único "
+    "que corre en el teléfono es el modo sin IA: con los mini retos, la app calcula los 6 puntajes y la similitud "
+    "de coseno contra un JSON de carreras guardado en caché, para que funcione con mala conexión (frecuente en la "
+    "zona rural)."
+)
+
+# ------------------------- 7. Arquitectura -------------------------
+H1("7. Arquitectura e infraestructura")
+FIGURA(
+    "Arquitectura de Senda y datos que viajan entre componentes",
+    "figura1_arquitectura.png",
+    16.0,
+    "Elaboración propia. La app nunca llama directamente a la API de Claude: la clave y la anonimización están en el backend.",
+)
+P(
+    "**Backend.** Usamos Firebase: Authentication para las cuentas y Cloud Functions en Python como API propia de "
+    "Senda, con los endpoints /chat (siguiente pregunta del tutor), /perfil (perfil y top 3) y /ofertas "
+    "(instituciones filtradas). Las Functions guardan la clave de Claude, anonimizan el texto y aplican el filtro "
+    "de presupuesto."
+)
+P(
+    "**Base de datos.** Cloud Firestore con cinco colecciones principales (Figura 2): usuarios, sesiones (con la "
+    "subcolección mensajes), perfiles, ofertas y alertas."
+)
+FIGURA(
+    "Modelo entidad-relación de las colecciones de Firestore",
+    "figura2_entidad_relacion.png",
+    14.5,
+    "Elaboración propia. En Firestore las relaciones se implementan guardando el código de usuario o el id de oferta como referencia.",
+)
+P(
+    "**Despliegue.** Hoy no hay backend desplegado: las pantallas consumen una API simulada dentro de la app y el "
+    "backend se desarrollará en local con Firebase Emulator Suite. En la semana 9 se despliega en Firebase en la "
+    "nube (plan Blaze, que tiene una cuota gratuita y es obligatorio para que las Functions llamen a APIs "
+    "externas), antes de la Fase II."
+)
+P(
+    "**Modelo de IA.** Se entrena con D1, D2 y D4 en Colab y se valida con D5. La app lo consume a través de la "
+    "API de Senda (detalle en la sección 6)."
+)
+P(
+    "**Reparto.** María Guanca: app Flutter y consumo de la API. Steven Chininin: Cloud Functions, Firestore, "
+    "reglas de seguridad y despliegue. Aurora Zhuma: modelos en Colab, prompts del tutor, datasets D4 y D5."
+)
+P(
+    "**Por qué.** Firebase no necesita administrar servidores, tiene cuota gratuita y su SDK para Flutter es "
+    "oficial. Python en las Functions permite cargar directamente los modelos de scikit-learn que entrenamos en "
+    "Minería de Datos. Usamos Claude y no Gemini porque los términos de Gemini prohíben su uso en aplicaciones "
+    "dirigidas a menores de 18 años (Google, 2024), mientras que Anthropic lo permite con salvaguardas "
+    "(Anthropic, 2026)."
+)
+
+# ------------------------- 8. Diseño de la app -------------------------
+H1("8. Diseño de la app")
+FIGURA(
+    "Mapa de navegación de Senda",
+    "figura3_mapa_navegacion.png",
+    9.5,
+    "Elaboración propia. Las pantallas marcadas con ★ son las que construye cada integrante en la Fase I.",
+)
+P(
+    "Para la Fase I cada integrante construyó una pantalla independiente en Flutter (carpeta app/lib/screens). "
+    "Mientras el backend se termina, las tres consumen una **API simulada**: llaman con el paquete http a rutas "
+    "REST reales (GET /perfil/{codigo}, GET /chat/historial, POST /chat y GET /ofertas) y un MockClient responde "
+    "con archivos JSON de app/assets/api, con retardo artificial. En cada pantalla, el ícono del frasco cambia el "
+    "modo de la API (con datos, carga lenta, error de conexión y sin datos) y así se muestran los cuatro estados "
+    "en el teléfono. Cuando exista el backend en Firebase solo cambian el cliente y la URL base "
+    "(app/lib/services). Los datos de las pantallas de María y Aurora son de ejemplo del prototipo; los de Steven "
+    "son ofertas tomadas del dataset D4, consultadas en noviembre de 2026."
+)
+TABLA(
+    "Pantalla de cada integrante",
+    ["Integrante", "Pantalla y widgets", "API que consume", "Estados"],
+    [
+        ["María Guanca",
+         "**Mis carreras (top 3):** ListView de Cards con nombre, % de afinidad (LinearProgressIndicator) y explicación de Brote; radar RIASEC con fl_chart; RefreshIndicator",
+         "GET /perfil/{codigo} (simulada): JSON con 6 puntajes y top 3",
+         "Carga: CircularProgressIndicator\nError: mensaje + «Reintentar»\nVacío: «Completa tu primera sesión»\nCon datos"],
+        ["Aurora Zhuma",
+         "**Sesión con el tutor:** chat con ListView de burbujas, TextField, botón enviar, respuestas rápidas, indicador «Brote está escribiendo…» y mascota",
+         "GET /chat/historial y POST /chat (simuladas): historial y siguiente pregunta del tutor",
+         "Carga: indicador de escritura\nError: burbuja con «Reintentar»\nVacío: saludo inicial\nCon datos"],
+        ["Steven Chininin",
+         "**¿Dónde estudiar?:** ListView de instituciones, DropdownButton de carrera, Slider de presupuesto y FilterChips (tipo y modalidad); costo por semestre, costo de la carrera y distancia",
+         "GET /ofertas?carrera=…&presupuesto=…&tipo=…&modalidad=… (simulada con datos de D4)",
+         "Carga: esqueleto (shimmer)\nError: «Sin conexión» + reintentar\nVacío: «No hay ofertas con ese presupuesto»\nCon datos"],
+    ],
+    [2.4, 5.6, 4.0, 4.0],
+)
+
+
+def celda_captura(persona, estado, ancho=2.65):
+    def f(celda):
+        ruta = None
+        for ext in ("png", "jpg", "jpeg"):
+            c = os.path.join(CAPTURAS, f"{persona.lower()}_{estado}.{ext}")
+            if os.path.exists(c):
+                ruta = c
+                break
+        par = celda.paragraphs[0]
+        _formato(par, despues=0, alinear=WD_ALIGN_PARAGRAPH.CENTER, interlineado=1.0)
+        if ruta:
+            par.add_run().add_picture(ruta, width=Cm(ancho))
+        else:
+            runs(par, "[[captura]]", size=9)
+
+    return f
+
+
+def celda_video(persona):
+    def f(celda):
+        par = celda.paragraphs[0]
+        _formato(par, despues=0, alinear=WD_ALIGN_PARAGRAPH.CENTER, interlineado=1.0)
+        enlace = VIDEOS.get(persona)
+        runs(par, enlace if enlace else "[[enlace]]", size=8.5)
+
+    return f
+
+
+P(
+    "Las capturas se toman en el teléfono con la app en ejecución, una por estado, y el video muestra a cada "
+    "integrante usando su pantalla y cambiando de modo para recorrer los cuatro estados.",
+    despues=2,
+)
+filas = []
+for persona in ("María", "Aurora", "Steven"):
+    filas.append(
+        [persona]
+        + [celda_captura(persona, e) for e in ("carga", "error", "vacio", "datos")]
+        + [celda_video(persona)]
+    )
+TABLA(
+    "Capturas y videos de las pantallas",
+    ["Integrante", "Carga", "Error", "Vacío", "Con datos", "Video"],
+    filas,
+    [2.0, 2.85, 2.85, 2.85, 2.85, 2.6],
+)
+
+# ------------------------- 9. Integración con las materias -------------------------
+H1("9. Integración con las materias del semestre")
+TABLA(
+    "Aporte de cada materia al proyecto",
+    ["Materia", "Qué ya aprendieron ahí", "Qué parte del proyecto sale de eso", "Evidencia", "Responsable"],
+    [
+        ["Programación Móvil (Richard Armijos)",
+         "Widgets de Flutter, layouts, consumo de APIs con http, estados de carga/error/vacío",
+         "Las tres pantallas de la sección 8, la API simulada con MockClient y el mapa de navegación. Semana 13: Riverpod y pruebas; semana 15: prueba interna en Google Play",
+         "Código en app/ (lib/screens, lib/services), pruebas de widget con flutter test, capturas y videos",
+         "María Guanca (cada integrante, su pantalla)"],
+        ["Minería de Datos (Byron Jaramillo)",
+         "Proceso KDD, limpieza, K-means, Random Forest, métricas",
+         "Datasets D1–D5, el perfil RIASEC, el motor de afinidad y el filtro de presupuesto de la sección 6",
+         "Informe de Minería de Datos (24 nov 2026) y cuaderno de Colab en modelo/",
+         "Aurora Zhuma"],
+        ["Inteligencia Artificial (Milton Palacios)",
+         "[[temas vistos: p. ej. agentes, PLN, uso de LLM]]",
+         "El tutor Brote con Claude: prompts por sesión, explicación de las recomendaciones y alerta de apoyo. Aporta en la semana 14 (IA en la app)",
+         "Prompts versionados en backend/prompts, pruebas con 20 conversaciones y la pantalla del tutor",
+         "Aurora Zhuma"],
+        ["Estructura de Datos (Charlie Cárdenas)",
+         "[[temas vistos: p. ej. tablas hash, colas de prioridad, grafos]]",
+         "Tabla hash para buscar fichas por id_oferta, heap para el top 3 y grafo de carreras parecidas recorrido con BFS. Aporta en las semanas 11 y 12",
+         "Código en backend/ y app/lib/core con pruebas",
+         "María Guanca"],
+        ["Ingeniería de Software (Charlie Cárdenas)",
+         "[[temas vistos: p. ej. requisitos, Scrum, UML]]",
+         "Historias de usuario de la sección 5, contratos de la API (/perfil, /chat, /ofertas, ya aplicados en la API simulada), diagramas UML y el tablero de GitHub Projects con el que seguimos el cronograma de la sección 11",
+         "docs/ y tablero de GitHub Projects",
+         "Steven Chininin"],
+        ["Gestión y Seguridad en Redes (Juan Sanmartín)",
+         "[[temas vistos: p. ej. ACL, VPN, Syslog]]",
+         "Clasificación de los datos por sensibilidad, reglas de seguridad de Firestore, HTTPS y topología de la red del orientador con ACL, VPN IPsec y Syslog. Aporta en las semanas 7 y 14",
+         "Topología en Packet Tracer en docs/redes",
+         "Steven Chininin"],
+    ],
+    [2.7, 3.0, 4.9, 3.3, 2.1],
+    size=9,
+)
+
+# ------------------------- 10. Reparto -------------------------
+H1("10. Reparto del trabajo")
+TABLA(
+    "Responsabilidades de cada integrante",
+    ["Integrante", "Rol", "Partes que construye", "Materias cuyo aporte lidera"],
+    [
+        ["María Guanca", "Líder de la app",
+         "Pantalla «Mis carreras» (radar y top 3), navegación, ficha de carrera, gestión de estado, publicación en Google Play",
+         "Programación Móvil, Estructura de Datos"],
+        ["Aurora Zhuma", "Líder de IA y datos; relación con el cliente",
+         "Pantalla del tutor, modelos en Colab, prompts, datasets D4 y D5, contacto con el DECE",
+         "Minería de Datos, Inteligencia Artificial"],
+        ["Steven Chininin", "Líder de backend y seguridad; Scrum Master",
+         "Pantalla «¿Dónde estudiar?», Cloud Functions, Firestore, reglas de seguridad, despliegue, tablero Scrum",
+         "Ingeniería de Software, Gestión y Seguridad en Redes"],
+    ],
+    [3.0, 3.6, 6.0, 3.4],
+    nota="Los tres programan; el rol indica de qué responde cada uno ante el equipo y los docentes.",
+)
+
+# ------------------------- 11. Cronograma -------------------------
+H1("11. Cronograma")
+P(
+    "Trabajamos con Scrum en sprints de dos semanas. Las semanas 9 y 10 coinciden con Navidad y Año Nuevo, así "
+    "que dejamos lo fuerte de la Fase II terminado hasta el 23 de diciembre y en esas semanas solo hay tareas cortas."
+)
+TABLA(
+    "Cronograma de la semana 6 a la semana 16",
+    ["Sem.", "Inicio", "Qué estará terminado", "Quién", "Cómo se comprueba"],
+    [
+        ["6", "30 nov", "Navegación entre las tres pantallas; backend local en el emulador con /ofertas; D4 completo; integración de D1–D4", "María, Steven, Aurora", "Commit + demo en el teléfono"],
+        ["7", "7 dic", "Registro y consentimiento (HU1); Firestore con las 5 colecciones; /chat con Claude para las sesiones 1 y 2; clustering K-means", "Steven, Aurora, María", "Commit + video del registro"],
+        ["8", "14 dic", "Sesiones 3 a 5 y mini retos; radar con fl_chart conectado a /perfil; Random Forest y motor de afinidad; solicitud de D5 al plantel", "Todos", "Demo + cuaderno con F1"],
+        ["9", "21 dic", "Semana corta (Navidad). Despliegue de las Functions en Firebase; informe de la Fase II listo hasta el 23 dic", "Steven, Aurora", "URL del backend + PDF"],
+        ["10", "28 dic", "**Fase II del proyecto:** presentación y demo con la app conectada al backend en la nube", "Todos", "Demo en el teléfono"],
+        ["11", "4 ene", "Top 3, ficha de carrera y «¿Dónde estudiar?» con datos reales de Firestore y filtros (HU3, HU4)", "María, Steven", "Commit + video"],
+        ["12", "11 ene", "Evaluación y ajuste de modelos; panel del orientador (HU5); informe integrador actualizado", "Aurora, Steven", "Métricas + PDF"],
+        ["13", "18 ene", "**Gestión de estado con Riverpod** y pruebas unitarias y de widget (cálculo de afinidad, estados de pantalla)", "María, Steven", "flutter test en GitHub Actions"],
+        ["14", "25 ene", "**IA en la app:** alerta de apoyo con minería de texto, modo sin IA y **análisis LOPDP**", "Aurora, Steven", "Recall sobre 20 frases + documento"],
+        ["15", "1 feb", "**Publicación en Google Play (prueba interna);** pruebas con estudiantes de la U. E. Paltas y encuesta de utilidad", "María, Aurora", "Enlace de prueba interna + resultados"],
+        ["16", "8 feb", "**Entrega final:** repositorio, Android App Bundle firmado y demostración en el teléfono", "Todos", "AAB + demo"],
+    ],
+    [1.1, 1.5, 7.4, 2.8, 3.2],
+    size=9,
+)
+
+# ------------------------- 12. Riesgos -------------------------
+H1("12. Riesgos")
+TABLA(
+    "Riesgos principales y plan de respuesta",
+    ["Riesgo", "Qué hacemos si pasa"],
+    [
+        ["**El plantel no autoriza a tiempo las pruebas con menores o los representantes no firman el consentimiento** (sin datos D5).",
+         "Pedimos la autorización en la semana 8, no al final. Si no llega para la semana 12, validamos con estudiantes mayores de edad (primer ciclo de la UIDE) y con conversaciones ficticias revisadas por el DECE, y lo documentamos como limitación."],
+        ["**El modelo no alcanza F1 > 0,80** o las recomendaciones no tienen sentido para carreras ecuatorianas.",
+         "Volvemos a la fase de transformación de KDD (otras variables, ajuste de hiperparámetros), revisamos con el DECE la equivalencia O*NET–carreras y, si hace falta, mostramos el código Holland de tres letras en lugar de una sola predicción."],
+        ["**Un integrante se atrasa** (vacaciones, carga de otras materias) **o falla un servicio externo** (cuota de Claude o Firebase).",
+         "Revisión semanal en GitHub Projects; cada parte tiene un responsable suplente (María ↔ Steven en la app y el backend; Aurora ↔ Steven en los datos). Si falla la IA, la app pasa al modo sin IA y usamos Groq con datos ficticios para seguir desarrollando."],
+    ],
+    [6.0, 10.0],
+)
+
+# ------------------------- 13. Repositorio -------------------------
+H1("13. Repositorio y evidencias")
+P(f"**Repositorio del grupo:** {REPO}. Estructura:", despues=3)
+VINETAS(
+    [
+        "**app/:** proyecto Flutter (lib/screens, lib/services, lib/models, lib/core; assets/api con los JSON de la API simulada).",
+        "**backend/:** Cloud Functions en Python, reglas de Firestore y prompts del tutor.",
+        "**modelo/:** cuaderno de Colab del proceso KDD, modelos exportados (.pkl) y perfiles de carreras (JSON).",
+        "**docs/:** este informe, diagramas, historias de usuario y topología de red.",
+    ]
+)
+P(
+    "El README explica los requisitos (Flutter SDK, Firebase CLI, Python 3.11), cómo clonar, cómo correr "
+    "flutter run en un teléfono Android con la depuración USB activada (con --dart-define=PANTALLA=maria, aurora o "
+    "steven se abre una sola pantalla) y cómo apuntar la app a la API simulada o a la real."
+)
+P(
+    "**Videos de las pantallas:** María " + (VIDEOS["María"] or "[[enlace]]") + " · Aurora "
+    + (VIDEOS["Aurora"] or "[[enlace]]") + " · Steven " + (VIDEOS["Steven"] or "[[enlace]]") + "."
+)
+
+# ------------------------- Referencias -------------------------
+H1("Referencias")
+REFS = [
+    "Anthropic. (2026). __Responsible use of Anthropic’s models: Guidelines for organizations serving minors__. https://support.claude.com/en/articles/9307344",
+    "Asamblea Nacional del Ecuador. (2021). __Ley Orgánica de Protección de Datos Personales__. Registro Oficial, Quinto Suplemento 459.",
+    "Beltrán. (2023). __Faltan psicólogos para cuidar la salud mental de los alumnos__. Primicias. https://primicias.ec/noticias/sociedad/deficit-psicologos-colegios-problemas",
+    "Cornejo Espinoza. (2025). __Más de 158.000 jóvenes abandonan la universidad cada año en Ecuador: ¿Cómo cambiarlo?__ Diario Expreso. https://www.expreso.ec/buenavida/mas-de-158-000-jovenes-abandonan-la-universidad-cada-ano-en-ecuador-como-cambiarlo-262630.html",
+    "El Diario. (2025, 29 de diciembre). __Gobierno amplía atención psicosocial en escuelas fiscales con más de 2.400 profesionales DECE__. https://www.eldiario.ec/ecuador/gobierno-amplia-atencion-psicosocial-en-escuelas-fiscales-con-mas-de-2-400-profesionales-dece-29122025/",
+    "Escuelas Ecuador. (2026). __Escuelas y colegios en Loja: cantón Paltas__. https://escuelasecuador.com/loja",
+    "Fayyad, U., Piatetsky-Shapiro, G., & Smyth, P. (1996). From data mining to knowledge discovery in databases. __AI Magazine, 17__(3), 37–54.",
+    "Google. (2024). __Gemini API additional terms of service__. https://ai.google.dev/gemini-api/terms-archive/terms_05_14_24",
+    "Google. (2026a). __Firebase documentation__. https://firebase.google.com/docs",
+    "Google. (2026b). __Flutter documentation__. https://docs.flutter.dev",
+    "Holland, J. L. (1997). __Making vocational choices: A theory of vocational personalities and work environments__ (3.ª ed.). Psychological Assessment Resources.",
+    "Ministerio de Educación del Ecuador. (2020). __Informe de rendición de cuentas 2020: Distrito 11D03 Paltas-Educación__. [[URL]]",
+    "Ministerio de Educación del Ecuador. (2023). __Modelo de gestión del Departamento de Consejería Estudiantil__. [[URL]]",
+    "National Center for O*NET Development. (2026). __O*NET 30.3 Database: Career Interest Types__. U.S. Department of Labor. https://www.onetcenter.org/database.html",
+    "Open-Source Psychometrics Project. (2018). __Answers to the Holland Code (RIASEC) Test__ [Conjunto de datos]. https://openpsychometrics.org/_rawdata/",
+    "Rome2Rio. (2026). __Catacocha a Loja: bus, auto o taxi__. https://www.rome2rio.com/s/Catacocha/Loja",
+    "Secretaría de Educación Superior, Ciencia, Tecnología e Innovación. (2025). __Oferta académica de las instituciones de educación superior__ [Conjunto de datos]. https://datosabiertos.gob.ec/dataset/b2c4bf96-7c3b-40d5-8f8c-3a7a929bdb4b",
+    "Teleamazonas. (2023, 12 de septiembre). __Estudio Senescyt: deserción universitaria en Ecuador llega al 20,46 %__. https://www.teleamazonas.com/estudio-senescyt-desercion-universitaria-ecuador/",
+    "Unidad Educativa Paltas. (2024, 11 de septiembre). __Convocatoria a junta de curso__ [Documento institucional]. [[URL o archivo]]",
+    "Unidad Educativa Paltas. (2026, 14 de enero). __Reunión de trabajo con el alcalde de Paltas y el director distrital de Educación__ [Publicación institucional]. [[URL]]",
+]
+for ref in REFS:
+    par = doc.add_paragraph()
+    _formato(par, despues=4, alinear=WD_ALIGN_PARAGRAPH.LEFT, sangria=1.0, primera=-1.0, interlineado=1.0)
+    runs(par, ref, size=10)
+
+# ------------------------- Nota del autor -------------------------
+H1("Nota del autor")
+NOTA_AUTOR = (
+    "Usamos Claude (Anthropic) para ordenar el contenido del informe de Minería de Datos en la estructura de "
+    "esta fase, redactar borradores de secciones, generar el código base de las tres pantallas en Flutter y "
+    "preparar los diagramas, siempre a partir de nuestras decisiones. La elección del cliente, la arquitectura "
+    "en Firebase, los modelos, el reparto del trabajo y el cronograma son del equipo. Revisamos el texto y el "
+    "código, y las capturas, los videos y la evidencia del cliente son nuestros."
+)
+assert len(NOTA_AUTOR.split()) <= 100
+P(NOTA_AUTOR)
+
+# ------------------------- Anexo A -------------------------
+SALTO_PAGINA()
+H1("Anexo A. Evidencia de la reunión con el cliente")
+P(
+    "[[Insertar fotos de la reunión, del proceso actual de orientación (test en papel, fichas, registros) y de "
+    "los documentos entregados por el DECE, cada una como figura con número y título.]]"
+)
+
+doc.save(SALIDA)
+print("Guardado:", SALIDA)

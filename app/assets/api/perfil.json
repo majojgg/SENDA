@@ -1,0 +1,31 @@
+{
+  "codigo": "EST-0231",
+  "sesiones_completadas": 3,
+  "total_sesiones": 5,
+  "preliminar": true,
+  "perfil_dominante": "I",
+  "puntajes": { "R": 24, "I": 59, "A": 49, "S": 53, "E": 30, "C": 19 },
+  "top3": [
+    {
+      "id_carrera": "arquitectura",
+      "nombre": "Arquitectura",
+      "semestres": 10,
+      "afinidad": 89,
+      "explicacion": "Combinas lo artístico con lo investigador: te gusta crear cosas que se ven y que funcionan. Mencionaste tus maquetas y tu idea de una Loja más verde."
+    },
+    {
+      "id_carrera": "psicologia",
+      "nombre": "Psicología",
+      "semestres": 9,
+      "afinidad": 81,
+      "explicacion": "Tu lado social es de los más altos de tu perfil, y en la sesión 3 contaste que tus amigos te buscan para pedirte consejo."
+    },
+    {
+      "id_carrera": "ing_ambiental",
+      "nombre": "Ingeniería Ambiental",
+      "semestres": 10,
+      "afinidad": 76,
+      "explicacion": "Une tu curiosidad investigadora con algo que te importa: el entorno. Te imaginas trabajando al aire libre y viendo el impacto de lo que haces."
+    }
+  ]
+}

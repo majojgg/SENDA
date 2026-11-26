@@ -1,0 +1,44 @@
+{
+  "sesion": 4,
+  "total_sesiones": 5,
+  "titulo": "Valores y estilo de vida",
+  "saludo": "¡Hola! Soy Brote. Hoy hablamos de tus valores y tu estilo de vida. No hay respuestas correctas, solo las tuyas.",
+  "mensajes": [
+    {
+      "rol": "tutor",
+      "texto": "¡Hola otra vez! Hoy hablamos de tus valores y tu estilo de vida. No hay respuestas correctas, solo las tuyas."
+    },
+    {
+      "rol": "tutor",
+      "texto": "Imagina un día normal de trabajo dentro de diez años. ¿Lo pasas sobre todo con personas, con ideas o creando algo con tus manos?",
+      "opciones": ["Con personas", "Con ideas", "Creando con mis manos"]
+    },
+    {
+      "rol": "estudiante",
+      "texto": "Con personas. Me imagino ayudando a otros a resolver sus problemas."
+    },
+    {
+      "rol": "tutor",
+      "texto": "Gracias por contármelo. ¿Qué te importa más al elegir tu trabajo: ayudar a otros, crear algo nuevo, ganar bien o tener estabilidad?",
+      "opciones": ["Ayudar a otros", "Crear algo nuevo", "Ganar bien", "Tener estabilidad"]
+    }
+  ],
+  "siguientes": [
+    {
+      "pregunta": "Imagina un día normal de trabajo dentro de diez años. ¿Lo pasas sobre todo con personas, con ideas o creando algo con tus manos?",
+      "opciones": ["Con personas", "Con ideas", "Creando con mis manos"]
+    },
+    {
+      "pregunta": "Gracias por contármelo. ¿Qué te importa más al elegir tu trabajo: ayudar a otros, crear algo nuevo, ganar bien o tener estabilidad?",
+      "opciones": ["Ayudar a otros", "Crear algo nuevo", "Ganar bien", "Tener estabilidad"]
+    },
+    {
+      "pregunta": "¿Y dónde te ves trabajando: en una oficina, en el campo o moviéndote entre distintos lugares?",
+      "opciones": ["En una oficina", "En el campo", "Moviéndome entre lugares"]
+    },
+    {
+      "pregunta": "Gracias, con esto actualizo tu perfil. Cuando quieras, pasamos a la sesión 5: tu realidad para estudiar. ¿Hay algo de esta sesión que quieras agregar?",
+      "opciones": []
+    }
+  ]
+}
