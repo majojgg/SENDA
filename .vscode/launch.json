@@ -1,0 +1,64 @@
+{
+  // Para correr tu pantalla en el teléfono desde Visual Studio Code:
+  // 1) Abre la carpeta SENDA (la raíz del repositorio) en VS Code.
+  // 2) Conecta el teléfono por USB (depuración USB activada) y elígelo abajo a la derecha.
+  // 3) En «Ejecutar y depurar» (Ctrl+Shift+D) elige tu pantalla en la lista y pulsa el triángulo verde (F5).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Portada (los tres integrantes)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/app"
+    },
+    {
+      "name": "María · Mis carreras",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/app",
+      "toolArgs": ["--dart-define=PANTALLA=maria1"]
+    },
+    {
+      "name": "María · Ficha de carrera (apoyo)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/app",
+      "toolArgs": ["--dart-define=PANTALLA=maria2"]
+    },
+    {
+      "name": "Aurora · Sesión con el tutor",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/app",
+      "toolArgs": ["--dart-define=PANTALLA=aurora1"]
+    },
+    {
+      "name": "Aurora · Mini retos (apoyo)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/app",
+      "toolArgs": ["--dart-define=PANTALLA=aurora2"]
+    },
+    {
+      "name": "Steven · ¿Dónde estudiar?",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/app",
+      "toolArgs": ["--dart-define=PANTALLA=steven1"]
+    },
+    {
+      "name": "Steven · Detalle de institución (apoyo)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/app",
+      "toolArgs": ["--dart-define=PANTALLA=steven2"]
+    }
+  ]
+}

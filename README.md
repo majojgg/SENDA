@@ -49,6 +49,10 @@ flutter run --dart-define=PANTALLA=aurora1   # Aurora · Sesión con el tutor
 flutter run --dart-define=PANTALLA=steven1   # Steven · ¿Dónde estudiar?
 ```
 
+**En Visual Studio Code:** abre la carpeta `SENDA` (la raíz del repositorio), elige el teléfono abajo a la derecha,
+entra a «Ejecutar y depurar» (Ctrl+Shift+D), escoge tu pantalla en la lista (por ejemplo «María · Mis carreras») y pulsa F5.
+La lista sale de `.vscode/launch.json`.
+
 Con `maria`, `aurora` o `steven` (sin número) se abre el menú de las pantallas de esa persona; `maria2`, `aurora2` y
 `steven2` abren la segunda pantalla de apoyo.
 
@@ -101,4 +105,4 @@ el informe usa la vista previa de `docs/vista_previa/`. Para regenerar el inform
 ## Reglas del proyecto
 
 Senda orienta, no diagnostica y no decide. En desarrollo solo se usan datos ficticios; a la IA solo llega texto
-anónimo. Más contexto en `CLAUDE.md`.
+anónimo.

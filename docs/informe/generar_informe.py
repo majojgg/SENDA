@@ -367,10 +367,9 @@ H2("2.1 Quién es el cliente")
 P(
     "El cliente es la **Unidad Educativa Paltas**, institución fiscal de Catacocha (cabecera del cantón Paltas, "
     "provincia de Loja), con código AMIE 11H01150 (Ministerio de Educación del Ecuador, 2021), Educación General "
-    "Básica y Bachillerato, 929 estudiantes y 56 docentes (Escuelas Ecuador, 2026). Funciona en Ventura Encalada y "
-    "avenida Panamericana; su teléfono publicado es 07 268 3040 y su correo institucional, uepaltas@gmail.com. "
-    "El rector, Lcdo. Luis Alberto González Pardo, participó en la reunión con el equipo y el rectorado autoriza "
-    "el piloto. El piloto se hará con **20 estudiantes: 10 de segundo y 10 de tercero de bachillerato**, tomados "
+    "Básica y Bachillerato, 929 estudiantes y 56 docentes (Escuelas Ecuador, 2026). El rector, Luis Alberto "
+    "González Pardo, participó en la reunión con el equipo; la autorización del rectorado para el piloto se "
+    "solicita en la semana 8 (sección 12). El piloto se hará con **20 estudiantes: 10 de segundo y 10 de tercero de bachillerato**, tomados "
     "de todos los paralelos de cada año (no 10 por paralelo). No se trabaja con estudiantes universitarios: lo que "
     "buscamos es que el estudiante decida bien antes de entrar a la universidad y no abandone después su carrera."
 )
@@ -398,12 +397,12 @@ P(
     "del Ministerio registraba tres profesionales DECE en el plantel y 126 bachilleres graduados en 2019–2020 "
     "(Ministerio de Educación del Ecuador, 2021); son datos históricos que no atribuimos al equipo actual. En la "
     "reunión virtual del 14 de noviembre de 2026 participaron el rector y la psicóloga del DECE, y el plantel nos "
-    "compartió ejemplos de datos. Según lo conversado en la reunión, el DECE trabaja con las modalidades del "
-    "modelo oficial (Ministerio de Educación del Ecuador, 2016): entrevistas individuales en un espacio privado y "
-    "seguro, charlas y talleres grupales (convivencia, autoestima, manejo de emociones y prevención de riesgos), "
-    "atención a las familias cuando la situación lo requiere y coordinación con los docentes y tutores. Para "
-    "comunicarse se apoya en un grupo de WhatsApp y en reuniones de vez en cuando. En segundo y en tercero de "
-    "bachillerato hay, como máximo, unos 30 estudiantes por aula. Todavía no está confirmado cuántos profesionales "
+    "compartió ejemplos de datos. El DECE se organiza con las modalidades del modelo oficial: entrevistas "
+    "individuales, talleres grupales (por ejemplo, de desarrollo personal, autocuidado y habilidades para la vida), "
+    "atención a los representantes legales y coordinación con los docentes tutores (Ministerio de Educación del "
+    "Ecuador, 2016). Según lo conversado en la reunión, para comunicarse se apoya en un grupo de WhatsApp y en "
+    "reuniones de vez en cuando, y en segundo y en tercero de bachillerato hay, como máximo, unos 30 estudiantes "
+    "por aula. Todavía no está confirmado cuántos profesionales "
     "tiene hoy el DECE, cuántos estudiantes de segundo y tercero hay en total este año lectivo, ni el tiempo de "
     "atención por estudiante y la duración del proceso."
 )
@@ -437,7 +436,7 @@ TABLA(
         ["Fecha y lugar de la reunión", "Sábado 14 de noviembre de 2026, 10:00 a. m., reunión virtual por Zoom, coordinada con el rector por WhatsApp el 10 de noviembre (Figura 4, Anexo A)."],
         [
             "Participantes",
-            "U. E. Paltas: Lcdo. Luis Alberto González Pardo (rector) y la psicóloga María Estrella (DECE).\n"
+            "U. E. Paltas: Luis Alberto González Pardo (rector) y la psicóloga María Estrella (DECE).\n"
             "Por Senda: María Guanca, Aurora Zhuma y Steven Chininin.",
         ],
         [
@@ -452,10 +451,10 @@ TABLA(
         ],
         [
             "Hallazgos principales",
-            "• El plantel respalda el piloto: el rector y la psicóloga del DECE participaron en la reunión.\n"
+            "• El rector y la psicóloga del DECE participaron en la reunión y conocen el proyecto; la autorización formal del piloto se solicita en la semana 8.\n"
             "• El DECE es el punto de contacto para la orientación vocacional y para recibir las alertas de apoyo; por eso Senda deriva a esta oficina y no decide por el estudiante.\n"
             "• Con 929 estudiantes y una norma de un profesional por cada 450, la atención individual depende del número de profesionales, que falta confirmar.\n"
-            "• El DECE trabaja con entrevistas individuales, charlas y talleres grupales, atención a las familias y coordinación con docentes, y se apoya en un grupo de WhatsApp y reuniones ocasionales.\n"
+            "• El DECE se organiza con las modalidades del modelo oficial (entrevistas individuales, talleres grupales, atención a los representantes y coordinación con tutores) y se apoya en un grupo de WhatsApp y reuniones ocasionales.\n"
             "• En segundo y en tercero hay, como máximo, unos 30 estudiantes por aula.\n"
             "• Probar la app con menores requiere autorización del rectorado y consentimiento firmado de los representantes (LOPDP).\n"
             "• La información que necesitamos (estudiantes de segundo y tercero por año, instrumentos actuales y destinos universitarios) todavía no se entrega completa.",
@@ -531,7 +530,7 @@ TABLA(
         ["HU2", "Como **estudiante** quiero conversar con el tutor en cinco sesiones para que conozca mis gustos, metas y posibilidades.",
          "• Se muestran las 5 sesiones con su estado (pendiente, en curso, terminada).\n• El tutor responde en menos de 5 s o muestra un estado de error con «Reintentar».\n• El avance se conserva si cierro la app.\n• La app avisa que se conversa con una IA."],
         ["HU3", "Como **estudiante** quiero ver mi perfil RIASEC y mis tres carreras recomendadas con su porcentaje de afinidad para entender qué me conviene.",
-         "• Radar con los 6 puntajes, visible desde la primera sesión.\n• Top 3 ordenado por afinidad (0–100 %) con una explicación en lenguaje sencillo.\n• Se presenta como orientación, no como decisión (LOPDP, art. 21)."],
+         "• Radar con los 6 puntajes, visible desde la primera sesión.\n• Top 3 ordenado por afinidad (0–100 %) con una explicación en lenguaje sencillo.\n• Se presenta como orientación, no como decisión (Asamblea Nacional del Ecuador, 2021, art. 21)."],
         ["HU4", "Como **estudiante y su familia** queremos ver dónde estudiar cada carrera, con costo y distancia, para planificar un presupuesto real.",
          "• Lista de instituciones ordenada por distancia desde Catacocha.\n• Muestra tipo, modalidad, costo por semestre y costo estimado (costo × semestres).\n• Filtros por presupuesto, pública/particular y modalidad.\n• Las ofertas sin costo publicado aparecen como «consultar»."],
         ["HU5", "Como **orientador del DECE** quiero recibir alertas y ver los perfiles de quienes me dieron permiso para acompañar a tiempo a los estudiantes.",
@@ -552,7 +551,7 @@ P(
 H1("6. Datos y modelo de IA")
 H2("6.1 Para qué sirve el modelo")
 P(
-    "Senda usa tres modelos. Un **Random Forest** clasifica el perfil RIASEC dominante (R, I, A, S, E o C) a "
+    "Senda usa tres modelos. Un **Random Forest** clasifica el perfil RIASEC dominante (R, I, A, S, E o C; Holland, 1997) a "
     "partir de respuestas parciales, para que el radar avance desde la primera sesión. Un **recomendador por "
     "similitud de coseno** calcula la afinidad entre el estudiante y cada carrera y filtra por presupuesto y "
     "modalidad. Un **clasificador de texto** (TF-IDF con regresión logística) extrae señales vocacionales de las "
@@ -571,9 +570,9 @@ TABLA(
     "Fuentes de datos, volumen y legalidad",
     ["ID", "Fuente", "Registros y campos", "Autorización y anonimización"],
     [
-        ["D1", "Respuestas al test RIASEC (Open-Source Psychometrics Project)", "145 828 tests; 48 ítems Likert 1–5, edad, educación, carrera", "Datos anónimos publicados para investigación; se descartan variables sensibles (religión, voto, orientación)"],
-        ["D2", "O*NET 30.3 Career Interest Types (Departamento de Trabajo de EE. UU.)", "8307 filas, ~900 ocupaciones con 6 puntajes", "CC BY 4.0"],
-        ["D3", "Oferta académica SENESCYT (datosabiertos.gob.ec)", "Carreras vigentes; se filtra la provincia de Loja", "CC BY 4.0"],
+        ["D1", "Respuestas al test RIASEC (Open-Source Psychometrics Project, 2018)", "145 828 tests; 48 ítems Likert 1–5, edad, educación, carrera", "Datos anónimos publicados para investigación; se descartan variables sensibles (religión, voto, orientación)"],
+        ["D2", "O*NET 30.3 Career Interest Types (National Center for O*NET Development, 2026)", "8307 filas, ~900 ocupaciones con 6 puntajes", "CC BY 4.0"],
+        ["D3", "Oferta académica de las IES (Secretaría de Educación Superior, Ciencia, Tecnología e Innovación [SENESCYT], 2025)", "Carreras vigentes; se filtra la provincia de Loja", "CC BY 4.0"],
         ["D4", "Instituciones cercanas a Catacocha (dataset propio)", "Decenas de ofertas; 20 variables (costo, modalidad, distancia, RIASEC, fuente y fecha)", "Información pública de sitios oficiales, con URL y fecha"],
         ["D5", "Respuestas en Senda de estudiantes de la U. E. Paltas", "20 conversaciones de prueba al inicio; crece con cada usuario", "Consentimiento del estudiante y del representante (LOPDP); código en lugar de nombre; el backend borra nombres, teléfonos y correos antes de guardar o enviar a la IA"],
     ],
@@ -586,10 +585,10 @@ P(
 )
 H2("6.3 Entrenamiento")
 P(
-    "Se entrena en **Google Colab** con Python, pandas y scikit-learn, siguiendo las fases de KDD: selección, "
+    "Se entrena en **Google Colab** con Python, pandas y scikit-learn, siguiendo las fases de KDD (Fayyad et al., 1996): selección, "
     "limpieza (respuestas al azar detectadas con la lista VCL, respuestas planas, duplicados), transformación a 6 "
     "puntajes normalizados y modelado. El cuaderno de análisis exploratorio y preprocesamiento de D1 ya está hecho "
-    "y se versiona en la carpeta modelo/ del repositorio. **Métricas de éxito:** F1 macro mayor a 0,80 para el "
+    "(Senda_EDA_Preprocesamiento.ipynb) y se subirá a la carpeta modelo/ del repositorio. **Métricas de éxito:** F1 macro mayor a 0,80 para el "
     "Random Forest (validación cruzada de 5 particiones); coeficiente de silueta mayor a 0,25 para K-means; "
     "carrera real dentro del top 3 en al menos el 40 % de una muestra de D1; recall del 100 % sobre 20 frases de "
     "riesgo de prueba. Son metas planificadas: todavía no son resultados."
@@ -614,7 +613,7 @@ FIGURA(
     "Elaboración propia. La app nunca llama directamente a la API de Claude: la clave y la anonimización están en el backend.",
 )
 P(
-    "**Backend.** Usamos Firebase: Authentication para las cuentas y Cloud Functions en Python como API propia de "
+    "**Backend.** Usamos Firebase (Google, 2026a): Authentication para las cuentas y Cloud Functions en Python como API propia de "
     "Senda, con los endpoints /chat (siguiente pregunta del tutor), /perfil (perfil y top 3) y /ofertas "
     "(instituciones filtradas). Las Functions guardan la clave de Claude, anonimizan el texto y aplican el filtro "
     "de presupuesto."
@@ -660,7 +659,7 @@ FIGURA(
     "Elaboración propia. Las pantallas marcadas con ★ son las que construye cada integrante en la Fase I.",
 )
 P(
-    "Para la Fase I cada integrante construyó **una pantalla** en Flutter (carpeta app/lib/screens/maria, aurora y "
+    "Para la Fase I cada integrante construyó **una pantalla** en Flutter (Google, 2026b; carpeta app/lib/screens/maria, aurora y "
     "steven). Mientras el backend se termina, las tres consumen una **API simulada**: llaman con el paquete http a "
     "rutas REST reales (GET /perfil/{codigo}, GET /chat/historial, POST /chat y GET /ofertas) y un MockClient "
     "responde con archivos JSON de app/assets/api, con retardo artificial. En cada pantalla, el ícono del frasco "
@@ -751,27 +750,27 @@ TABLA(
         ["Minería de Datos (Byron Jaramillo)",
          "Proceso KDD (selección, preprocesamiento, transformación, minería y evaluación), limpieza de datos, K-means, Random Forest, similitud de coseno, minería de texto y métricas",
          "Datasets D1–D5, el perfil RIASEC, los clústeres, el modelo que predice el perfil dominante, el motor de afinidad con filtro de presupuesto y la alerta de apoyo (sección 6)",
-         "Informe de Minería de Datos (24 nov 2026) y cuaderno de Colab de EDA y preprocesamiento de D1 en modelo/",
+         "Informe de Minería de Datos (24 nov 2026) y cuaderno de Colab de EDA y preprocesamiento de D1 (se sube a modelo/)",
          "Aurora Zhuma"],
         ["Inteligencia Artificial (Milton Palacios)",
          "Modelos de clasificación y agrupamiento (Random Forest, clústeres) y uso de un modelo de lenguaje (LLM) con instrucciones o prompts",
          "El tutor Brote (Claude Haiku) con prompt socrático que adapta sus preguntas al perfil que se forma y explica las recomendaciones, el modo guiado sin IA y la descripción de cada tipo de perfil. Aporta en la semana 14 (IA en la app)",
-         "Prompts versionados en backend/prompts, pruebas con 20 conversaciones ficticias y la pantalla del tutor",
+         "Prompts del tutor en backend/prompts (semana 7), pruebas con 20 conversaciones ficticias y la pantalla del chat (app/lib/screens/aurora)",
          "Aurora Zhuma"],
         ["Estructura de Datos (Charlie Cárdenas)",
          "Tablas hash, colas de prioridad (heap) y grafos con recorrido BFS",
          "Tabla de carreras con claves únicas (id_oferta) y tabla hash para buscar fichas en O(1), heap para el top 3 y grafo de carreras parecidas recorrido con BFS. Aporta en las semanas 11 y 12",
-         "Código en backend/ y app/lib/core con pruebas",
+         "Estructuras en backend/ y app/lib/core, con pruebas (semanas 11 y 12)",
          "María Guanca"],
         ["Ingeniería de Software (Charlie Cárdenas)",
          "Requisitos e historias de usuario, Scrum, diagramas UML y pruebas",
          "Historias de usuario de la sección 5, contratos de la API (/perfil, /chat y /ofertas, ya aplicados en la API simulada), esquema de datos en JSON, diagramas UML, pruebas del cálculo de afinidad y el tablero de GitHub Projects con el que seguimos el cronograma de la sección 11",
-         "docs/, tablero de GitHub Projects y pruebas de widget",
+         "docs/ (este informe y el análisis de coherencia), tablero de GitHub Projects y pruebas de widget",
          "Steven Chininin"],
         ["Gestión y Seguridad en Redes (Juan Sanmartín)",
          "Clasificación de datos por sensibilidad, listas de control de acceso (ACL), VPN IPsec y registro Syslog",
          "Clasificación de los datos del proyecto por sensibilidad, reglas de seguridad de Firestore, HTTPS y topología de la red del orientador con ACL, VPN IPsec y Syslog. Aporta en las semanas 7 y 14",
-         "Topología en Packet Tracer en docs/redes",
+         "Topología en Packet Tracer en docs/redes (semana 7)",
          "Steven Chininin"],
     ],
     [2.7, 3.0, 4.9, 3.3, 2.1],
@@ -846,9 +845,9 @@ P(f"**Repositorio del grupo:** {REPO}. Estructura:", despues=3)
 VINETAS(
     [
         "**app/:** proyecto Flutter (lib/screens, lib/services, lib/models, lib/core; assets/api con los JSON de la API simulada).",
-        "**backend/:** Cloud Functions en Python, reglas de Firestore y prompts del tutor.",
+        "**backend/:** Cloud Functions en Python, reglas de Firestore y prompts del tutor (se llena desde la semana 6; hoy está vacío).",
         "**modelo/:** cuaderno de Colab del proceso KDD, modelos exportados (.pkl) y perfiles de carreras (JSON).",
-        "**docs/:** este informe, diagramas, historias de usuario y topología de red.",
+        "**docs/:** este informe, figuras, vista previa de las pantallas y el análisis de coherencia; más adelante, historias de usuario y topología de red.",
     ]
 )
 P(

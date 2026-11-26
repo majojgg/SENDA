@@ -1,6 +1,6 @@
 # Análisis de coherencia: informe de Minería de Datos vs. informe de la Fase I (Programación Móvil)
 
-Fecha: 26-nov-2026. Se compararon el informe de Minería de Datos (entregado el 24-nov), el `CLAUDE.md` del proyecto y el informe de la Fase I
+Fecha: 26-nov-2026. Se compararon el informe de Minería de Datos (entregado el 24-nov), las notas internas del proyecto y el informe de la Fase I
 (`docs/informe/GA_S5_FaseI_Grupo4`). Resultado: lo que ya se corrigió en el informe de la Fase I y lo que el equipo debe decidir o aclarar.
 
 ## 1. Decisión nueva que cambia varias cosas
@@ -19,7 +19,7 @@ La app existe para que el estudiante elija bien *antes* de entrar a la universid
 | 5 | **Cronograma: panel del orientador** | Sprint 7, semanas **13–14** | Semana **12** | **Corregido:** pasó a la semana 14 junto con la alerta de apoyo. |
 | 6 | **Cronograma: modo sin IA** | Hito 2 (semana **10**): cinco sesiones, radar y modo sin IA | Semana **14** | **Corregido:** modo guiado sin IA en la semana 8 y se muestra en la Fase II (semana 10). |
 | 7 | **Entrevistas con el cliente** | Sprint 2 (semanas 3–4): entrevistas a actores de la U. E. Paltas | — | Concuerda: la reunión virtual fue el sábado 14-nov (semana 3). |
-| 8 | **Tecnologías** | Firebase Cloud Functions (sin decidir lenguaje); estado: sin decidir | Python en las Functions y Riverpod | En `CLAUDE.md` eran «sugerencias aún no decididas». **Confirmar** con el equipo que Python y Riverpod quedan decididos. |
+| 8 | **Tecnologías** | Firebase Cloud Functions (sin decidir lenguaje); estado: sin decidir | Python en las Functions y Riverpod | En las notas internas eran «sugerencias aún no decididas». **Confirmar** con el equipo que Python y Riverpod quedan decididos. |
 | 9 | **Datos de «¿Dónde estudiar?»** | Tabla 13 con ejemplos verificados | `app/assets/api/ofertas.json` | Costos, semestres y distancias **coinciden**. Se ajustó UTPL Derecho a «presencial y en línea», como dice la Tabla 13. **Confirmar:** «Presencial» en UNL, IST Cariamanga y UTMACH (la Tabla 13 no lo dice) y la distancia de Cariamanga (no está en ninguna fuente nuestra; la app muestra «consultar»). |
 | 10 | **Materias** | Tabla 18 (qué aporta o recibe / cómo se usa) | Tabla 7 (qué aprendieron / qué sale de eso / evidencia / responsable) | Se **adaptó** la Tabla 18 al formato pedido por el docente. «Qué ya aprendieron» se tomó del propio informe de Minería: **revisar** que coincida con lo visto en clase. |
 | 11 | **Prototipo de registro** | — | — | La casilla «Tengo 18 años o más» del prototipo contradice el proyecto (hay menores). Sigue pendiente de corregir en el diseño (no afecta a las pantallas de la Fase I). |
