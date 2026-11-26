@@ -1,0 +1,950 @@
+<title>Senda Fase I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Presentación de Senda. Una sola mirada clara a propósito: se proyecta en un aula con luz.
+   Concepto: cada diapositiva es un tramo de la senda; Brote avanza por el camino de abajo. */
+:root {
+  --crema: #FBF8EF;
+  --menta: #EEF5E4;
+  --tinta: #1F4A33;
+  --hoja: #3F7A24;
+  --bosque: #2F5D43;
+  --claro: #A9CF86;
+  --durazno: #F8D3C8;
+  --durazno-t: #A0482A;
+  --coral: #B24A40;
+  --borde: #DCE7CF;
+  --suave: #5E7A68;
+  --blanco: #FFFFFF;
+  --celeste: #CFE5F5;
+  --celeste-t: #1F6A99;
+  --lila: #E3DBF4;
+  --lila-t: #5A3FA0;
+  --amarillo: #FBEFC0;
+  --amarillo-t: #7A5A00;
+  --rosa: #F9D0D6;
+  --rosa-t: #A8324E;
+  --verdesuave: #D5EBC2;
+  --f-titulo: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --f-cuerpo: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: var(--f-cuerpo);
+  font-size: 16px;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--hoja); outline-offset: 3px; border-radius: 8px; }
+
+.app { height: 100%; display: flex; flex-direction: column; padding-inline: 16px; gap: 8px; }
+.viewport { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1280px; height: 720px;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(.5);
+  background: var(--crema);
+  border-radius: 28px;
+  box-shadow: 0 0 0 2px var(--borde), 0 6px 0 var(--borde);
+  overflow: hidden;
+}
+
+/* ---------- diapositivas ---------- */
+.slide {
+  position: absolute; inset: 0; padding: 44px 64px 40px;
+  opacity: 0; visibility: hidden; transform: translateX(48px);
+  transition: opacity .5s ease, transform .5s ease, visibility 0s .5s;
+  overflow: hidden;
+}
+.slide.is-prev { transform: translateX(-48px); }
+.slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease, transform .5s ease, visibility 0s; }
+.head { display: grid; gap: 6px; margin-bottom: 22px; max-width: 980px; }
+.eyebrow { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--hoja); }
+.title { margin: 0; font-family: var(--f-titulo); font-weight: 600; font-size: 46px; line-height: 1.08; text-wrap: balance; }
+.who {
+  position: absolute; top: 40px; right: 64px; display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 800; padding: 6px 14px 6px 8px; border-radius: 999px; background: var(--blanco); border: 2px solid var(--borde);
+}
+.who i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-family: var(--f-titulo); }
+.p-maria { --bg: var(--celeste); --fg: var(--celeste-t); }
+.p-aurora { --bg: var(--lila); --fg: var(--lila-t); }
+.p-steven { --bg: var(--durazno); --fg: var(--durazno-t); }
+.who i, .chip-sp i { background: var(--bg); color: var(--fg); }
+
+.card { background: var(--blanco); border: 2px solid var(--borde); border-radius: 26px; box-shadow: 0 4px 0 var(--borde); padding: 22px 24px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: var(--menta); color: var(--bosque); }
+.foot { margin: 0; font-size: 21px; color: var(--suave); line-height: 1.4; }
+small, .src { font-size: 15px; color: var(--suave); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.is-active .rise { animation: rise .65s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.blob { position: absolute; border-radius: 50%; z-index: 0; }
+
+/* ---------- 1 portada ---------- */
+.s1 .b1 { width: 420px; height: 420px; right: -90px; top: -110px; background: var(--amarillo); opacity: .75; }
+.s1 .b2 { width: 260px; height: 260px; right: 170px; bottom: -120px; background: var(--durazno); opacity: .8; }
+.s1 .b3 { width: 200px; height: 200px; left: -70px; bottom: 70px; background: var(--lila); opacity: .7; }
+.s1-left { position: relative; z-index: 1; width: 690px; padding-top: 10px; display: grid; gap: 14px; align-content: start; }
+.s1 .logo { margin: 0; font-family: var(--f-titulo); font-weight: 700; font-size: 128px; line-height: .95; letter-spacing: .02em; color: var(--hoja); }
+.s1 .lema { margin: 0; font-size: 27px; font-weight: 700; max-width: 600px; }
+.s1 .sub { margin: 0; font-size: 20px; color: var(--suave); max-width: 600px; }
+.s1 .team { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.s1 .team .pill { background: var(--bg); color: var(--fg); font-size: 16px; padding: 8px 16px; }
+.s1 .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.s1 .meta li { font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--borde); background: var(--blanco); }
+.s1 .materias { font-size: 14px; color: var(--suave); margin: 2px 0 0; max-width: 640px; }
+.s1-right { position: absolute; right: 70px; top: 86px; width: 470px; height: 470px; z-index: 1; }
+.brote-ring { position: absolute; inset: 70px; border-radius: 50%; overflow: hidden; border: 6px solid var(--claro); box-shadow: 0 10px 0 var(--borde); animation: bob 5s ease-in-out infinite; background: var(--verdesuave); }
+.brote-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.orbit { position: absolute; inset: 0; animation: spin 36s linear infinite; }
+.orbit .o { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; transform: rotate(var(--a)) translate(218px); }
+.orbit .o span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-family: var(--f-titulo); font-weight: 700; font-size: 22px; background: var(--bg); color: var(--fg); border: 3px solid var(--blanco); box-shadow: 0 3px 0 var(--borde); transform: rotate(calc(var(--a) * -1)); animation: unspin 36s linear infinite; }
+@keyframes unspin { to { transform: rotate(calc(var(--a) * -1 - 360deg)); } }
+.t-R { --bg: var(--durazno); --fg: var(--durazno-t); } .t-I { --bg: var(--celeste); --fg: var(--celeste-t); }
+.t-A { --bg: var(--lila); --fg: var(--lila-t); } .t-S { --bg: var(--verdesuave); --fg: #2F7A3A; }
+.t-E { --bg: var(--amarillo); --fg: var(--amarillo-t); } .t-C { --bg: var(--rosa); --fg: var(--rosa-t); }
+
+/* ---------- 2 problema ---------- */
+.s2-grid { display: grid; grid-template-columns: 1.1fr 1.25fr 1.1fr; gap: 22px; align-items: stretch; }
+.s2 .stat { display: grid; gap: 14px; align-content: start; min-height: 390px; padding: 26px 28px; }
+.s2 .big { white-space: nowrap; font-family: var(--f-titulo); font-weight: 700; font-size: 86px; line-height: 1.05; color: var(--coral); font-variant-numeric: tabular-nums; }
+.s2 .stat p { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; }
+.s2 .lbl { font-size: 21px !important; color: var(--suave); }
+.barrow { display: grid; grid-template-columns: 104px 1fr 96px; gap: 10px; align-items: center; font-size: 19px; margin-top: 18px; }
+.barrow b { font-family: var(--f-titulo); font-size: 27px; text-align: right; font-variant-numeric: tabular-nums; }
+.track { height: 28px; background: var(--menta); border-radius: 999px; overflow: hidden; }
+.fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--hoja); }
+.fill.alert { background: var(--coral); }
+.is-active .fill { width: var(--w); transition: width 1.3s cubic-bezier(.2,.7,.2,1) .6s; }
+.s2 .route svg { width: 100%; height: auto; display: block; }
+.s2 .route .trip { font-family: var(--f-titulo); font-size: 38px; font-weight: 600; margin: 4px 0 0; }
+.s2 .foot { margin-top: 24px; }
+
+/* ---------- 3 solución ---------- */
+.s3-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: start; }
+.steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 60px 1fr; gap: 18px; align-items: center; padding: 16px 20px; border-radius: 22px; background: var(--blanco); border: 2px solid var(--borde); box-shadow: 0 3px 0 var(--borde); }
+.steps b { font-family: var(--f-titulo); font-size: 29px; font-weight: 600; display: block; }
+.steps span { font-size: 20px; color: var(--suave); }
+.steps .n { width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; font-family: var(--f-titulo); font-size: 26px; font-weight: 700; background: var(--bg); color: var(--fg); }
+.s3 .radar-card { display: grid; gap: 10px; justify-items: center; padding: 14px 18px 16px; }
+.s3 .users { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.s3 .fuera { margin: 18px 0 0; font-size: 19px; line-height: 1.4; color: var(--suave); }
+.s3 .fuera b { color: var(--coral); }
+
+/* ---------- 4 datos y modelo ---------- */
+.tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.tab { border: 2px solid var(--borde); background: var(--blanco); border-radius: 999px; padding: 11px 24px; font-weight: 800; font-size: 19px; transition: background .2s, color .2s, transform .2s; }
+.tab:hover { transform: translateY(-2px); }
+.tab[aria-selected="true"] { background: var(--hoja); border-color: var(--hoja); color: #fff; }
+.panel { display: none; }
+.panel.on { display: block; animation: rise .5s both; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cards3 .card { padding: 28px 30px; }
+.cards3 .card h3 { margin: 14px 0 8px; font-family: var(--f-titulo); font-weight: 600; font-size: 31px; }
+.cards3 .card p { margin: 0; font-size: 21px; line-height: 1.4; color: var(--suave); }
+.banner { margin-top: 22px; padding: 18px 24px; border-radius: 20px; background: var(--amarillo); color: var(--amarillo-t); font-size: 21px; font-weight: 700; line-height: 1.35; }
+.cards5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.cards5 .card { padding: 24px 18px; display: grid; gap: 8px; align-content: start; min-height: 250px; }
+.cards5 .id { font-family: var(--f-titulo); font-weight: 700; font-size: 38px; color: var(--hoja); }
+.cards5 .num { font-family: var(--f-titulo); font-size: 34px; font-weight: 600; line-height: 1.05; }
+.cards5 p { margin: 0; font-size: 18px; line-height: 1.35; color: var(--suave); }
+.kdd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.kdd span { padding: 14px 22px; border-radius: 18px; font-size: 21px !important; background: var(--blanco); border: 2px solid var(--borde); font-weight: 800; font-size: 17px; animation: pop .4s both; animation-delay: calc(var(--k) * 140ms); }
+.kdd i { color: var(--claro); font-style: normal; font-size: 24px; }
+.metas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.metas .card { text-align: center; padding: 24px 14px; }
+.metas b { display: block; font-family: var(--f-titulo); font-size: 42px; color: var(--hoja); font-weight: 600; }
+.metas span { font-size: 18px; color: var(--suave); }
+.consumo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; align-items: center; }
+.consumo svg { width: 100%; height: auto; }
+.consumo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.consumo li { padding: 18px 22px; border-radius: 20px; background: var(--menta); font-size: 21px; line-height: 1.35; }
+.consumo li b { color: var(--bosque); }
+
+/* ---------- 5 arquitectura ---------- */
+.arch { width: 100%; max-width: 1040px; height: auto; display: block; margin: 0 auto; }
+.node rect { fill: var(--blanco); stroke: var(--borde); stroke-width: 2.5; transition: stroke .2s, fill .2s; }
+.node { cursor: pointer; }
+.node:hover rect, .node.sel rect { stroke: var(--hoja); fill: var(--menta); }
+.node text { font-family: var(--f-cuerpo); fill: var(--tinta); }
+.node .n1 { font-weight: 800; font-size: 17px; } .node .n2 { font-size: 13px; fill: var(--suave); }
+.edge { fill: none; stroke: var(--claro); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 8 8; animation: dash 1.2s linear infinite; }
+.edge.dim { stroke: #C9B9E8; }
+.elab { font-family: var(--f-cuerpo); font-size: 12.5px; font-weight: 700; fill: var(--bosque); }
+.archinfo { margin: 6px 0 12px; min-height: 28px; font-size: 18px; font-weight: 700; color: var(--bosque); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.facts .card { padding: 14px 18px; }
+.facts b { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--hoja); margin-bottom: 4px; }
+.facts span { font-size: 17px; }
+
+/* ---------- 6 base de datos ---------- */
+.er { position: relative; height: 440px; margin-top: 34px; }
+.er .col { position: absolute; width: 330px; padding: 14px 18px; cursor: pointer; transition: transform .2s, border-color .2s, background .2s; }
+.er .col:hover { transform: translateY(-3px); }
+.er .col.sel { border-color: var(--hoja); background: var(--menta); }
+.er .col.rel { border-color: var(--claro); background: #F6FAEF; }
+.er .col h3 { margin: 0 0 8px; font-family: var(--f-titulo); font-size: 24px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.er .col h3 em { font-style: normal; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--bg); color: var(--fg); letter-spacing: .06em; }
+.er .col ul { margin: 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.er .col li b { color: var(--hoja); font-size: 12px; margin-right: 6px; }
+.er svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.er path { fill: none; stroke: var(--claro); stroke-width: 3; stroke-dasharray: 8 8; animation: dash 1.4s linear infinite; }
+.er .rl { font-family: var(--f-cuerpo); font-size: 14px; font-weight: 800; fill: var(--bosque); }
+.er .nota { position: absolute; left: 822px; top: 235px; width: 330px; padding: 18px 20px; background: var(--amarillo); border-color: #EBDDA0; box-shadow: 0 4px 0 #EBDDA0; cursor: default; color: var(--amarillo-t); }
+.er .nota b { display: block; font-family: var(--f-titulo); font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+.er .nota span { font-size: 16px; }
+.erinfo { margin: 0; font-size: 18px; font-weight: 700; color: var(--bosque); min-height: 28px; }
+
+/* ---------- 7 materias ---------- */
+.mats { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 236px; gap: 16px; }
+.mat { text-align: left; padding: 18px 22px; border-radius: 24px; background: var(--blanco); border: 2px solid var(--borde); box-shadow: 0 4px 0 var(--borde); display: grid; gap: 6px; align-content: start; height: 236px; overflow: hidden; transition: transform .2s, background .2s; }
+.mat:hover { transform: translateY(-3px); }
+.mat h3 { margin: 0; font-family: var(--f-titulo); font-size: 30px; font-weight: 600; line-height: 1.1; }
+.mat .doc { font-size: 17px; color: var(--suave); font-weight: 700; }
+.mat .corto { font-size: 22px; line-height: 1.3; }
+.mat .mas { display: none; font-size: 17.5px; line-height: 1.3; color: var(--bosque); }
+.mat .mas b { color: var(--hoja); }
+.mat[aria-expanded="true"] { background: var(--menta); border-color: var(--hoja); }
+.mat[aria-expanded="true"] .mas { display: grid; gap: 4px; }
+.mat[aria-expanded="true"] .corto, .mat[aria-expanded="true"] .doc { display: none; }
+.mat .lead { font-size: 15px; font-weight: 800; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; background: var(--bg); color: var(--fg); justify-self: start; text-transform: uppercase; }
+
+/* ---------- 8 demo ---------- */
+.demo { display: grid; grid-template-columns: 270px 1fr; gap: 40px; align-items: start; }
+.phone { width: 250px; border-radius: 42px; padding: 12px; background: var(--tinta); box-shadow: 0 10px 0 var(--borde); position: relative; margin: 0 auto; }
+.phone::before { content: ''; position: absolute; left: 50%; top: 18px; width: 70px; height: 18px; margin-left: -35px; background: #0f2a1d; border-radius: 12px; z-index: 2; }
+.screen { border-radius: 32px; overflow: hidden; background: var(--crema); aspect-ratio: 412 / 915; position: relative; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+.screen img.on { opacity: 1; }
+.demoR .who-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
+.demoR .who-tabs .tab[aria-selected="true"] { background: var(--bg); color: var(--fg); border-color: var(--fg); }
+.demoR h3 { margin: 0; font-family: var(--f-titulo); font-size: 40px; font-weight: 600; }
+.demoR .api { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 18px; background: var(--menta); padding: 6px 12px; border-radius: 10px; display: inline-block; margin: 8px 0 6px; color: var(--bosque); }
+.demoR .wid { margin: 0 0 18px; font-size: 19px; color: var(--suave); }
+.estados { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.estados .tab { padding: 8px 16px; font-size: 16px; }
+.estdesc { padding: 18px 22px; border-radius: 20px; background: var(--blanco); border: 2px solid var(--borde); font-size: 24px; font-weight: 700; min-height: 110px; line-height: 1.3; }
+.demoR .auto { margin-top: 12px; background: none; border: 2px dashed var(--borde); border-radius: 999px; padding: 6px 16px; font-weight: 800; font-size: 15px; color: var(--suave); }
+.demoR .nota { margin: 10px 0 0; font-size: 14px; color: var(--suave); }
+
+/* ---------- 9 reparto y cronograma ---------- */
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+.rol { padding: 20px 24px; border-radius: 24px; background: var(--bg); color: var(--fg); }
+.rol h3 { margin: 0; font-family: var(--f-titulo); font-size: 31px; font-weight: 600; }
+.rol p { margin: 2px 0 0; font-size: 19px; font-weight: 700; }
+.rol small { color: inherit; opacity: .9; font-size: 16px; display: block; margin-top: 8px; line-height: 1.35; }
+.tl { position: relative; padding-top: 6px; }
+.tl .line { position: absolute; left: 52px; right: 52px; top: 50px; height: 6px; border-radius: 6px; background: var(--borde); }
+.tl .prog { position: absolute; left: 52px; top: 50px; height: 6px; border-radius: 6px; background: var(--claro); width: 0; transition: width 1.6s cubic-bezier(.2,.7,.2,1) .5s; }
+.is-active .tl .prog { width: calc(100% - 104px); }
+.weeks { position: relative; display: grid; grid-template-columns: repeat(11, 1fr); }
+.wk { background: none; border: 0; padding: 0; display: grid; justify-items: center; gap: 6px; }
+.wk .dot { width: 50px; height: 50px; border-radius: 50%; background: var(--blanco); border: 4px solid var(--claro); display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 600; font-size: 21px; transition: transform .2s, background .2s; }
+.wk:hover .dot, .wk[aria-selected="true"] .dot { transform: scale(1.18); background: var(--hoja); border-color: var(--hoja); color: #fff; }
+.wk.hito .dot { border-color: var(--coral); }
+.wk.hito:hover .dot, .wk.hito[aria-selected="true"] .dot { background: var(--coral); border-color: var(--coral); }
+.wk .f { font-size: 15px; font-weight: 700; color: var(--suave); }
+.wk .h { font-size: 13px; font-weight: 800; color: var(--coral); min-height: 14px; text-transform: uppercase; letter-spacing: .04em; }
+.wkinfo { margin-top: 22px; padding: 20px 26px; border-radius: 22px; background: var(--blanco); border: 2px solid var(--borde); font-size: 23px; display: flex; gap: 18px; align-items: center; min-height: 104px; line-height: 1.3; }
+.wkinfo b { font-family: var(--f-titulo); font-size: 28px; font-weight: 600; white-space: nowrap; }
+
+/* ---------- 10 riesgos ---------- */
+.s10-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 26px; align-items: start; }
+.risks { display: grid; gap: 18px; }
+.risk { text-align: left; padding: 22px 26px; border-radius: 24px; background: var(--blanco); border: 2px solid var(--borde); box-shadow: 0 4px 0 var(--borde); display: grid; gap: 6px; transition: background .25s; }
+.risk .q { font-size: 26px; line-height: 1.2; font-weight: 800; display: flex; gap: 10px; align-items: baseline; justify-content: space-between; }
+.risk .q span { font-size: 16px; color: var(--suave); font-weight: 700; white-space: nowrap; }
+.risk .a { display: none; font-size: 22px; line-height: 1.35; color: var(--bosque); }
+.risk[aria-expanded="true"] { background: var(--menta); border-color: var(--hoja); }
+.risk[aria-expanded="true"] .a { display: block; }
+.next h3 { margin: 0 0 14px; font-family: var(--f-titulo); font-size: 34px; font-weight: 600; }
+.next ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.next li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 22px; line-height: 1.3; }
+.next li::before { content: ''; width: 18px; height: 18px; margin-top: 4px; border-radius: 50% 50% 50% 0; background: var(--claro); transform: rotate(-45deg); }
+.cierre { margin: 30px 0 0; display: flex; align-items: center; gap: 18px; }
+.cierre img { width: 110px; height: 110px; border-radius: 50%; border: 4px solid var(--claro); object-fit: cover; animation: bob 5s ease-in-out infinite; }
+.cierre p { margin: 0; font-family: var(--f-titulo); font-size: 36px; font-weight: 600; line-height: 1.15; color: var(--hoja); }
+
+/* ---------- barra inferior ---------- */
+.bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding-bottom: 8px; }
+.chip-sp { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; padding: 5px 14px 5px 6px; border-radius: 999px; background: var(--blanco); border: 2px solid var(--borde); min-width: 0; }
+.chip-sp i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--f-titulo); font-size: 13px; flex: none; }
+.chip-sp .tm { font-weight: 700; color: var(--suave); }
+.path { position: relative; height: 40px; min-width: 0; }
+.path .rail { position: absolute; left: 22px; right: 22px; top: 18px; height: 5px; border-radius: 5px; background: var(--borde); }
+.path .done { position: absolute; left: 22px; top: 18px; height: 5px; border-radius: 5px; background: var(--claro); width: 0; transition: width .6s ease; }
+.path .stops { position: absolute; left: 22px; right: 22px; top: 0; bottom: 0; }
+.stop { position: absolute; top: 12px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 3px solid var(--claro); background: var(--crema); padding: 0; transition: background .3s, border-color .3s; }
+.stop.past { background: var(--claro); }
+.stop:hover { border-color: var(--hoja); }
+.guia { position: absolute; top: -2px; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; border: 3px solid var(--hoja); overflow: hidden; transition: left .6s cubic-bezier(.3,.7,.2,1); box-shadow: 0 3px 0 var(--borde); background: var(--verdesuave); z-index: 3; pointer-events: none; }
+.guia img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ctrl { display: flex; gap: 8px; align-items: center; }
+.btn { border: 2px solid var(--borde); background: var(--blanco); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-2px); background: var(--menta); }
+.btn.round { width: 42px; height: 42px; padding: 0; justify-content: center; font-size: 18px; }
+.btn[aria-pressed="true"] { background: var(--hoja); color: #fff; border-color: var(--hoja); }
+.notes {
+  position: absolute; right: 28px; bottom: 76px; width: min(460px, calc(100% - 56px)); max-height: 62%; overflow: auto;
+  background: var(--blanco); border: 2px solid var(--borde); border-radius: 22px; box-shadow: 0 6px 0 var(--borde); padding: 16px 20px 18px; z-index: 10;
+}
+.notes h4 { margin: 0 0 8px; font-family: var(--f-titulo); font-size: 20px; font-weight: 600; }
+.notes .par { margin: 0 0 12px; font-size: 16px; line-height: 1.5; }
+.notes .par b { display: inline-block; margin-right: 6px; padding: 1px 10px; border-radius: 999px; background: var(--bg); color: var(--fg); font-size: 13px; }
+@media (max-width: 760px) {
+  .bar { grid-template-columns: 1fr auto; }
+  .path { grid-column: 1 / -1; order: 3; }
+  .chip-sp .tm { display: none; }
+  .btn .tx { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="app">
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage">
+
+      <!-- 1 · PORTADA -->
+      <section class="slide s1" data-title="Portada" data-speaker="maria">
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+        <div class="s1-left">
+          <p class="eyebrow rise" style="--i:0">UIDE · Sede Loja · Proyecto integrador · Fase I</p>
+          <h1 class="logo rise" style="--i:1">SENDA</h1>
+          <p class="lema rise" style="--i:2">Encuentra tu camino. Brote te acompaña en cada paso.</p>
+          <p class="sub rise" style="--i:3">Orientación vocacional con inteligencia artificial y minería de datos para estudiantes de 2.º y 3.º de bachillerato de Catacocha</p>
+          <div class="team rise" style="--i:4">
+            <span class="pill p-maria">María Guanca · Líder de la app</span>
+            <span class="pill p-aurora">Aurora Zhuma · IA y datos</span>
+            <span class="pill p-steven">Steven Chininin · Backend y seguridad</span>
+          </div>
+          <ul class="meta rise" style="--i:5">
+            <li>Cliente: Unidad Educativa Paltas · DECE</li>
+            <li>Grupo 4</li>
+            <li>Quinto nivel “A”</li>
+            <li>Mgtr. Richard Armijos</li>
+            <li>26 de noviembre de 2026</li>
+          </ul>
+          <p class="materias rise" style="--i:6">Integra seis materias: Programación Móvil · Minería de Datos · Inteligencia Artificial · Estructura de Datos · Ingeniería de Software · Gestión y Seguridad en Redes</p>
+        </div>
+        <div class="s1-right rise" style="--i:2">
+          <div class="brote-ring"><img data-brote alt="Brote, la mascota de Senda"></div>
+          <div class="orbit">
+            <div class="o t-R" style="--a:0deg"><span>R</span></div>
+            <div class="o t-I" style="--a:60deg"><span>I</span></div>
+            <div class="o t-A" style="--a:120deg"><span>A</span></div>
+            <div class="o t-S" style="--a:180deg"><span>S</span></div>
+            <div class="o t-E" style="--a:240deg"><span>E</span></div>
+            <div class="o t-C" style="--a:300deg"><span>C</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · PROBLEMA -->
+      <section class="slide s2" data-title="El problema" data-speaker="maria">
+        <header class="head"><p class="eyebrow rise" style="--i:0">El problema</p><h2 class="title rise" style="--i:1">Elegir carrera sin información sale caro</h2></header>
+        <div class="s2-grid">
+          <article class="card stat rise" style="--i:2">
+            <div class="big"><span data-count="20.46" data-dec="2">20,46</span> %</div>
+            <p>de los universitarios del país abandonó su carrera en 2023</p>
+            <small>Teleamazonas (2023)</small>
+          </article>
+          <article class="card stat rise" style="--i:3">
+            <p class="lbl">Profesionales del DECE por estudiantes</p>
+            <div>
+              <div class="barrow"><span>La norma</span><div class="track"><i class="fill" style="--w:34.6%"></i></div><b>1 : 450</b></div>
+              <div class="barrow"><span>Se llegó a</span><div class="track"><i class="fill alert" style="--w:100%"></i></div><b>1 : 1 300</b></div>
+            </div>
+            <p>Y solo el 54,4 % de los colegios fiscales tiene DECE.</p>
+            <small>Beltrán (2023) · El Diario (2025)</small>
+          </article>
+          <article class="card stat route rise" style="--i:4">
+            <p class="lbl">Estudiar fuera de Catacocha</p>
+            <svg viewBox="0 0 360 150" aria-label="Ruta de Catacocha a Loja">
+              <path id="rutaLoja" d="M30 112 C110 140 230 20 330 42" fill="none" stroke="var(--claro)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 11" style="animation: dash 1.4s linear infinite"/>
+              <circle cx="30" cy="112" r="11" fill="var(--hoja)"/><circle cx="330" cy="42" r="11" fill="var(--coral)"/>
+              <text x="30" y="142" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="15" font-weight="800" fill="var(--tinta)">Catacocha</text>
+              <text x="330" y="24" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="15" font-weight="800" fill="var(--tinta)">Loja</text>
+              <circle r="9" fill="var(--amarillo-t)"><animateMotion dur="4s" repeatCount="indefinite" path="M30 112 C110 140 230 20 330 42"/></circle>
+            </svg>
+            <p class="trip">85 km · 1 h 50 min</p>
+            <small>Bus: USD 3 a 11 por trayecto · Rome2Rio (2026)</small>
+          </article>
+        </div>
+        <p class="foot rise" style="--i:6">En la Unidad Educativa Paltas hay 929 estudiantes y 56 docentes. Hoy el DECE se coordina con un grupo de WhatsApp y reuniones de vez en cuando.</p>
+      </section>
+
+      <!-- 3 · SOLUCIÓN -->
+      <section class="slide s3" data-title="La solución" data-speaker="maria">
+        <header class="head"><p class="eyebrow rise" style="--i:0">La solución</p><h2 class="title rise" style="--i:1">Un tutor que escucha y una ruta que se puede costear</h2></header>
+        <div class="s3-grid">
+          <ol class="steps">
+            <li class="rise p-maria" style="--i:2"><span class="n">1</span><div><b>Cinco sesiones con Brote</b><span>Gustos, materias, metas, valores y tu realidad para estudiar</span></div></li>
+            <li class="rise p-aurora" style="--i:3"><span class="n">2</span><div><b>Tu perfil RIASEC</b><span>Un radar de seis tipos que crece desde la primera sesión</span></div></li>
+            <li class="rise p-steven" style="--i:4"><span class="n">3</span><div><b>Tus 3 carreras</b><span>Con su porcentaje de afinidad y el porqué</span></div></li>
+            <li class="rise p-maria" style="--i:5"><span class="n">4</span><div><b>Dónde estudiarlas</b><span>Instituciones cercanas, costo por semestre y distancia</span></div></li>
+            <li class="rise p-aurora" style="--i:6"><span class="n">5</span><div><b>Apoyo si lo necesitas</b><span>Ante frases de tristeza o ansiedad, te deriva al DECE</span></div></li>
+          </ol>
+          <div>
+            <div class="card radar-card rise" style="--i:3">
+              <svg id="radar" viewBox="0 0 300 290" width="300" height="290" aria-label="Radar RIASEC de ejemplo"></svg>
+              <small>Perfil de ejemplo del prototipo</small>
+            </div>
+            <div class="users rise" style="--i:5; margin-top:14px">
+              <span class="pill">Estudiante</span><span class="pill">Representante legal</span><span class="pill">Orientador del DECE</span><span class="pill">Administrador</span>
+            </div>
+            <p class="fuera rise" style="--i:6"><b>Fuera del alcance:</b> diagnóstico psicológico · versión para iPhone · estudiantes universitarios. Senda orienta, no decide.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · DATOS Y MODELO -->
+      <section class="slide s4" data-title="Datos y modelo de IA" data-speaker="aurora">
+        <header class="head"><p class="eyebrow rise" style="--i:0">Datos y modelo de IA</p><h2 class="title rise" style="--i:1">Tres modelos, cinco fuentes de datos</h2></header>
+        <div class="tabs rise" style="--i:2" role="tablist" id="tabs4">
+          <button class="tab" role="tab" aria-selected="true" data-p="p4a">Para qué sirve</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="p4b">Datos</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="p4c">Entrenamiento</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="p4d">Consumo</button>
+        </div>
+        <div class="panel on" id="p4a">
+          <div class="cards3">
+            <div class="card"><span class="pill p-aurora">Random Forest</span><h3>Perfil dominante</h3><p>Estima el tipo R, I, A, S, E o C aun con respuestas incompletas, para que el radar avance desde la sesión 1.</p></div>
+            <div class="card"><span class="pill p-maria">Similitud de coseno</span><h3>Top 3 de carreras</h3><p>Calcula el % de afinidad con cada carrera y filtra por presupuesto y modalidad.</p></div>
+            <div class="card"><span class="pill p-steven">Texto (TF-IDF)</span><h3>Señales y alerta</h3><p>Extrae intereses de las respuestas abiertas y detecta frases de riesgo para derivar al DECE.</p></div>
+          </div>
+          <div class="banner">¿Por qué no un “if”? El perfil depende de 48 respuestas que se combinan, y una persona puede puntuar alto en tres tipos a la vez. Claude pregunta y explica; no calcula el perfil.</div>
+        </div>
+        <div class="panel" id="p4b">
+          <div class="cards5">
+            <div class="card"><span class="id">D1</span><span class="num">145 828</span><p>tests RIASEC reales (Open-Source Psychometrics)</p></div>
+            <div class="card"><span class="id">D2</span><span class="num">~900</span><p>ocupaciones con 6 puntajes (O*NET 30.3)</p></div>
+            <div class="card"><span class="id">D3</span><span class="num">SENESCYT</span><p>oferta académica oficial; se filtra Loja</p></div>
+            <div class="card"><span class="id">D4</span><span class="num">Propio</span><p>instituciones cercanas con costo, modalidad y distancia</p></div>
+            <div class="card"><span class="id">D5</span><span class="num">20</span><p>estudiantes del piloto: 10 de 2.º y 10 de 3.º, con consentimiento y anónimos</p></div>
+          </div>
+          <div class="banner">Las respuestas reales de D5 se piden al plantel con el formulario de consentimiento. Mientras tanto se desarrolla con 20 conversaciones ficticias.</div>
+        </div>
+        <div class="panel" id="p4c">
+          <div class="kdd"><span style="--k:0">Selección</span><i>›</i><span style="--k:1">Limpieza</span><i>›</i><span style="--k:2">Transformación</span><i>›</i><span style="--k:3">Minería</span><i>›</i><span style="--k:4">Evaluación</span></div>
+          <p class="foot" style="margin-bottom:14px">Se entrena en Google Colab con Python, pandas y scikit-learn. El cuaderno de análisis de D1 ya está hecho.</p>
+          <div class="metas">
+            <div class="card"><b>F1 &gt; 0,80</b><span>Random Forest, validación cruzada de 5</span></div>
+            <div class="card"><b>Silueta &gt; 0,25</b><span>K-means</span></div>
+            <div class="card"><b>Top 3 ≥ 40 %</b><span>carrera real dentro de las 3</span></div>
+            <div class="card"><b>Recall 100 %</b><span>20 frases de riesgo de prueba</span></div>
+          </div>
+          <div class="banner">Son metas planificadas: todavía no son resultados.</div>
+        </div>
+        <div class="panel" id="p4d">
+          <div class="consumo">
+            <svg viewBox="0 0 520 180" aria-label="La app llama a una API que carga el modelo">
+              <rect x="6" y="50" width="130" height="80" rx="18" fill="var(--blanco)" stroke="var(--borde)" stroke-width="3"/><text x="71" y="86" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="600" fill="var(--tinta)">App</text><text x="71" y="108" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="13" fill="var(--suave)">Flutter</text>
+              <rect x="195" y="50" width="130" height="80" rx="18" fill="var(--menta)" stroke="var(--hoja)" stroke-width="3"/><text x="260" y="86" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="600" fill="var(--tinta)">API</text><text x="260" y="108" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="13" fill="var(--suave)">Cloud Function</text>
+              <rect x="384" y="50" width="130" height="80" rx="18" fill="var(--amarillo)" stroke="#E4D28A" stroke-width="3"/><text x="449" y="86" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="600" fill="var(--amarillo-t)">Modelo</text><text x="449" y="108" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="13" fill="var(--amarillo-t)">.pkl + JSON</text>
+              <path d="M136 82 L195 82" class="edge" /><path d="M325 82 L384 82" class="edge" /><path d="M195 108 L136 108" class="edge dim"/><path d="M384 108 L325 108" class="edge dim"/>
+              <circle r="6" fill="var(--hoja)"><animateMotion dur="2s" repeatCount="indefinite" path="M136 82 L195 82 L325 82 L384 82"/></circle>
+              <circle r="6" fill="var(--lila-t)"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M384 108 L325 108 L195 108 L136 108"/></circle>
+              <text x="165" y="70" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="11.5" font-weight="700" fill="var(--bosque)">respuestas</text>
+              <text x="165" y="128" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="11.5" font-weight="700" fill="var(--lila-t)">perfil, top 3</text>
+            </svg>
+            <ul>
+              <li><b>API y no TensorFlow Lite:</b> un Random Forest de scikit-learn no se convierte directo y el catálogo cambia cada semestre sin publicar otra versión.</li>
+              <li><b>En el teléfono:</b> solo el modo sin IA, con los mini retos, para zonas con mala conexión.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · ARQUITECTURA -->
+      <section class="slide s5" data-title="Arquitectura" data-speaker="steven">
+        <header class="head"><p class="eyebrow rise" style="--i:0">Arquitectura e infraestructura</p><h2 class="title rise" style="--i:1">La app nunca habla directo con la IA</h2></header>
+        <svg class="arch rise" style="--i:2" viewBox="0 0 1100 372" id="arch" aria-label="Diagrama de arquitectura de Senda">
+          <!-- aristas -->
+          <path class="edge" d="M75 145 C75 40, 170 38, 250 38"/>
+          <path class="edge" d="M150 172 L300 172"/>
+          <path class="edge dim" d="M300 208 L150 208"/>
+          <path class="edge" d="M550 158 C615 158, 620 40, 700 40"/>
+          <path class="edge dim" d="M700 62 C630 62, 625 176, 550 176"/>
+          <path class="edge" d="M550 188 L700 188"/>
+          <path class="edge dim" d="M700 212 L550 212"/>
+          <path class="edge" d="M410 240 L410 290"/>
+          <path class="edge" d="M520 323 L700 323"/>
+          <path class="edge" d="M950 190 L890 190" style="stroke-dasharray:4 7"/>
+          <!-- puntos que viajan -->
+          <circle r="6" fill="var(--hoja)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M150 172 L300 172"/></circle>
+          <circle r="6" fill="var(--lila-t)"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M300 208 L150 208"/></circle>
+          <circle r="6" fill="var(--hoja)"><animateMotion dur="2.6s" repeatCount="indefinite" path="M550 158 C615 158, 620 40, 700 40"/></circle>
+          <circle r="6" fill="var(--lila-t)"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M700 62 C630 62, 625 176, 550 176"/></circle>
+          <circle r="6" fill="var(--hoja)"><animateMotion dur="2s" repeatCount="indefinite" path="M550 188 L700 188"/></circle>
+          <circle r="6" fill="var(--lila-t)"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M700 212 L550 212"/></circle>
+          <circle r="6" fill="var(--hoja)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M410 240 L410 290"/></circle>
+          <circle r="6" fill="var(--hoja)"><animateMotion dur="2.6s" repeatCount="indefinite" path="M520 323 L700 323"/></circle>
+          <circle r="5" fill="var(--amarillo-t)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M950 190 L890 190"/></circle>
+          <circle r="6" fill="var(--hoja)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M75 145 C75 40, 170 38, 250 38"/></circle>
+          <!-- etiquetas -->
+          <text class="elab" x="86" y="26">correo / token</text>
+          <text class="elab" x="156" y="165">estudiante responde</text>
+          <text class="elab" x="156" y="226" style="fill:var(--lila-t)">pregunta · perfil · top 3</text>
+          <text class="elab" x="578" y="95" style="fill:var(--bosque)">texto anónimo →</text>
+          <text class="elab" x="578" y="118" style="fill:var(--lila-t)">← pregunta / explicación</text>
+          <text class="elab" x="562" y="182">6 puntajes →</text>
+          <text class="elab" x="562" y="230" style="fill:var(--lila-t)">← perfil, % afinidad</text>
+          <text class="elab" x="422" y="270">código · perfil · avance · alertas</text>
+          <text class="elab" x="540" y="314">perfiles con permiso y alertas →</text>
+          <text class="elab" x="920" y="178" text-anchor="middle">modelo</text><text class="elab" x="920" y="208" text-anchor="middle">.pkl</text>
+          <!-- nodos -->
+          <g class="node" data-info="App Senda: Flutter para Android. Solo habla con nuestra API; nunca con Claude."><rect x="0" y="145" width="150" height="90" rx="18"/><text class="n1" x="75" y="182" text-anchor="middle">App Senda</text><text class="n2" x="75" y="204" text-anchor="middle">Flutter · Android</text></g>
+          <g class="node" data-info="Firebase Authentication: cuentas con correo. Si el estudiante es menor de 18, la cuenta espera el consentimiento del representante."><rect x="250" y="10" width="170" height="56" rx="16"/><text class="n1" x="335" y="34" text-anchor="middle">Authentication</text><text class="n2" x="335" y="52" text-anchor="middle">Firebase</text></g>
+          <g class="node" data-info="Cloud Functions (Python): la API de Senda con /chat, /perfil y /ofertas. Guarda la clave de Claude, borra nombres, teléfonos y correos y aplica el filtro de presupuesto."><rect x="300" y="140" width="250" height="100" rx="20"/><text class="n1" x="425" y="180" text-anchor="middle">Cloud Functions</text><text class="n2" x="425" y="202" text-anchor="middle">API de Senda · Python</text><text class="n2" x="425" y="220" text-anchor="middle">anonimiza · reglas</text></g>
+          <g class="node" data-info="API de Claude (modelo Haiku): hace la siguiente pregunta y explica las recomendaciones. Recibe solo texto anónimo."><rect x="700" y="10" width="190" height="66" rx="16"/><text class="n1" x="795" y="38" text-anchor="middle">API de Claude</text><text class="n2" x="795" y="58" text-anchor="middle">Anthropic · Haiku</text></g>
+          <g class="node" data-info="Modelos de minería: Random Forest exportado a .pkl y perfiles de carreras en JSON. Las funciones los cargan y calculan el perfil y el top 3."><rect x="700" y="145" width="190" height="90" rx="18"/><text class="n1" x="795" y="182" text-anchor="middle">Modelos</text><text class="n2" x="795" y="204" text-anchor="middle">Random Forest (.pkl)</text><text class="n2" x="795" y="220" text-anchor="middle">perfiles de carreras (JSON)</text></g>
+          <g class="node" data-info="Google Colab: aquí se entrena con D1, D2 y D4 y se valida con D5. Exporta el modelo para las funciones."><rect x="950" y="160" width="140" height="60" rx="16"/><text class="n1" x="1020" y="186" text-anchor="middle">Colab</text><text class="n2" x="1020" y="205" text-anchor="middle">entrenamiento (KDD)</text></g>
+          <g class="node" data-info="Cloud Firestore: base de datos con usuarios, sesiones, perfiles, ofertas y alertas. Guarda códigos, nunca nombres."><rect x="330" y="290" width="190" height="66" rx="16"/><text class="n1" x="425" y="318" text-anchor="middle">Cloud Firestore</text><text class="n2" x="425" y="338" text-anchor="middle">5 colecciones</text></g>
+          <g class="node" data-info="Panel del orientador: el DECE ve los perfiles de quienes dieron permiso y recibe las alertas de apoyo."><rect x="700" y="290" width="190" height="66" rx="16"/><text class="n1" x="795" y="318" text-anchor="middle">Panel del orientador</text><text class="n2" x="795" y="338" text-anchor="middle">DECE</text></g>
+        </svg>
+        <p class="archinfo" id="archInfo">Toca un componente para ver qué hace.</p>
+        <div class="facts rise" style="--i:4">
+          <div class="card"><b>Backend</b><span>Firebase: Authentication y Cloud Functions en Python</span></div>
+          <div class="card"><b>Base de datos</b><span>Cloud Firestore, 5 colecciones</span></div>
+          <div class="card"><b>Despliegue</b><span>Hoy local y API simulada; en la nube en la semana 9</span></div>
+          <div class="card"><b>Por qué</b><span>Sin servidores, cuota gratuita, SDK oficial. Claude y no Gemini: es para menores</span></div>
+        </div>
+      </section>
+
+      <!-- 6 · BASE DE DATOS -->
+      <section class="slide s6" data-title="Base de datos" data-speaker="steven">
+        <header class="head"><p class="eyebrow rise" style="--i:0">Base de datos</p><h2 class="title rise" style="--i:1">Un código en lugar de un nombre</h2></header>
+        <p class="erinfo" id="erInfo">Toca una colección para ver con qué se relaciona.</p>
+        <div class="er rise" style="--i:2" id="er">
+          <svg viewBox="0 0 1152 440" aria-hidden="true">
+            <path d="M330 90 L411 90"/><text class="rl" x="352" y="78">1 : N</text>
+            <path d="M741 90 L822 90"/><text class="rl" x="763" y="78">1 : N</text>
+            <path d="M165 178 L165 235"/><text class="rl" x="177" y="212">1 : 1</text>
+            <path d="M330 300 L411 300"/><text class="rl" x="346" y="288">N : M</text>
+            <path d="M170 -4 C170 -50, 992 -50, 992 -4"/><text class="rl" x="560" y="-34">1 : N</text>
+          </svg>
+          <article class="card col" data-k="usuarios" style="left:0;top:0"><h3>usuarios <em class="p-maria">PK</em></h3><ul><li><b>PK</b>codigo_usuario</li><li>rol · edad · curso</li><li>consentimiento y del representante</li><li>comparte_con_dece</li><li>presupuesto_semestre · modalidad</li></ul></article>
+          <article class="card col" data-k="sesiones" style="left:411px;top:0"><h3>sesiones <em class="p-aurora">+ mensajes</em></h3><ul><li><b>PK</b>id_sesion</li><li><b>FK</b>codigo_usuario</li><li>numero (1–5) · estado</li><li>fecha_inicio · fecha_fin</li><li>mensajes [ ] (subcolección)</li></ul></article>
+          <article class="card col" data-k="alertas" style="left:822px;top:0"><h3>alertas <em class="p-steven">DECE</em></h3><ul><li><b>PK</b>id_alerta</li><li><b>FK</b>codigo_usuario</li><li><b>FK</b>id_sesion</li><li>nivel · fecha</li><li>atendida_por_dece</li></ul></article>
+          <article class="card col" data-k="perfiles" style="left:0;top:235px"><h3>perfiles <em class="p-aurora">RIASEC</em></h3><ul><li><b>PK·FK</b>codigo_usuario</li><li>R · I · A · S · E · C</li><li>perfil_dominante · codigo_holland</li><li>top3 [id_oferta, afinidad]</li></ul></article>
+          <article class="card col" data-k="ofertas" style="left:411px;top:235px"><h3>ofertas <em class="p-maria">D4</em></h3><ul><li><b>PK</b>id_oferta</li><li>institucion · tipo · carrera</li><li>modalidad · duracion_semestres</li><li>costo_semestre_usd · ciudad</li><li>distancia_km · tiempo_bus_min</li><li>fuente_url · fecha_consulta</li></ul></article>
+          <article class="card nota"><b>Privacidad</b><span>Nunca se guarda el nombre junto a las respuestas. La lista que une nombre y código queda solo con el DECE. Así se cumple la LOPDP.</span></article>
+        </div>
+      </section>
+
+      <!-- 7 · MATERIAS -->
+      <section class="slide s7" data-title="Integración con las materias" data-speaker="aurora">
+        <header class="head"><p class="eyebrow rise" style="--i:0">Integración con las materias</p><h2 class="title rise" style="--i:1">Seis materias, un solo proyecto</h2></header>
+        <div class="mats" id="mats"></div>
+        <p class="foot rise" style="--i:8; margin-top:16px; font-size:19px">Toca una materia para ver qué sale de ella, en qué semana y quién la lidera.</p>
+      </section>
+
+      <!-- 8 · DEMO -->
+      <section class="slide s8" data-title="Demo" data-speaker="demo">
+        <header class="head"><p class="eyebrow rise" style="--i:0">Demo</p><h2 class="title rise" style="--i:1">Cada integrante muestra su pantalla</h2></header>
+        <div class="demo">
+          <div class="phone rise" style="--i:2"><div class="screen" id="screen"></div></div>
+          <div class="demoR rise" style="--i:3">
+            <div class="who-tabs" id="whoTabs" role="tablist">
+              <button class="tab p-maria" role="tab" aria-selected="true" data-w="maria">María</button>
+              <button class="tab p-aurora" role="tab" aria-selected="false" data-w="aurora">Aurora</button>
+              <button class="tab p-steven" role="tab" aria-selected="false" data-w="steven">Steven</button>
+            </div>
+            <h3 id="dNombre"></h3>
+            <span class="api" id="dApi"></span>
+            <p class="wid" id="dWid"></p>
+            <div class="estados" id="estados" role="tablist">
+              <button class="tab" role="tab" data-e="carga">Carga</button>
+              <button class="tab" role="tab" data-e="error">Error</button>
+              <button class="tab" role="tab" data-e="vacio">Vacío</button>
+              <button class="tab" role="tab" data-e="datos">Con datos</button>
+            </div>
+            <div class="estdesc" id="estDesc"></div>
+            <button class="auto" id="auto" aria-pressed="false">Recorrer los 4 estados solos</button>
+            <p class="nota">Vista previa generada con la app. En la demo en vivo se muestra en el teléfono.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 · REPARTO Y CRONOGRAMA -->
+      <section class="slide s9" data-title="Reparto y cronograma" data-speaker="maria">
+        <header class="head"><p class="eyebrow rise" style="--i:0">Reparto y cronograma</p><h2 class="title rise" style="--i:1">De la semana 6 a la entrega del 8 de febrero</h2></header>
+        <div class="roles">
+          <div class="rol p-maria rise" style="--i:2"><h3>María</h3><p>Líder de la app</p><small>Pantallas, estado, Google Play · Programación Móvil y Estructura de Datos</small></div>
+          <div class="rol p-aurora rise" style="--i:3"><h3>Aurora</h3><p>Líder de IA y datos · cliente</p><small>Modelos, prompts, D4 y D5 · Minería de Datos e Inteligencia Artificial</small></div>
+          <div class="rol p-steven rise" style="--i:4"><h3>Steven</h3><p>Backend y seguridad · Scrum</p><small>Functions, Firestore, despliegue · Ingeniería de Software y Redes</small></div>
+        </div>
+        <div class="tl rise" style="--i:5">
+          <div class="line"></div><div class="prog"></div>
+          <div class="weeks" id="weeks"></div>
+        </div>
+        <div class="wkinfo rise" style="--i:6" id="wkInfo"></div>
+      </section>
+
+      <!-- 10 · RIESGOS -->
+      <section class="slide s10" data-title="Riesgos y próximos pasos" data-speaker="aurora">
+        <header class="head"><p class="eyebrow rise" style="--i:0">Riesgos y próximos pasos</p><h2 class="title rise" style="--i:1">Lo que puede fallar y qué hacemos</h2></header>
+        <div class="s10-grid">
+          <div class="risks" id="risks"></div>
+          <div class="next rise" style="--i:5">
+            <h3>La próxima semana</h3>
+            <ul>
+              <li>Navegación entre las pantallas de los tres integrantes</li>
+              <li>Backend local en el emulador, con /ofertas</li>
+              <li>Dataset D4 completo e integración de D1 a D4</li>
+              <li>Pedir la autorización del plantel (semana 8)</li>
+            </ul>
+            <div class="cierre"><img data-brote alt="Brote"><p>Senda no elige por ti: te ayuda a elegir.</p></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <aside class="notes" id="notes" hidden></aside>
+  </div>
+
+  <nav class="bar" aria-label="Controles de la presentación">
+    <div class="chip-sp" id="chipSp"></div>
+    <div class="path" id="path"><div class="rail"></div><div class="done" id="done"></div><div class="stops" id="stops"></div></div>
+    <div class="ctrl">
+      <button class="btn" id="bNotes" aria-pressed="false" title="Guion (tecla N)">Guion</button>
+      <button class="btn" id="bFull" title="Pantalla completa (tecla F)">Pantalla completa</button>
+      <button class="btn round" id="bPrev" aria-label="Anterior">‹</button>
+      <button class="btn round" id="bNext" aria-label="Siguiente">›</button>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var BROTE = "__IMG_brote__";
+  var IMGS = {
+    maria:  { carga: "__IMG_maria_carga__",  error: "__IMG_maria_error__",  vacio: "__IMG_maria_vacio__",  datos: "__IMG_maria_datos__" },
+    aurora: { carga: "__IMG_aurora_carga__", error: "__IMG_aurora_error__", vacio: "__IMG_aurora_vacio__", datos: "__IMG_aurora_datos__" },
+    steven: { carga: "__IMG_steven_carga__", error: "__IMG_steven_error__", vacio: "__IMG_steven_vacio__", datos: "__IMG_steven_datos__" }
+  };
+  var QUIEN = {
+    maria:  { n: "María",  ini: "M", rol: "Líder de la app", cls: "p-maria" },
+    aurora: { n: "Aurora", ini: "A", rol: "Líder de IA y datos", cls: "p-aurora" },
+    steven: { n: "Steven", ini: "S", rol: "Líder de backend y seguridad", cls: "p-steven" }
+  };
+  /* Guion por diapositiva: quién habla, tiempo y texto. Total aproximado: 10 minutos. */
+  var NOTAS = [
+    { t: "0:30", p: [["maria", "Buenas tardes. Somos el grupo 4: María Guanca, Aurora Zhuma y Steven Chininin. Presentamos Senda, una app para que los estudiantes de segundo y tercero de bachillerato de Catacocha elijan su carrera con información. Nuestro cliente es la Unidad Educativa Paltas, a través de su DECE. El proyecto junta las seis materias del nivel, y hoy lo explicamos desde Programación Móvil, mostrando la pantalla que cada uno construyó."]] },
+    { t: "0:50", p: [["maria", "Elegir mal la carrera cuesta. En Ecuador, el 20,46 % de los universitarios abandonó su carrera en 2023. La orientación en los colegios fiscales no alcanza: la norma dice un profesional del DECE por cada 450 estudiantes, pero se llegó a uno por cada 1300. Y en Catacocha, equivocarse también significa pagar transporte: Loja está a 85 kilómetros, casi dos horas en bus. En la Unidad Educativa Paltas hay 929 estudiantes. Nos reunimos por Zoom el 14 de noviembre con el rector y la psicóloga María Estrella, del DECE, que hoy se coordina con un grupo de WhatsApp y reuniones."]] },
+    { t: "0:50", p: [["maria", "Senda funciona en cinco sesiones con Brote, un tutor de inteligencia artificial que hace una pregunta a la vez. Con las respuestas arma el perfil con el modelo RIASEC, recomienda tres carreras con su porcentaje de afinidad y muestra dónde estudiarlas, con costo y distancia. Si el estudiante escribe frases de tristeza o ansiedad, no diagnostica: lo deriva al DECE. Tenemos cuatro tipos de usuario. Quedan fuera el diagnóstico psicológico, el iPhone y los universitarios: el piloto es con 20 estudiantes, diez de segundo y diez de tercero."]] },
+    { t: "1:15", p: [["aurora", "Yo explico los datos y el modelo. Usamos tres modelos: un Random Forest que estima el perfil dominante aunque las respuestas estén incompletas, un recomendador por similitud de coseno que da el top 3 y filtra por presupuesto, y un clasificador de texto que detecta frases de riesgo. No basta un if, porque el perfil depende de 48 respuestas que se combinan. Los datos son 145 828 respuestas reales al test RIASEC, unas 900 ocupaciones de O*NET, la oferta de SENESCYT, nuestro dataset de instituciones cercanas y las respuestas de los 20 estudiantes del piloto, con consentimiento y anónimas. Entrenamos en Google Colab con scikit-learn; la meta es un F1 mayor a 0,80, y todavía son metas, no resultados. La app lo usa por una API, no dentro del teléfono."]] },
+    { t: "1:15", p: [["steven", "Yo explico la arquitectura. La app Flutter nunca habla directo con la inteligencia artificial: llama a nuestras Cloud Functions en Firebase, que guardan la clave de Claude, borran nombres, teléfonos y correos y envían solo texto anónimo. Las funciones también cargan los modelos y leen y escriben en Firestore. Elegimos Firebase porque no hay que administrar servidores, tiene cuota gratuita y el SDK para Flutter es oficial. Hoy no hay backend desplegado: las pantallas usan una API simulada, y en la semana 9 lo desplegamos en la nube. Usamos Claude y no Gemini porque los términos de Gemini no permiten apps para menores de 18 años."]] },
+    { t: "0:30", p: [["steven", "En Firestore tenemos cinco colecciones: usuarios, sesiones con sus mensajes, perfiles, ofertas y alertas. Guardamos un código de usuario, nunca el nombre junto a las respuestas. Un usuario tiene varias sesiones y un perfil, las alertas apuntan a la sesión, y el perfil se relaciona con las ofertas por su top 3. Así cumplimos la ley de protección de datos personales."]] },
+    { t: "0:50", p: [["aurora", "Este proyecto junta seis materias. Minería de Datos pone el proceso KDD y los datos. Inteligencia Artificial, el tutor Brote. Estructura de Datos, una tabla hash para buscar fichas, un heap para el top 3 y un grafo de carreras parecidas. Ingeniería de Software, las historias de usuario y los contratos de la API. Redes, la clasificación de los datos por sensibilidad. Y Programación Móvil, la app: las pantallas, la API simulada y el radar con fl_chart. En cada una marcamos en qué semana aporta."]] },
+    { t: "2:15", p: [
+      ["maria", "Mi pantalla es Mis carreras. Consume el perfil del estudiante y muestra el radar RIASEC y el top 3 con su afinidad. Mientras carga hay un indicador; si falla la conexión, un mensaje con Reintentar; si todavía no completa una sesión, le pide empezar; y con datos, el radar y las tarjetas. Los datos son de ejemplo del prototipo."],
+      ["aurora", "La mía es la sesión con el tutor. Brote pregunta y el estudiante responde escribiendo o tocando una opción. Mientras espera aparece Brote está escribiendo; si falla, una burbuja con Reintentar que no pierde el mensaje; la primera vez, un saludo inicial. Siempre avisa que es una IA y que solo llega texto anónimo."],
+      ["steven", "Mi pantalla es ¿Dónde estudiar?. Filtra por carrera, presupuesto, tipo de institución y modalidad, ordenadas por distancia desde Catacocha, con el costo por semestre y de toda la carrera. Los datos salen de nuestro dataset de noviembre de 2026; lo que no se publica aparece como consultar. Carga con esqueleto, error sin conexión y vacío si nada cabe en el presupuesto."]
+    ] },
+    { t: "0:50", p: [["maria", "Repartimos así: yo lidero la app y Estructura de Datos; Aurora, Inteligencia Artificial y Minería de Datos; Steven, Ingeniería de Software, Redes y el backend. El cronograma va de la semana 6 al 8 de febrero. Los hitos: Fase II en la semana 10, con la app conectada al backend; Riverpod y pruebas en la 13; IA en la app y análisis de protección de datos en la 14; Google Play en prueba interna en la 15; y entrega final en la 16. Con Navidad y Año Nuevo, dejamos lo fuerte terminado hasta el 23 de diciembre."]] },
+    { t: "0:50", p: [["aurora", "Tres riesgos nos preocupan. Que el plantel no autorice a tiempo las pruebas con menores: pedimos la autorización en la semana 8 y, si no llega, seguimos con conversaciones ficticias. Que el modelo no llegue a F1 0,80: volvemos a la transformación de datos y revisamos con el DECE. Y que alguien se atrase o falle un servicio: revisamos cada semana, hay suplentes y, si falla la IA, la app pasa al modo sin IA. Lo que viene es la navegación entre pantallas, el dataset D4 completo y el backend local. Senda no elige por ti: te ayuda a elegir. Gracias."]] }
+  ];
+  var MATERIAS = [
+    { n: "Programación Móvil", d: "Richard Armijos", c: "Las pantallas, la API simulada y el radar", m: ["Aporta: las tres pantallas de la Fase I, la API simulada y el mapa de navegación.", "Semanas: 13 (Riverpod y pruebas) y 15 (Google Play)."], l: "maria" },
+    { n: "Minería de Datos", d: "Byron Jaramillo", c: "Datos, perfil RIASEC y afinidad", m: ["Aporta: proceso KDD, datasets D1 a D5, motor de afinidad y alerta de apoyo.", "Semanas: 6 a 12 (modelos y evaluación)."], l: "aurora" },
+    { n: "Inteligencia Artificial", d: "Milton Palacios", c: "El tutor Brote con Claude", m: ["Aporta: prompt socrático, explicación de recomendaciones y modo guiado sin IA.", "Semana: 14 (IA en la app)."], l: "aurora" },
+    { n: "Estructura de Datos", d: "Charlie Cárdenas", c: "Tabla hash, heap y grafo", m: ["Aporta: tabla hash para fichas, heap para el top 3 y grafo de carreras con BFS.", "Semanas: 11 y 12."], l: "maria" },
+    { n: "Ingeniería de Software", d: "Charlie Cárdenas", c: "Historias de usuario y contratos", m: ["Aporta: historias de usuario, contratos de la API, UML y tablero de GitHub Projects.", "Semanas: desde la 6, con cada sprint."], l: "steven" },
+    { n: "Gestión y Seguridad en Redes", d: "Juan Sanmartín", c: "Datos por sensibilidad y red segura", m: ["Aporta: clasificación de datos, reglas de Firestore, HTTPS, ACL, VPN IPsec y Syslog.", "Semanas: 7 y 14."], l: "steven" }
+  ];
+  var DEMO = {
+    maria:  { nombre: "María · Mis carreras", api: "GET /perfil/{codigo}", wid: "Radar RIASEC con fl_chart, tarjetas con LinearProgressIndicator, RefreshIndicator",
+      e: { carga: "Carga: un indicador mientras llega el perfil.", error: "Error: mensaje claro y botón Reintentar.", vacio: "Vacío: pide completar la primera sesión.", datos: "Con datos: radar de 6 tipos y las 3 carreras con su afinidad." } },
+    aurora: { nombre: "Aurora · Sesión con el tutor", api: "GET /chat/historial · POST /chat", wid: "Chat con ListView, TextField, respuestas rápidas e indicador de escritura",
+      e: { carga: "Carga: Brote está escribiendo…", error: "Error: burbuja con Reintentar; el mensaje no se pierde.", vacio: "Vacío: saludo inicial de Brote y botón para empezar.", datos: "Con datos: conversación de la sesión 4 y opciones de respuesta." } },
+    steven: { nombre: "Steven · ¿Dónde estudiar?", api: "GET /ofertas?carrera=…&presupuesto=…", wid: "DropdownButton, Slider, FilterChips, ListView y esqueleto con shimmer",
+      e: { carga: "Carga: tarjetas esqueleto mientras llegan las ofertas.", error: "Error: Sin conexión y botón Reintentar.", vacio: "Vacío: no hay ofertas con ese presupuesto; opción de quitar filtros.", datos: "Con datos: ofertas ordenadas por distancia, con costo por semestre y de la carrera." } }
+  };
+  var SEMANAS = [
+    ["6", "30 nov", "Navegación entre pantallas, backend local con /ofertas, D4 completo e integración de D1 a D4.", 0],
+    ["7", "7 dic", "Registro y consentimiento, Firestore con 5 colecciones, /chat para las sesiones 1 y 2 y K-means.", 0],
+    ["8", "14 dic", "Sesiones 3 a 5 y mini retos, modo guiado sin IA, primer Random Forest y solicitud de D5 al plantel.", 0],
+    ["9", "21 dic", "Semana corta de Navidad: Random Forest y motor de afinidad listos, Functions en Firebase.", 0],
+    ["10", "28 dic", "Fase II del proyecto: demo con la app conectada al backend en la nube (cinco sesiones, radar y modo sin IA).", "Fase II"],
+    ["11", "4 ene", "Top 3, ficha de carrera y ¿Dónde estudiar? con datos reales de Firestore y filtros.", 0],
+    ["12", "11 ene", "Evaluación y ajuste de los modelos e informe integrador actualizado.", 0],
+    ["13", "18 ene", "Gestión de estado con Riverpod y pruebas unitarias y de widget.", "Riverpod"],
+    ["14", "25 ene", "IA en la app: alerta de apoyo, panel del orientador y análisis de protección de datos (LOPDP).", "IA + LOPDP"],
+    ["15", "1 feb", "Publicación en Google Play (prueba interna) y pruebas con los 20 estudiantes del piloto.", "Play"],
+    ["16", "8 feb", "Entrega final: repositorio, Android App Bundle firmado y demostración en el teléfono.", "Entrega"]
+  ];
+  var RIESGOS = [
+    { q: "El plantel no autoriza a tiempo las pruebas con menores", s: "Datos D5", a: "Pedimos la autorización en la semana 8. Si no llega para la 12, seguimos con conversaciones ficticias revisadas por el DECE y lo documentamos como limitación." },
+    { q: "El modelo no alcanza F1 > 0,80", s: "Modelo", a: "Volvemos a la transformación de datos, revisamos con el DECE la equivalencia O*NET y carreras y, si hace falta, mostramos el código Holland de tres letras." },
+    { q: "Alguien se atrasa o falla un servicio externo", s: "Equipo y nube", a: "Revisión semanal en GitHub Projects, suplentes por parte y, si falla la IA, la app pasa al modo sin IA." }
+  ];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stage = $("#stage"), viewport = $("#viewport");
+  var slides = $$(".slide");
+  var N = slides.length, cur = 0;
+
+  $$("img[data-brote]").forEach(function (im) { im.src = BROTE; });
+
+  /* ---- escala del escenario 1280x720 ---- */
+  function fit() {
+    var r = viewport.getBoundingClientRect();
+    var s = Math.min(r.width / 1280, r.height / 720);
+    stage.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+
+  /* ---- chip de quien habla en cada diapositiva ---- */
+  slides.forEach(function (sl) {
+    var k = sl.getAttribute("data-speaker");
+    var w = document.createElement("div");
+    w.className = "who " + (QUIEN[k] ? QUIEN[k].cls : "");
+    if (QUIEN[k]) {
+      w.innerHTML = "<i>" + QUIEN[k].ini + "</i>" + QUIEN[k].n;
+    } else {
+      w.innerHTML = "<i style='background:var(--menta);color:var(--hoja)'>3</i>María · Aurora · Steven";
+    }
+    sl.appendChild(w);
+  });
+
+  /* ---- camino con Brote ---- */
+  var stops = $("#stops"), guia = document.createElement("div");
+  guia.className = "guia"; guia.innerHTML = "<img alt=''>"; guia.firstChild.src = BROTE;
+  stops.appendChild(guia);
+  var stopEls = slides.map(function (sl, i) {
+    var b = document.createElement("button");
+    b.className = "stop"; b.style.left = (i / (N - 1) * 100) + "%";
+    b.setAttribute("aria-label", "Ir a " + (i + 1) + ": " + sl.getAttribute("data-title"));
+    b.title = (i + 1) + ". " + sl.getAttribute("data-title");
+    b.addEventListener("click", function () { go(i); });
+    stops.appendChild(b); return b;
+  });
+
+  /* ---- contadores ---- */
+  function animateCounts(sl) {
+    $$("[data-count]", sl).forEach(function (el) {
+      var to = parseFloat(el.getAttribute("data-count")), dec = +el.getAttribute("data-dec") || 0;
+      var fmt = function (v) { return v.toFixed(dec).replace(".", ","); };
+      if (reduce) { el.textContent = fmt(to); return; }
+      var t0 = performance.now(), dur = 1400;
+      (function tick(now) {
+        var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e);
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }
+
+  /* ---- navegación ---- */
+  function renderNotes() {
+    var n = NOTAS[cur], box = $("#notes"), t = slides[cur].getAttribute("data-title");
+    var h = "<h4>" + (cur + 1) + ". " + t + " · " + n.t + "</h4>";
+    n.p.forEach(function (x) { h += "<p class='par'><b class='" + QUIEN[x[0]].cls + "'>" + QUIEN[x[0]].n + "</b>" + x[1] + "</p>"; });
+    box.innerHTML = h;
+  }
+  function renderChip() {
+    var k = slides[cur].getAttribute("data-speaker"), c = $("#chipSp");
+    if (QUIEN[k]) c.innerHTML = "<span class='" + QUIEN[k].cls + "' style='display:contents'><i>" + QUIEN[k].ini + "</i></span>" + QUIEN[k].n + " <span class='tm'>· " + NOTAS[cur].t + "</span>";
+    else c.innerHTML = "<i style='background:var(--menta);color:var(--hoja)'>3</i>Los tres <span class='tm'>· " + NOTAS[cur].t + "</span>";
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    slides.forEach(function (s, k) {
+      s.classList.toggle("is-active", k === i);
+      s.classList.toggle("is-prev", k < i);
+    });
+    cur = i;
+    var pct = i / (N - 1) * 100;
+    guia.style.left = pct + "%";
+    $("#done").style.width = "calc((100% - 44px) * " + (i / (N - 1)) + ")";
+    stopEls.forEach(function (b, k) { b.classList.toggle("past", k <= i); });
+    renderChip(); renderNotes();
+    $("#bPrev").disabled = i === 0; $("#bNext").disabled = i === N - 1;
+    try { history.replaceState(null, "", "#s" + (i + 1)); } catch (e) {}
+    animateCounts(slides[i]);
+    if (i !== 7) stopAuto();
+  }
+  $("#bPrev").addEventListener("click", function () { go(cur - 1); });
+  $("#bNext").addEventListener("click", function () { go(cur + 1); });
+  $("#bNotes").addEventListener("click", function () {
+    var b = $("#bNotes"), on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", on); $("#notes").hidden = !on;
+  });
+  $("#bFull").addEventListener("click", function () {
+    try {
+      if (!document.fullscreenElement) { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () {}); }
+      else document.exitFullscreen();
+    } catch (e) {}
+  });
+  document.addEventListener("fullscreenchange", function () { setTimeout(fit, 60); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    var k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); go(cur + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
+    else if (k === "Home") go(0); else if (k === "End") go(N - 1);
+    else if (k === "n" || k === "N") $("#bNotes").click();
+    else if (k === "f" || k === "F") $("#bFull").click();
+  });
+  var tx = null;
+  viewport.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener("touchend", function (e) {
+    if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* ---- 3: radar ---- */
+  (function radar() {
+    var svg = $("#radar"), cx = 150, cy = 140, R = 100, NS = "http://www.w3.org/2000/svg";
+    var tipos = [["Realista", "R", 24, "#A0482A"], ["Investigador", "I", 59, "#1F6A99"], ["Artístico", "A", 49, "#5A3FA0"], ["Social", "S", 53, "#2F7A3A"], ["Emprendedor", "E", 30, "#7A5A00"], ["Convencional", "C", 19, "#A8324E"]];
+    var pt = function (i, r) { var a = -Math.PI / 2 + i * Math.PI / 3; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    var el = function (n, at) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+    [1, .66, .33].forEach(function (f) { el("polygon", { points: tipos.map(function (_, i) { return pt(i, R * f).join(","); }).join(" "), fill: "none", stroke: "#DCE7CF", "stroke-width": 2 }); });
+    var poly = el("polygon", { points: tipos.map(function (t, i) { return pt(i, R * t[2] / 100 * 1.25).join(","); }).join(" "), fill: "rgba(169,207,134,.5)", stroke: "#3F7A24", "stroke-width": 3.5, "stroke-linejoin": "round" });
+    poly.style.transformOrigin = cx + "px " + cy + "px";
+    if (!reduce) poly.style.animation = "pulso 4s ease-in-out infinite";
+    tipos.forEach(function (t, i) {
+      var p = pt(i, R * t[2] / 100 * 1.25); el("circle", { cx: p[0], cy: p[1], r: 4.5, fill: "#3F7A24" });
+      var q = pt(i, R + 22), tx = el("text", { x: q[0], y: q[1] + 5, "text-anchor": "middle", "font-family": "Fredoka, sans-serif", "font-size": 14, "font-weight": 600, fill: t[3] });
+      tx.textContent = t[0];
+    });
+  })();
+  var st = document.createElement("style"); st.textContent = "@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}"; document.head.appendChild(st);
+
+  /* ---- 4: pestañas ---- */
+  $$("#tabs4 .tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$("#tabs4 .tab").forEach(function (x) { x.setAttribute("aria-selected", x === b); });
+      $$("#p4a,#p4b,#p4c,#p4d").forEach(function (p) { p.classList.toggle("on", p.id === b.getAttribute("data-p")); });
+    });
+  });
+
+  /* ---- 5: arquitectura ---- */
+  $$("#arch .node").forEach(function (g) {
+    g.addEventListener("click", function () {
+      $$("#arch .node").forEach(function (x) { x.classList.toggle("sel", x === g); });
+      $("#archInfo").textContent = g.getAttribute("data-info");
+    });
+  });
+
+  /* ---- 6: base de datos ---- */
+  var REL = {
+    usuarios: { rel: ["sesiones", "alertas", "perfiles"], t: "usuarios: tiene varias sesiones (1:N), un perfil (1:1) y puede generar alertas (1:N)." },
+    sesiones: { rel: ["usuarios", "alertas"], t: "sesiones: pertenece a un usuario (N:1), guarda sus mensajes y puede generar alertas (1:N)." },
+    alertas: { rel: ["usuarios", "sesiones"], t: "alertas: apunta al usuario y a la sesión donde se detectó la frase de riesgo; las atiende el DECE." },
+    perfiles: { rel: ["usuarios", "ofertas"], t: "perfiles: uno por usuario (1:1); su top 3 apunta a ofertas (N:M)." },
+    ofertas: { rel: ["perfiles"], t: "ofertas (D4): instituciones con costo y distancia; el top 3 de un perfil las referencia (N:M)." }
+  };
+  $$("#er .col").forEach(function (c) {
+    c.addEventListener("click", function () {
+      var k = c.getAttribute("data-k");
+      $$("#er .col").forEach(function (x) {
+        var kk = x.getAttribute("data-k");
+        x.classList.toggle("sel", kk === k); x.classList.toggle("rel", REL[k].rel.indexOf(kk) >= 0);
+      });
+      $("#erInfo").textContent = REL[k].t;
+    });
+  });
+
+  /* ---- 7: materias ---- */
+  var mats = $("#mats");
+  MATERIAS.forEach(function (m, i) {
+    var b = document.createElement("button");
+    b.className = "mat rise"; b.style.setProperty("--i", i + 2); b.setAttribute("aria-expanded", "false");
+    b.innerHTML = "<h3>" + m.n + "</h3><span class='doc'>" + m.d + "</span><span class='corto'>" + m.c + "</span>" +
+      "<span class='mas'><span>" + m.m[0] + "</span><span>" + m.m[1] + "</span></span>" +
+      "<span class='lead " + QUIEN[m.l].cls + "'>Lidera " + QUIEN[m.l].n + "</span>";
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-expanded") !== "true";
+      $$(".mat", mats).forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+      b.setAttribute("aria-expanded", on);
+    });
+    mats.appendChild(b);
+  });
+
+  /* ---- 8: demo ---- */
+  var who = "maria", est = "datos", autoT = null;
+  var screenEl = $("#screen");
+  Object.keys(IMGS).forEach(function (p) {
+    Object.keys(IMGS[p]).forEach(function (e) {
+      var im = document.createElement("img"); im.src = IMGS[p][e]; im.alt = "Pantalla de " + QUIEN[p].n + ", estado " + e;
+      im.setAttribute("data-k", p + "-" + e); screenEl.appendChild(im);
+    });
+  });
+  function paintDemo() {
+    var d = DEMO[who];
+    $("#dNombre").textContent = d.nombre; $("#dApi").textContent = d.api; $("#dWid").textContent = d.wid;
+    $("#estDesc").textContent = d.e[est];
+    $$("#whoTabs .tab").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-w") === who); });
+    $$("#estados .tab").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-e") === est); });
+    $$("img", screenEl).forEach(function (im) { im.classList.toggle("on", im.getAttribute("data-k") === who + "-" + est); });
+  }
+  function stopAuto() { if (autoT) { clearInterval(autoT); autoT = null; } var a = $("#auto"); a.setAttribute("aria-pressed", "false"); a.textContent = "Recorrer los 4 estados solos"; }
+  $$("#whoTabs .tab").forEach(function (b) { b.addEventListener("click", function () { who = b.getAttribute("data-w"); paintDemo(); }); });
+  $$("#estados .tab").forEach(function (b) { b.addEventListener("click", function () { stopAuto(); est = b.getAttribute("data-e"); paintDemo(); }); });
+  $("#auto").addEventListener("click", function () {
+    if (autoT) { stopAuto(); return; }
+    var orden = ["carga", "error", "vacio", "datos"], i = 0;
+    est = orden[0]; paintDemo();
+    var a = $("#auto"); a.setAttribute("aria-pressed", "true"); a.textContent = "Detener";
+    autoT = setInterval(function () { i = (i + 1) % 4; est = orden[i]; paintDemo(); }, 2400);
+  });
+  paintDemo();
+
+  /* ---- 9: cronograma ---- */
+  var weeks = $("#weeks");
+  SEMANAS.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.className = "wk" + (s[3] ? " hito" : ""); b.setAttribute("aria-selected", "false");
+    b.innerHTML = "<span class='h'>" + (s[3] || "") + "</span><span class='dot'>" + s[0] + "</span><span class='f'>" + s[1] + "</span>";
+    b.addEventListener("click", function () { showWeek(i); });
+    b.addEventListener("mouseenter", function () { showWeek(i); });
+    weeks.appendChild(b);
+  });
+  function showWeek(i) {
+    var s = SEMANAS[i];
+    $$(".wk", weeks).forEach(function (b, k) { b.setAttribute("aria-selected", k === i); });
+    $("#wkInfo").innerHTML = "<b>Semana " + s[0] + " · " + s[1] + "</b><span>" + s[2] + "</span>";
+  }
+  showWeek(4);
+
+  /* ---- 10: riesgos ---- */
+  var risks = $("#risks");
+  RIESGOS.forEach(function (r, i) {
+    var b = document.createElement("button");
+    b.className = "risk rise"; b.style.setProperty("--i", i + 2); b.setAttribute("aria-expanded", i === 0 ? "true" : "false");
+    b.innerHTML = "<span class='q'>" + r.q + "<span>" + r.s + "</span></span><span class='a'>" + r.a + "</span>";
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-expanded") !== "true";
+      $$(".risk", risks).forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+      b.setAttribute("aria-expanded", on);
+    });
+    risks.appendChild(b);
+  });
+
+  /* ---- arranque ---- */
+  fit();
+  var h = parseInt((location.hash || "").replace("#s", ""), 10);
+  go(isNaN(h) ? 0 : h - 1);
+  setTimeout(fit, 120);
+})();
+</script>

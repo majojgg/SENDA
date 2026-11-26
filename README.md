@@ -12,7 +12,7 @@ Proyecto integrador del quinto nivel · UIDE Sede Loja · Grupo 4 · Cliente pil
 | `app/` | App Flutter (Android). Fase I: pantallas con API simulada |
 | `backend/` | Cloud Functions en Python, reglas de Firestore y prompts del tutor (**Fase II: todavía vacío**) |
 | `modelo/` | Cuaderno de Colab (KDD), modelos `.pkl` y perfiles de carreras en JSON (se va llenando) |
-| `docs/` | Informe de la Fase I, figuras, capturas, vista previa de pantallas y generador del informe |
+| `docs/` | Informe de la Fase I, figuras, capturas, vista previa de pantallas, generador del informe y la presentación (`docs/presentacion/index.html`, con su `guion.md`) |
 
 ## Requisitos
 
