@@ -137,7 +137,7 @@ class ApiSimulada {
     ofertas = ofertas.where((o) {
       if (carrera != null && o['carrera'] != carrera) return false;
       if (tipo != null && o['tipo'] != tipo) return false;
-      if (modalidad != null && o['modalidad'] != modalidad) return false;
+      if (modalidad != null && !((o['modalidad'] as String?)?.contains(modalidad) ?? false)) return false;
       // Las ofertas sin costo publicado se conservan: la app las muestra como «consultar».
       final costo = o['costo_semestre_usd'] as num?;
       if (presupuesto != null && costo != null && costo > presupuesto) return false;

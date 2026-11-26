@@ -13,7 +13,7 @@
 3. **Coherencia obligatoria:**
    - nombre **SENDA** (nunca "Rumbo", el nombre viejo);
    - mascota **Brote**;
-   - edades **16 a 19 años**;
+   - público: **2.º y 3.º de bachillerato** (decisión del 26-nov-2026; sin estudiantes universitarios). El rango de edad exacto se confirma con el DECE (antes decía 16 a 19 años);
    - IA **Claude (Anthropic)**, **no Gemini**;
    - **Flutter + Firebase**;
    - colegio piloto **Unidad Educativa Paltas** (Catacocha).
@@ -25,6 +25,14 @@
 
 ---
 
+## 0.1 Decisiones recientes del equipo (26-nov-2026) — tienen prioridad sobre el resto del archivo
+
+- **Público:** solo **2.º y 3.º de bachillerato** de la U. E. Paltas. **No** se trabaja con estudiantes universitarios (la app es para que elijan bien *antes* y no abandonen la carrera después). Donde este archivo, el informe de Minería de Datos o las diapositivas digan «16 a 19 años» o «primer ciclo de universidad», vale esta decisión.
+- **Piloto:** **20 estudiantes: 10 de 2.º y 10 de 3.º de bachillerato**, en total (no 10 por paralelo).
+- **Reunión con el cliente:** sábado **14-nov-2026**, virtual, con el rector (Lcdo. Luis Alberto González Pardo) y la psicóloga **María Estrella** (DECE). El DECE usa un grupo de WhatsApp y hace reuniones de vez en cuando. Aún sin confirmar: n.º de profesionales del DECE y n.º de estudiantes de 2.º y 3.º este año lectivo.
+- **Fase I (Programación Móvil):** **2 pantallas por integrante** en `app/lib/screens/{maria,aurora,steven}` con API simulada.
+- **Grupo n.º 4.**
+
 ## 1. Datos generales
 
 | Campo | Detalle |
@@ -33,7 +41,7 @@
 | Universidad | Universidad Internacional del Ecuador (UIDE), **Sede Loja** |
 | Carrera y nivel | Ingeniería en Tecnologías de la Información · **5.º semestre**, paralelo **"A"** |
 | Integrantes | **María Guanca** · **Aurora Zhuma** · **Steven Chininin** |
-| Población objetivo | Estudiantes de **16 a 19 años**: 2.º y 3.º de bachillerato y primer ciclo de universidad |
+| Población objetivo | Estudiantes de **2.º y 3.º de bachillerato** (decisión del 26-nov-2026: **sin universitarios**; antes decía «16 a 19 años, 2.º y 3.º y primer ciclo de universidad»). Piloto: **20 estudiantes, 10 de 2.º y 10 de 3.º**, tomados de todos los paralelos |
 | Zona | **Catacocha**, cabecera del cantón **Paltas**, provincia de **Loja** (zona rural, Ecuador) |
 | Institución piloto | **Unidad Educativa Paltas**: fiscal, Educación General Básica (EGB) y Bachillerato, **929 estudiantes y 56 docentes** |
 | Producto | App **Android en Flutter** con tutor de IA, perfil RIASEC, top 3 de carreras, universidades cercanas con costos y alerta de apoyo |
@@ -81,7 +89,7 @@ Los tres programan. El rol indica de qué responde cada uno.
 
 ## 3. Objetivos y alcance
 
-**Objetivo general:** desarrollar una app móvil que, mediante sesiones guiadas con un tutor de IA y modelos de minería de datos, ayude a los jóvenes de 16 a 19 años de Catacocha a construir su perfil vocacional y elegir una carrera viable según sus intereses, su presupuesto y la oferta académica cercana.
+**Objetivo general:** desarrollar una app móvil que, mediante sesiones guiadas con un tutor de IA y modelos de minería de datos, ayude a los estudiantes de 2.º y 3.º de bachillerato de Catacocha a construir su perfil vocacional y elegir con información una carrera viable según sus intereses, su presupuesto y la oferta académica cercana, para reducir el riesgo de que la abandonen.
 
 **Objetivos específicos (Minería de Datos):**
 1. Integrar 5 fuentes reales (D1–D5) con su diccionario de datos.

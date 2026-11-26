@@ -340,7 +340,7 @@ SALTO_PAGINA()
 # ------------------------- 1. Resumen -------------------------
 RESUMEN = (
     "Senda es una aplicación Android, hecha en Flutter, que ayuda a los estudiantes de segundo y tercero de "
-    "bachillerato de la Unidad Educativa Paltas (Catacocha, Loja) a elegir carrera. En cinco sesiones, un tutor "
+    "bachillerato de la Unidad Educativa Paltas (Catacocha, Loja) a elegir carrera con información y reducir el riesgo de que la abandonen. En cinco sesiones, un tutor "
     "conversacional llamado Brote (API de Claude, llamada desde nuestro backend) les pregunta por sus gustos, "
     "materias, metas, valores y posibilidades reales de estudiar. Con esas respuestas, un modelo Random Forest, "
     "que se entrenará con 145 828 respuestas reales al test RIASEC, estima su perfil vocacional y un motor de "
@@ -370,7 +370,9 @@ P(
     "Básica y Bachillerato, 929 estudiantes y 56 docentes (Escuelas Ecuador, 2026). Funciona en Ventura Encalada y "
     "avenida Panamericana; su teléfono publicado es 07 268 3040 y su correo institucional, uepaltas@gmail.com. "
     "El rector, Lcdo. Luis Alberto González Pardo, participó en la reunión con el equipo y el rectorado autoriza "
-    "el piloto."
+    "el piloto. El piloto se hará con **20 estudiantes: 10 de segundo y 10 de tercero de bachillerato**, tomados "
+    "de todos los paralelos de cada año (no 10 por paralelo). No se trabaja con estudiantes universitarios: lo que "
+    "buscamos es que el estudiante decida bien antes de entrar a la universidad y no abandone después su carrera."
 )
 P(
     "El área con la que trabajamos es el **DECE** (Departamento de Consejería Estudiantil), responsable de la "
@@ -381,8 +383,8 @@ P(
 
 H2("2.2 Qué problema tiene y cómo lo resuelve hoy")
 P(
-    "El proceso que queremos mejorar es la **orientación para elegir carrera** de los estudiantes de tercero de "
-    "bachillerato, unos [[n.º]] por año lectivo."
+    "El proceso que queremos mejorar es la **orientación para elegir carrera** de los estudiantes de segundo y "
+    "tercero de bachillerato. El piloto trabajará con 10 estudiantes de segundo y 10 de tercero."
 )
 P(
     "**Cómo debe funcionar un DECE.** El modelo oficial del Ministerio de Educación organiza el trabajo del DECE "
@@ -396,10 +398,10 @@ P(
     "del Ministerio registraba tres profesionales DECE en el plantel y 126 bachilleres graduados en 2019–2020 "
     "(Ministerio de Educación del Ecuador, 2021); son datos históricos que no atribuimos al equipo actual. En la "
     "reunión virtual del 14 de noviembre de 2026 participaron el rector y la psicóloga del DECE, y el plantel nos "
-    "compartió ejemplos de datos. Todavía no está confirmado cuántos profesionales tiene hoy, cuántos estudiantes "
-    "de tercero hay este año lectivo, si usan Excel, grupos de WhatsApp o charlas de universidades, ni cuánto dura "
-    "el proceso: [[completar con lo que responda el DECE: n.º de profesionales, instrumentos, tiempo de atención "
-    "por estudiante y duración del proceso]]."
+    "compartió ejemplos de datos. Según lo conversado en la reunión, el DECE se apoya en un grupo de WhatsApp y "
+    "hace reuniones de vez en cuando. Todavía no está confirmado cuántos profesionales tiene hoy ni cuántos "
+    "estudiantes de segundo y tercero hay este año lectivo: [[completar con lo que responda el DECE: n.º de "
+    "profesionales, n.º de estudiantes de 2.º y 3.º, tiempo de atención por estudiante y duración del proceso]]."
 )
 P("**Qué sale mal:**", despues=2)
 VINETAS(
@@ -436,21 +438,22 @@ TABLA(
         ],
         [
             "Preguntas que guiaron la reunión",
-            "1. ¿Cómo orientan hoy a los estudiantes de tercero de bachillerato para elegir carrera?\n"
+            "1. ¿Cómo orientan hoy a los estudiantes de segundo y tercero de bachillerato para elegir carrera?\n"
             "2. ¿Cuántos profesionales tiene el DECE y cuántos estudiantes atiende cada uno?\n"
-            "3. ¿Qué instrumentos usan (tests, fichas, Excel, WhatsApp) y cuánto tiempo toma el proceso por estudiante?\n"
+            "3. ¿Qué instrumentos y medios usan (tests, fichas, Excel, grupos de WhatsApp, reuniones) y cuánto tiempo toma el proceso por estudiante?\n"
             "4. ¿Saben a qué carreras e instituciones fueron los bachilleres del año pasado?\n"
             "5. ¿Qué dificultades económicas o de distancia mencionan las familias al elegir dónde estudiar?\n"
             "6. ¿Qué frases o situaciones deberían activar una derivación al DECE?\n"
-            "7. ¿Qué autorizaciones se necesitan (rectorado, Distrito, representantes) para probar la app con estudiantes y cómo se protegen sus datos?",
+            "7. ¿Qué autorizaciones se necesitan (rectorado, Distrito, representantes) para probar la app con 20 estudiantes (10 de 2.º y 10 de 3.º) y cómo se protegen sus datos?",
         ],
         [
             "Hallazgos principales",
             "• El plantel respalda el piloto: el rector y la psicóloga del DECE participaron en la reunión.\n"
             "• El DECE es el punto de contacto para la orientación vocacional y para recibir las alertas de apoyo; por eso Senda deriva a esta oficina y no decide por el estudiante.\n"
             "• Con 929 estudiantes y una norma de un profesional por cada 450, la atención individual depende del número de profesionales, que falta confirmar.\n"
+            "• La coordinación del DECE se apoya en un grupo de WhatsApp y en reuniones ocasionales.\n"
             "• Probar la app con menores requiere autorización del rectorado y consentimiento firmado de los representantes (LOPDP).\n"
-            "• La información que necesitamos (estudiantes de tercero por año, instrumentos actuales y destinos universitarios) todavía no se entrega completa.",
+            "• La información que necesitamos (estudiantes de segundo y tercero por año, instrumentos actuales y destinos universitarios) todavía no se entrega completa.",
         ],
         [
             "Datos o documentos entregados",
@@ -460,7 +463,7 @@ TABLA(
             "Pendiente de confirmar con el plantel",
             "• Nombre completo y título profesional de la psicóloga María Estrella como responsable del DECE.\n"
             "• Cuántos profesionales conforman hoy el departamento.\n"
-            "• Cuántos estudiantes de tercero hay este año lectivo.\n"
+            "• Cuántos estudiantes de segundo y de tercero de bachillerato hay este año lectivo.\n"
             "• Cómo se enteran de que un estudiante necesita ayuda (estudiante, docentes, padres u observación).\n"
             "• Si hacen charlas, talleres, entrevistas individuales o actividades con universidades.\n"
             "• Cada cuánto hacen el seguimiento y cuándo cierran un caso.\n"
@@ -477,7 +480,7 @@ TABLA(
     "Tipos de usuario de Senda",
     ["Usuario", "Quién es", "Qué hace en la app"],
     [
-        ["Estudiante", "Joven de 16 a 19 años de 2.º o 3.º de bachillerato",
+        ["Estudiante", "Estudiante de 2.º o 3.º de bachillerato de la U. E. Paltas (piloto: 10 de cada año)",
          "Se registra, completa las cinco sesiones con el tutor y los mini retos, ve su radar RIASEC, su top 3 de carreras y dónde estudiarlas, y puede borrar sus datos."],
         ["Representante legal", "Padre, madre o tutor del menor de 18 años",
          "Autoriza el uso de la app desde un enlace de consentimiento y revisa con el estudiante los costos del módulo «¿Dónde estudiar?»."],
@@ -494,7 +497,8 @@ H1("4. Objetivos")
 P(
     "**Objetivo general.** Desarrollar una aplicación móvil en Flutter que, mediante sesiones con un tutor de "
     "inteligencia artificial y modelos de minería de datos, ayude a los estudiantes de bachillerato de la Unidad "
-    "Educativa Paltas a construir su perfil vocacional y a elegir una carrera que puedan costear y alcanzar."
+    "Educativa Paltas a construir su perfil vocacional y a elegir con información una carrera que puedan costear y "
+    "alcanzar, para reducir el riesgo de que la abandonen."
 )
 P("**Objetivos específicos** (comprobables en la semana 16):", despues=3)
 VINETAS(
@@ -502,7 +506,7 @@ VINETAS(
         "**OE1.** Implementar las cinco sesiones con el tutor, con su perfil RIASEC en radar y el top 3 de carreras, en una app Android publicada en prueba interna de Google Play y demostrada en el teléfono.",
         "**OE2.** Entrenar un modelo Random Forest que estime el perfil RIASEC dominante con un F1 macro mayor a 0,80 en validación cruzada de 5 particiones, consumido por la app a través de la API de Senda.",
         "**OE3.** Ofrecer el módulo «¿Dónde estudiar?» con al menos 20 ofertas verificadas de instituciones de Paltas, Loja y la región, cada una con costo, modalidad, distancia, fuente y fecha de consulta.",
-        "**OE4.** Validar la app con al menos 20 estudiantes de la U. E. Paltas y lograr que al menos el 70 % considere útil la recomendación en una encuesta de utilidad, con el 100 % de las frases de riesgo de prueba detectadas por la alerta.",
+        "**OE4.** Validar la app con 20 estudiantes de la U. E. Paltas (10 de segundo y 10 de tercero de bachillerato) y lograr que al menos el 70 % considere útil la recomendación en una encuesta de utilidad, con el 100 % de las frases de riesgo de prueba detectadas por la alerta.",
     ]
 )
 
@@ -530,7 +534,8 @@ TABLA(
     [1.3, 6.2, 8.5],
 )
 P(
-    "**Fuera del alcance de este semestre:** diagnóstico psicológico de cualquier tipo; versión para iPhone; "
+    "**Fuera del alcance de este semestre:** diagnóstico psicológico de cualquier tipo; uso con estudiantes universitarios "
+    "(el piloto es solo con segundo y tercero de bachillerato); versión para iPhone; "
     "publicación abierta en Google Play (se llega a la prueba interna); instituciones fuera de la provincia de "
     "Loja y ciudades vecinas; trámites de inscripción, pagos o becas dentro de la app; panel web completo con "
     "reportes (solo un panel básico dentro de la app); chat entre estudiantes u orientadores; notificaciones a "
@@ -570,7 +575,7 @@ TABLA(
 )
 P(
     "**Datos pendientes.** D1, D2 y D3 ya están descargados. D4 se completa en la semana 6. Las respuestas reales "
-    "de D5 se piden al rectorado y al DECE de la U. E. Paltas con el formulario de consentimiento; esperamos las "
+    "de D5 vendrán de los 20 estudiantes del piloto (10 de segundo y 10 de tercero) y se piden al rectorado y al DECE de la U. E. Paltas con el formulario de consentimiento; esperamos las "
     "primeras en la semana 11. Mientras tanto, el desarrollo se hace con 20 conversaciones ficticias."
 )
 H2("6.3 Entrenamiento")
@@ -765,32 +770,32 @@ TABLA(
     [
         ["Programación Móvil (Richard Armijos)",
          "Widgets de Flutter, layouts, consumo de APIs con http, estados de carga/error/vacío",
-         "Las seis pantallas de la sección 8, la API simulada con MockClient y el mapa de navegación. Semana 13: Riverpod y pruebas; semana 15: prueba interna en Google Play",
+         "Las seis pantallas de la sección 8 (radar con fl_chart, «Mis carreras», «Ficha de carrera», chat con el tutor, mini retos, «¿Dónde estudiar?» y detalle), la API simulada con MockClient y el mapa de navegación. Semana 13: Riverpod y pruebas; semana 15: prueba interna en Google Play",
          "Código en app/ (lib/screens, lib/services), pruebas de widget de las seis pantallas (flutter test), capturas y videos",
-         "María Guanca (cada integrante, su pantalla)"],
+         "María Guanca (cada integrante, sus pantallas)"],
         ["Minería de Datos (Byron Jaramillo)",
-         "Proceso KDD, limpieza, K-means, Random Forest, métricas",
-         "Datasets D1–D5, el perfil RIASEC, el motor de afinidad y el filtro de presupuesto de la sección 6",
-         "Informe de Minería de Datos (24 nov 2026) y cuaderno de Colab en modelo/",
+         "Proceso KDD (selección, preprocesamiento, transformación, minería y evaluación), limpieza de datos, K-means, Random Forest, similitud de coseno, minería de texto y métricas",
+         "Datasets D1–D5, el perfil RIASEC, los clústeres, el modelo que predice el perfil dominante, el motor de afinidad con filtro de presupuesto y la alerta de apoyo (sección 6)",
+         "Informe de Minería de Datos (24 nov 2026) y cuaderno de Colab de EDA y preprocesamiento de D1 en modelo/",
          "Aurora Zhuma"],
         ["Inteligencia Artificial (Milton Palacios)",
-         "[[temas vistos: p. ej. agentes, PLN, uso de LLM]]",
-         "El tutor Brote con Claude: prompts por sesión, explicación de las recomendaciones y alerta de apoyo. Aporta en la semana 14 (IA en la app)",
-         "Prompts versionados en backend/prompts, pruebas con 20 conversaciones y la pantalla del tutor",
+         "Modelos de clasificación y agrupamiento (Random Forest, clústeres) y uso de un modelo de lenguaje (LLM) con instrucciones o prompts",
+         "El tutor Brote (Claude Haiku) con prompt socrático que adapta sus preguntas al perfil que se forma y explica las recomendaciones, el modo guiado sin IA y la descripción de cada tipo de perfil. Aporta en la semana 14 (IA en la app)",
+         "Prompts versionados en backend/prompts, pruebas con 20 conversaciones ficticias y las pantallas de Aurora",
          "Aurora Zhuma"],
         ["Estructura de Datos (Charlie Cárdenas)",
-         "[[temas vistos: p. ej. tablas hash, colas de prioridad, grafos]]",
-         "Tabla hash para buscar fichas por id_oferta, heap para el top 3 y grafo de carreras parecidas recorrido con BFS. Aporta en las semanas 11 y 12",
+         "Tablas hash, colas de prioridad (heap) y grafos con recorrido BFS",
+         "Tabla de carreras con claves únicas (id_oferta) y tabla hash para buscar fichas en O(1), heap para el top 3 y grafo de carreras parecidas recorrido con BFS. Aporta en las semanas 11 y 12",
          "Código en backend/ y app/lib/core con pruebas",
          "María Guanca"],
         ["Ingeniería de Software (Charlie Cárdenas)",
-         "[[temas vistos: p. ej. requisitos, Scrum, UML]]",
-         "Historias de usuario de la sección 5, contratos de la API (/perfil, /chat, /ofertas, ya aplicados en la API simulada), diagramas UML y el tablero de GitHub Projects con el que seguimos el cronograma de la sección 11",
-         "docs/ y tablero de GitHub Projects",
+         "Requisitos e historias de usuario, Scrum, diagramas UML y pruebas",
+         "Historias de usuario de la sección 5, contratos de la API (/perfil, /carreras, /chat, /retos, /ofertas, ya aplicados en la API simulada), esquema de datos en JSON, diagramas UML, pruebas del cálculo de afinidad y el tablero de GitHub Projects con el que seguimos el cronograma de la sección 11",
+         "docs/, tablero de GitHub Projects y pruebas de widget",
          "Steven Chininin"],
         ["Gestión y Seguridad en Redes (Juan Sanmartín)",
-         "[[temas vistos: p. ej. ACL, VPN, Syslog]]",
-         "Clasificación de los datos por sensibilidad, reglas de seguridad de Firestore, HTTPS y topología de la red del orientador con ACL, VPN IPsec y Syslog. Aporta en las semanas 7 y 14",
+         "Clasificación de datos por sensibilidad, listas de control de acceso (ACL), VPN IPsec y registro Syslog",
+         "Clasificación de los datos del proyecto por sensibilidad, reglas de seguridad de Firestore, HTTPS y topología de la red del orientador con ACL, VPN IPsec y Syslog. Aporta en las semanas 7 y 14",
          "Topología en Packet Tracer en docs/redes",
          "Steven Chininin"],
     ],
@@ -830,14 +835,14 @@ TABLA(
     [
         ["6", "30 nov", "Navegación entre las pantallas de los tres integrantes; backend local en el emulador con /ofertas; D4 completo; integración de D1–D4", "María, Steven, Aurora", "Commit + demo en el teléfono"],
         ["7", "7 dic", "Registro y consentimiento (HU1); Firestore con las 5 colecciones; /chat con Claude para las sesiones 1 y 2; clustering K-means", "Steven, Aurora, María", "Commit + video del registro"],
-        ["8", "14 dic", "Sesiones 3 a 5 y mini retos; radar con fl_chart conectado a /perfil; Random Forest y motor de afinidad; solicitud de D5 al plantel", "Todos", "Demo + cuaderno con F1"],
-        ["9", "21 dic", "Semana corta (Navidad). Despliegue de las Functions en Firebase; informe de la Fase II listo hasta el 23 dic", "Steven, Aurora", "URL del backend + PDF"],
-        ["10", "28 dic", "**Fase II del proyecto:** presentación y demo con la app conectada al backend en la nube", "Todos", "Demo en el teléfono"],
+        ["8", "14 dic", "Sesiones 3 a 5 y mini retos; modo guiado sin IA; radar con fl_chart conectado a /perfil; primer entrenamiento del Random Forest; solicitud de D5 al plantel", "Todos", "Demo + cuaderno"],
+        ["9", "21 dic", "Semana corta (Navidad). Random Forest y motor de afinidad con filtro de presupuesto terminados; despliegue de las Functions en Firebase; informe de la Fase II listo hasta el 23 dic", "Steven, Aurora", "Cuaderno con F1 + URL del backend + PDF"],
+        ["10", "28 dic", "**Fase II del proyecto:** presentación y demo con la app conectada al backend en la nube (cinco sesiones, radar y modo sin IA)", "Todos", "Demo en el teléfono"],
         ["11", "4 ene", "Top 3, ficha de carrera y «¿Dónde estudiar?» con datos reales de Firestore y filtros (HU3, HU4)", "María, Steven", "Commit + video"],
-        ["12", "11 ene", "Evaluación y ajuste de modelos; panel del orientador (HU5); informe integrador actualizado", "Aurora, Steven", "Métricas + PDF"],
+        ["12", "11 ene", "Evaluación y ajuste de modelos; informe integrador actualizado", "Aurora, Steven", "Métricas + PDF"],
         ["13", "18 ene", "**Gestión de estado con Riverpod** y pruebas unitarias y de widget (cálculo de afinidad, estados de pantalla)", "María, Steven", "flutter test en GitHub Actions"],
-        ["14", "25 ene", "**IA en la app:** alerta de apoyo con minería de texto, modo sin IA y **análisis LOPDP**", "Aurora, Steven", "Recall sobre 20 frases + documento"],
-        ["15", "1 feb", "**Publicación en Google Play (prueba interna);** pruebas con estudiantes de la U. E. Paltas y encuesta de utilidad", "María, Aurora", "Enlace de prueba interna + resultados"],
+        ["14", "25 ene", "**IA en la app:** alerta de apoyo con minería de texto, panel del orientador (HU5) y **análisis LOPDP**", "Aurora, Steven", "Recall sobre 20 frases + documento"],
+        ["15", "1 feb", "**Publicación en Google Play (prueba interna);** pruebas con los 20 estudiantes del piloto de la U. E. Paltas y encuesta de utilidad", "María, Aurora", "Enlace de prueba interna + resultados"],
         ["16", "8 feb", "**Entrega final:** repositorio, Android App Bundle firmado y demostración en el teléfono", "Todos", "AAB + demo"],
     ],
     [1.1, 1.5, 7.4, 2.8, 3.2],
@@ -851,7 +856,7 @@ TABLA(
     ["Riesgo", "Qué hacemos si pasa"],
     [
         ["**El plantel no autoriza a tiempo las pruebas con menores o los representantes no firman el consentimiento** (sin datos D5).",
-         "Pedimos la autorización en la semana 8, no al final. Si no llega para la semana 12, validamos con estudiantes mayores de edad (primer ciclo de la UIDE) y con conversaciones ficticias revisadas por el DECE, y lo documentamos como limitación."],
+         "Pedimos la autorización en la semana 8, no al final. Si no llega para la semana 12, seguimos con conversaciones ficticias revisadas por el DECE y lo documentamos como limitación; no cambiamos el público del proyecto."],
         ["**El modelo no alcanza F1 > 0,80** o las recomendaciones no tienen sentido para carreras ecuatorianas.",
          "Volvemos a la fase de transformación de KDD (otras variables, ajuste de hiperparámetros), revisamos con el DECE la equivalencia O*NET–carreras y, si hace falta, mostramos el código Holland de tres letras en lugar de una sola predicción."],
         ["**Un integrante se atrasa** (vacaciones, carga de otras materias) **o falla un servicio externo** (cuota de Claude o Firebase).",
