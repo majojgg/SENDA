@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
 import 'core/tema.dart';
-import 'screens/donde_estudiar_screen.dart';
 import 'screens/inicio_demo_screen.dart';
-import 'screens/mis_carreras_screen.dart';
-import 'screens/sesion_tutor_screen.dart';
+import 'screens/integrantes.dart';
+import 'screens/menu_integrante_screen.dart';
 
-/// Para abrir una sola pantalla directamente:
-///   flutter run --dart-define=PANTALLA=maria     (Mis carreras)
-///   flutter run --dart-define=PANTALLA=aurora    (Sesión con el tutor)
-///   flutter run --dart-define=PANTALLA=steven    (¿Dónde estudiar?)
-/// Sin la variable se abre la portada con las tres.
+/// Para abrir directamente lo tuyo, sin pasar por la portada:
+///   flutter run --dart-define=PANTALLA=maria     menú «María: mis 2 pantallas»
+///   flutter run --dart-define=PANTALLA=maria1    solo Mis carreras
+///   flutter run --dart-define=PANTALLA=maria2    solo Ficha de carrera
+///   (igual con aurora1/aurora2 y steven1/steven2)
+/// Sin la variable se abre la portada con los tres integrantes.
 const _pantalla = String.fromEnvironment('PANTALLA');
 
 void main() => runApp(const SendaApp());
@@ -18,12 +18,15 @@ void main() => runApp(const SendaApp());
 class SendaApp extends StatelessWidget {
   const SendaApp({super.key});
 
-  Widget get _inicio => switch (_pantalla) {
-        'maria' => const MisCarrerasScreen(),
-        'aurora' => const SesionTutorScreen(),
-        'steven' => const DondeEstudiarScreen(),
-        _ => const InicioDemoScreen(),
-      };
+  Widget _inicio(BuildContext context) {
+    for (final integrante in integrantes) {
+      if (_pantalla == integrante.clave) return MenuIntegranteScreen(integrante: integrante);
+      for (var i = 0; i < integrante.pantallas.length; i++) {
+        if (_pantalla == '${integrante.clave}${i + 1}') return integrante.pantallas[i].construir(context);
+      }
+    }
+    return const InicioDemoScreen();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,7 @@ class SendaApp extends StatelessWidget {
       title: 'Senda',
       debugShowCheckedModeBanner: false,
       theme: construirTema(),
-      home: _inicio,
+      home: Builder(builder: _inicio),
     );
   }
 }

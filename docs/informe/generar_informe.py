@@ -336,8 +336,8 @@ RESUMEN = (
 )
 ESTADO = (
     "**Estado actual (semana 5):** el problema, los datos y el plan de minería de datos están definidos y la "
-    "arquitectura en Firebase está diseñada. Cada integrante construyó una pantalla en Flutter que funciona en "
-    "el teléfono con una API simulada y con sus estados de carga, error y vacío; aún no están conectadas entre sí."
+    "arquitectura en Firebase está diseñada. Cada integrante construyó dos pantallas en Flutter que funcionan en "
+    "el teléfono con una API simulada y con sus estados de carga, error y vacío; las de los tres integrantes aún no están conectadas entre sí."
 )
 palabras = len((RESUMEN + " " + ESTADO.replace("**", "")).split())
 assert palabras <= 200, f"El resumen tiene {palabras} palabras (máximo 200)"
@@ -617,45 +617,62 @@ H1("8. Diseño de la app")
 FIGURA(
     "Mapa de navegación de Senda",
     "figura3_mapa_navegacion.png",
-    9.5,
-    "Elaboración propia. Las pantallas marcadas con ★ son las que construye cada integrante en la Fase I.",
+    11.0,
+    "Elaboración propia. Las pantallas marcadas con ★ son las dos que construye cada integrante en la Fase I.",
 )
 P(
-    "Para la Fase I cada integrante construyó una pantalla independiente en Flutter (carpeta app/lib/screens). "
-    "Mientras el backend se termina, las tres consumen una **API simulada**: llaman con el paquete http a rutas "
-    "REST reales (GET /perfil/{codigo}, GET /chat/historial, POST /chat y GET /ofertas) y un MockClient responde "
+    "Para la Fase I cada integrante construyó **dos pantallas** en Flutter, cada una en su propia carpeta "
+    "(app/lib/screens/maria, aurora y steven, con una guía LEEME.md para correrlas y grabar el video). "
+    "Mientras el backend se termina, las seis consumen una **API simulada**: llaman con el paquete http a rutas "
+    "REST reales (GET /perfil/{codigo}, GET /carreras/{id}, GET /chat/historial, POST /chat, GET /retos, "
+    "POST /retos/resultado, GET /ofertas y GET /ofertas/{id}) y un MockClient responde "
     "con archivos JSON de app/assets/api, con retardo artificial. En cada pantalla, el ícono del frasco cambia el "
     "modo de la API (con datos, carga lenta, error de conexión y sin datos) y así se muestran los cuatro estados "
     "en el teléfono. Cuando exista el backend en Firebase solo cambian el cliente y la URL base "
-    "(app/lib/services). Los datos de las pantallas de María y Aurora son de ejemplo del prototipo; los de Steven "
-    "son ofertas tomadas del dataset D4, consultadas en noviembre de 2026."
+    "(app/lib/services). Los datos de las pantallas de María y Aurora (incluidos los retos) son de ejemplo del prototipo; los de "
+    "Steven son ofertas tomadas del dataset D4, consultadas en noviembre de 2026."
 )
 TABLA(
-    "Pantalla de cada integrante",
+    "Pantallas de cada integrante",
     ["Integrante", "Pantalla y widgets", "API que consume", "Estados"],
     [
         ["María Guanca",
-         "**Mis carreras (top 3):** ListView de Cards con nombre, % de afinidad (LinearProgressIndicator) y explicación de Brote; radar RIASEC con fl_chart; RefreshIndicator",
+         "**1. Mis carreras (top 3):** ListView de Cards con nombre, % de afinidad (LinearProgressIndicator) y explicación de Brote; radar RIASEC con fl_chart; RefreshIndicator",
          "GET /perfil/{codigo} (simulada): JSON con 6 puntajes y top 3",
          "Carga: CircularProgressIndicator\nError: mensaje + «Reintentar»\nVacío: «Completa tu primera sesión»\nCon datos"],
+        ["María Guanca",
+         "**2. Ficha de carrera:** afinidad, semestres y perfil ideal, «Brote dice: por qué para ti», qué se estudia (lista con checks) y dónde estudiar; se abre al tocar una carrera del top 3",
+         "GET /carreras/{id} (simulada)",
+         "Carga: CircularProgressIndicator\nError: mensaje + «Reintentar»\nVacío: «Esta ficha todavía no está disponible» (404)\nCon datos"],
         ["Aurora Zhuma",
-         "**Sesión con el tutor:** chat con ListView de burbujas, TextField, botón enviar, respuestas rápidas, indicador «Brote está escribiendo…» y mascota",
+         "**1. Sesión con el tutor:** chat con ListView de burbujas, TextField, botón enviar, respuestas rápidas, indicador «Brote está escribiendo…» y mascota",
          "GET /chat/historial y POST /chat (simuladas): historial y siguiente pregunta del tutor",
          "Carga: indicador de escritura\nError: burbuja con «Reintentar»\nVacío: saludo inicial\nCon datos"],
+        ["Aurora Zhuma",
+         "**2. Mini retos de profesiones:** situaciones de un día de trabajo con opciones, barra de progreso y resultado por tipo RIASEC (confirma el perfil, no decide)",
+         "GET /retos y POST /retos/resultado (simuladas)",
+         "Carga: CircularProgressIndicator\nError: mensaje + «Reintentar»\nVacío: «Hoy no hay retos nuevos»\nCon datos"],
         ["Steven Chininin",
-         "**¿Dónde estudiar?:** ListView de instituciones, DropdownButton de carrera, Slider de presupuesto y FilterChips (tipo y modalidad); costo por semestre, costo de la carrera y distancia",
+         "**1. ¿Dónde estudiar?:** ListView de instituciones, DropdownButton de carrera, Slider de presupuesto y FilterChips (tipo y modalidad); costo por semestre, costo de la carrera y distancia",
          "GET /ofertas?carrera=…&presupuesto=…&tipo=…&modalidad=… (simulada con datos de D4)",
          "Carga: esqueleto (shimmer)\nError: «Sin conexión» + reintentar\nVacío: «No hay ofertas con ese presupuesto»\nCon datos"],
+        ["Steven Chininin",
+         "**2. Detalle de institución:** costo por semestre y de la carrera completa, distancia, tiempo y costo del bus desde Catacocha, descuento, fuente y fecha; se abre al tocar una institución",
+         "GET /ofertas/{id} (simulada con datos de D4)",
+         "Carga: esqueleto (shimmer)\nError: «Sin conexión» + reintentar\nVacío: «Esta oferta ya no está disponible» (404)\nCon datos"],
     ],
-    [2.4, 5.6, 4.0, 4.0],
+    [2.3, 5.8, 3.9, 4.0],
 )
 
 
-def celda_captura(persona, estado, ancho=2.65):
+CLAVES = {"María": "maria", "Aurora": "aurora", "Steven": "steven"}
+
+
+def celda_captura(persona, numero, estado, ancho=2.3):
     def f(celda):
         ruta = None
         for ext in ("png", "jpg", "jpeg"):
-            c = os.path.join(CAPTURAS, f"{persona.lower()}_{estado}.{ext}")
+            c = os.path.join(CAPTURAS, f"{CLAVES[persona]}_{numero}_{estado}.{ext}")
             if os.path.exists(c):
                 ruta = c
                 break
@@ -669,33 +686,47 @@ def celda_captura(persona, estado, ancho=2.65):
     return f
 
 
-def celda_video(persona):
+def celda_video(persona, numero):
     def f(celda):
         par = celda.paragraphs[0]
         _formato(par, despues=0, alinear=WD_ALIGN_PARAGRAPH.CENTER, interlineado=1.0)
         enlace = VIDEOS.get(persona)
-        runs(par, enlace if enlace else "[[enlace]]", size=8.5)
+        if numero == 2:
+            runs(par, "Mismo video", size=8.5)
+        else:
+            runs(par, enlace if enlace else "[[enlace]]", size=8.5)
 
     return f
 
 
 P(
-    "Las capturas se toman en el teléfono con la app en ejecución, una por estado, y el video muestra a cada "
-    "integrante usando su pantalla y cambiando de modo para recorrer los cuatro estados.",
+    "Las capturas se toman en el teléfono con la app en ejecución, una por estado y por pantalla (8 por "
+    "integrante). Cada integrante graba un video corto con sus dos pantallas, cambiando de modo para recorrer "
+    "los cuatro estados.",
     despues=2,
 )
+NOMBRES_PANTALLA = {
+    ("María", 1): "María\n1. Mis carreras",
+    ("María", 2): "María\n2. Ficha de carrera",
+    ("Aurora", 1): "Aurora\n1. Sesión con el tutor",
+    ("Aurora", 2): "Aurora\n2. Mini retos",
+    ("Steven", 1): "Steven\n1. ¿Dónde estudiar?",
+    ("Steven", 2): "Steven\n2. Detalle de institución",
+}
 filas = []
 for persona in ("María", "Aurora", "Steven"):
-    filas.append(
-        [persona]
-        + [celda_captura(persona, e) for e in ("carga", "error", "vacio", "datos")]
-        + [celda_video(persona)]
-    )
+    for numero in (1, 2):
+        filas.append(
+            [NOMBRES_PANTALLA[(persona, numero)]]
+            + [celda_captura(persona, numero, e) for e in ("carga", "error", "vacio", "datos")]
+            + [celda_video(persona, numero)]
+        )
 TABLA(
     "Capturas y videos de las pantallas",
-    ["Integrante", "Carga", "Error", "Vacío", "Con datos", "Video"],
+    ["Pantalla", "Carga", "Error", "Vacío", "Con datos", "Video"],
     filas,
-    [2.0, 2.85, 2.85, 2.85, 2.85, 2.6],
+    [2.5, 2.7, 2.7, 2.7, 2.7, 2.7],
+    size=9,
 )
 
 # ------------------------- 9. Integración con las materias -------------------------
@@ -706,8 +737,8 @@ TABLA(
     [
         ["Programación Móvil (Richard Armijos)",
          "Widgets de Flutter, layouts, consumo de APIs con http, estados de carga/error/vacío",
-         "Las tres pantallas de la sección 8, la API simulada con MockClient y el mapa de navegación. Semana 13: Riverpod y pruebas; semana 15: prueba interna en Google Play",
-         "Código en app/ (lib/screens, lib/services), pruebas de widget con flutter test, capturas y videos",
+         "Las seis pantallas de la sección 8, la API simulada con MockClient y el mapa de navegación. Semana 13: Riverpod y pruebas; semana 15: prueba interna en Google Play",
+         "Código en app/ (lib/screens, lib/services), pruebas de widget de las seis pantallas (flutter test), capturas y videos",
          "María Guanca (cada integrante, su pantalla)"],
         ["Minería de Datos (Byron Jaramillo)",
          "Proceso KDD, limpieza, K-means, Random Forest, métricas",
@@ -746,13 +777,13 @@ TABLA(
     ["Integrante", "Rol", "Partes que construye", "Materias cuyo aporte lidera"],
     [
         ["María Guanca", "Líder de la app",
-         "Pantalla «Mis carreras» (radar y top 3), navegación, ficha de carrera, gestión de estado, publicación en Google Play",
+         "Pantallas «Mis carreras» (radar y top 3) y «Ficha de carrera», navegación, gestión de estado, publicación en Google Play",
          "Programación Móvil, Estructura de Datos"],
         ["Aurora Zhuma", "Líder de IA y datos; relación con el cliente",
-         "Pantalla del tutor, modelos en Colab, prompts, datasets D4 y D5, contacto con el DECE",
+         "Pantallas «Sesión con el tutor» y «Mini retos», modelos en Colab, prompts, datasets D4 y D5, contacto con el DECE",
          "Minería de Datos, Inteligencia Artificial"],
         ["Steven Chininin", "Líder de backend y seguridad; Scrum Master",
-         "Pantalla «¿Dónde estudiar?», Cloud Functions, Firestore, reglas de seguridad, despliegue, tablero Scrum",
+         "Pantallas «¿Dónde estudiar?» y «Detalle de institución», Cloud Functions, Firestore, reglas de seguridad, despliegue, tablero Scrum",
          "Ingeniería de Software, Gestión y Seguridad en Redes"],
     ],
     [3.0, 3.6, 6.0, 3.4],
@@ -769,7 +800,7 @@ TABLA(
     "Cronograma de la semana 6 a la semana 16",
     ["Sem.", "Inicio", "Qué estará terminado", "Quién", "Cómo se comprueba"],
     [
-        ["6", "30 nov", "Navegación entre las tres pantallas; backend local en el emulador con /ofertas; D4 completo; integración de D1–D4", "María, Steven, Aurora", "Commit + demo en el teléfono"],
+        ["6", "30 nov", "Navegación entre las pantallas de los tres integrantes; backend local en el emulador con /ofertas; D4 completo; integración de D1–D4", "María, Steven, Aurora", "Commit + demo en el teléfono"],
         ["7", "7 dic", "Registro y consentimiento (HU1); Firestore con las 5 colecciones; /chat con Claude para las sesiones 1 y 2; clustering K-means", "Steven, Aurora, María", "Commit + video del registro"],
         ["8", "14 dic", "Sesiones 3 a 5 y mini retos; radar con fl_chart conectado a /perfil; Random Forest y motor de afinidad; solicitud de D5 al plantel", "Todos", "Demo + cuaderno con F1"],
         ["9", "21 dic", "Semana corta (Navidad). Despliegue de las Functions en Firebase; informe de la Fase II listo hasta el 23 dic", "Steven, Aurora", "URL del backend + PDF"],
@@ -815,7 +846,7 @@ VINETAS(
 P(
     "El README explica los requisitos (Flutter SDK, Firebase CLI, Python 3.11), cómo clonar, cómo correr "
     "flutter run en un teléfono Android con la depuración USB activada (con --dart-define=PANTALLA=maria, aurora o "
-    "steven se abre una sola pantalla) y cómo apuntar la app a la API simulada o a la real."
+    "steven se abre el menú de sus dos pantallas; cada carpeta de app/lib/screens trae su guía LEEME.md) y cómo apuntar la app a la API simulada o a la real."
 )
 P(
     "**Videos de las pantallas:** María " + (VIDEOS["María"] or "[[enlace]]") + " · Aurora "

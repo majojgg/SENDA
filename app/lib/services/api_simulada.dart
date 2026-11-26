@@ -67,6 +67,18 @@ class ApiSimulada {
     if (peticion.method == 'GET' && ruta == '/ofertas') {
       return _ofertas(peticion.url.queryParameters, actual);
     }
+    if (peticion.method == 'GET' && ruta.startsWith('/ofertas/')) {
+      return _oferta(ruta.substring('/ofertas/'.length), actual);
+    }
+    if (peticion.method == 'GET' && ruta.startsWith('/carreras/')) {
+      return _ficha(ruta.substring('/carreras/'.length), actual);
+    }
+    if (peticion.method == 'GET' && ruta == '/retos') {
+      return _retos(actual);
+    }
+    if (peticion.method == 'POST' && ruta == '/retos/resultado') {
+      return _resultadoRetos(peticion.body);
+    }
     return _json({'error': 'Ruta no encontrada'}, 404);
   }
 
@@ -141,6 +153,42 @@ class ApiSimulada {
       });
 
     return _json({'total': ofertas.length, 'ofertas': ofertas});
+  }
+
+  Future<http.Response> _oferta(String id, ModoApi actual) async {
+    if (actual == ModoApi.vacio) return _json({'error': 'Oferta no encontrada'}, 404);
+    final datos = await _leer('ofertas.json');
+    for (final o in (datos['ofertas'] as List<dynamic>).cast<Map<String, dynamic>>()) {
+      if (o['id_oferta'] == id) return _json(o);
+    }
+    return _json({'error': 'Oferta no encontrada'}, 404);
+  }
+
+  Future<http.Response> _ficha(String id, ModoApi actual) async {
+    if (actual == ModoApi.vacio) return _json({'error': 'Ficha no disponible'}, 404);
+    final fichas = await _leer('fichas.json');
+    final ficha = fichas[id];
+    if (ficha == null) return _json({'error': 'Ficha no disponible'}, 404);
+    return _json(ficha as Map<String, dynamic>);
+  }
+
+  Future<http.Response> _retos(ModoApi actual) async {
+    if (actual == ModoApi.vacio) return _json({'sesion': 5, 'retos': <dynamic>[]});
+    return _json(await _leer('retos.json'));
+  }
+
+  /// Suma las letras elegidas y devuelve el tipo que más se repitió.
+  http.Response _resultadoRetos(String cuerpo) {
+    const orden = ['R', 'I', 'A', 'S', 'E', 'C'];
+    final letras = ((jsonDecode(cuerpo) as Map<String, dynamic>)['respuestas'] as List<dynamic>).cast<String>();
+    final conteo = {for (final l in orden) l: letras.where((x) => x == l).length};
+    final dominante = orden.reduce((a, b) => conteo[b]! > conteo[a]! ? b : a);
+    return _json({
+      'conteo': conteo,
+      'dominante': dominante,
+      'mensaje': 'Tus elecciones de hoy se inclinan hacia un tipo. Es una pista para conversar con Brote, '
+          'no una decisión: tu perfil se arma con las cinco sesiones.',
+    });
   }
 
   http.Response _json(Object cuerpo, [int estado = 200]) => http.Response.bytes(

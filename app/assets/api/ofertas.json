@@ -15,7 +15,9 @@
       "descuento_paltas": null,
       "nota": "Aprox. USD 300 por periodo de 10 semanas. Carreras de 2 años, la mayoría en línea.",
       "fuente": "UTPL (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 0,
+      "bus_costo_usd_max": 0
     },
     {
       "id_oferta": "OF-002",
@@ -31,7 +33,9 @@
       "descuento_paltas": null,
       "nota": "Referencial USD 1200-1500 por periodo (periodo no precisado). Confirmar con la UTPL.",
       "fuente": "UTPL (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-003",
@@ -47,7 +51,9 @@
       "descuento_paltas": null,
       "nota": "Universidad pública: colegiatura USD 0 (Constitución, art. 356). Ofrece 47 carreras.",
       "fuente": "UNL (2023)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-004",
@@ -56,14 +62,16 @@
       "carrera": "Marketing",
       "modalidad": "Presencial",
       "duracion_semestres": 8,
-      "costo_semestre_usd": 1624.30,
+      "costo_semestre_usd": 1624.3,
       "ciudad": "Loja",
       "distancia_km": 85,
       "tiempo_bus_min": 110,
       "descuento_paltas": null,
       "nota": null,
       "fuente": "UIDE (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-005",
@@ -79,7 +87,9 @@
       "descuento_paltas": null,
       "nota": null,
       "fuente": "UIDE (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-006",
@@ -95,7 +105,9 @@
       "descuento_paltas": null,
       "nota": null,
       "fuente": "UIDE (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-007",
@@ -111,7 +123,9 @@
       "descuento_paltas": 15,
       "nota": "Costo no publicado. 15 % de descuento para habitantes de Paltas.",
       "fuente": "ISTJM (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-008",
@@ -127,7 +141,9 @@
       "descuento_paltas": 15,
       "nota": "Costo no publicado. 15 % de descuento para habitantes de Paltas.",
       "fuente": "ISTJM (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-009",
@@ -143,7 +159,9 @@
       "descuento_paltas": 15,
       "nota": "Costo no publicado. 15 % de descuento para habitantes de Paltas.",
       "fuente": "ISTJM (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-010",
@@ -159,7 +177,9 @@
       "descuento_paltas": 15,
       "nota": "Costo no publicado. 15 % de descuento para habitantes de Paltas.",
       "fuente": "ISTJM (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 3,
+      "bus_costo_usd_max": 11
     },
     {
       "id_oferta": "OF-011",
@@ -175,7 +195,9 @@
       "descuento_paltas": null,
       "nota": "Instituto público: colegiatura USD 0.",
       "fuente": "Senescyt (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": null,
+      "bus_costo_usd_max": null
     },
     {
       "id_oferta": "OF-012",
@@ -191,7 +213,9 @@
       "descuento_paltas": null,
       "nota": "Instituto público: colegiatura USD 0.",
       "fuente": "Senescyt (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": null,
+      "bus_costo_usd_max": null
     },
     {
       "id_oferta": "OF-013",
@@ -207,7 +231,9 @@
       "descuento_paltas": null,
       "nota": "Instituto público: colegiatura USD 0.",
       "fuente": "Senescyt (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": null,
+      "bus_costo_usd_max": null
     },
     {
       "id_oferta": "OF-014",
@@ -223,7 +249,9 @@
       "descuento_paltas": null,
       "nota": "Instituto público: colegiatura USD 0.",
       "fuente": "Senescyt (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": null,
+      "bus_costo_usd_max": null
     },
     {
       "id_oferta": "OF-015",
@@ -239,7 +267,9 @@
       "descuento_paltas": null,
       "nota": "Universidad pública: colegiatura USD 0. Bus Catacocha-Machala: USD 8 a 21.",
       "fuente": "UTMACH (2025); Rome2Rio (2026)",
-      "fecha_consulta": "2026-11"
+      "fecha_consulta": "2026-11",
+      "bus_costo_usd_min": 8,
+      "bus_costo_usd_max": 21
     }
   ]
 }

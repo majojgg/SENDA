@@ -9,21 +9,24 @@ Proyecto integrador del quinto nivel · UIDE Sede Loja · Cliente piloto: Unidad
 
 | Carpeta | Contenido |
 |---|---|
-| `app/` | App Flutter (Android). Fase I: tres pantallas con API simulada |
+| `app/` | App Flutter (Android). Fase I: dos pantallas por integrante con API simulada |
 | `backend/` | Cloud Functions en Python, reglas de Firestore y prompts del tutor (Fase II) |
 | `modelo/` | Cuaderno de Colab (KDD), modelos `.pkl` y perfiles de carreras en JSON |
 | `docs/` | Informe de la Fase I, figuras, capturas y generador del informe |
 
-## Fase I: las tres pantallas
+## Fase I: dos pantallas por integrante
 
-| Integrante | Pantalla | Archivo | API simulada |
+Cada integrante tiene **su carpeta** en `app/lib/screens/` con sus 2 pantallas y una guía `LEEME.md`
+(cómo correrlas en su teléfono y su computadora, cómo mostrar los 4 estados, qué capturas y video entregar).
+
+| Integrante | Carpeta y guía | Pantalla 1 | Pantalla 2 |
 |---|---|---|---|
-| María Guanca | Mis carreras (radar RIASEC + top 3) | `app/lib/screens/mis_carreras_screen.dart` | `GET /perfil/{codigo}` |
-| Aurora Zhuma | Sesión con el tutor (chat con Brote) | `app/lib/screens/sesion_tutor_screen.dart` | `GET /chat/historial`, `POST /chat` |
-| Steven Chininin | ¿Dónde estudiar? | `app/lib/screens/donde_estudiar_screen.dart` | `GET /ofertas?carrera=&presupuesto=&tipo=&modalidad=` |
+| María Guanca | [`maria/`](app/lib/screens/maria/LEEME.md) | Mis carreras (radar + top 3) | Ficha de carrera |
+| Aurora Zhuma | [`aurora/`](app/lib/screens/aurora/LEEME.md) | Sesión con el tutor (chat) | Mini retos de profesiones |
+| Steven Chininin | [`steven/`](app/lib/screens/steven/LEEME.md) | ¿Dónde estudiar? | Detalle de institución |
 
-Cada pantalla muestra los estados **carga, error, vacío y con datos**. En la esquina superior derecha de cada
-una hay un ícono de frasco (modo de demostración) para cambiar el modo de la API simulada y verlos en el teléfono.
+Cada pantalla muestra los estados **carga, error, vacío y con datos**. En la esquina superior derecha hay un ícono
+de frasco (modo de demostración) para cambiar el modo de la API simulada y verlos en el teléfono.
 
 Las pantallas llaman con `package:http` a rutas REST; un `MockClient` (`app/lib/services/api_simulada.dart`)
 responde con los JSON de `app/assets/api/`. Cuando exista el backend solo se cambia el cliente y la URL base.
@@ -43,15 +46,14 @@ git clone https://github.com/majojgg/SENDA.git
 cd SENDA/app
 flutter pub get
 flutter devices          # el teléfono debe aparecer en la lista
-flutter run              # abre la portada con las tres pantallas
+flutter run              # abre la portada con los tres integrantes
 ```
 
-Para abrir directamente una sola pantalla:
+Para ir directo a lo tuyo:
 
 ```bash
-flutter run --dart-define=PANTALLA=maria     # Mis carreras
-flutter run --dart-define=PANTALLA=aurora    # Sesión con el tutor
-flutter run --dart-define=PANTALLA=steven    # ¿Dónde estudiar?
+flutter run --dart-define=PANTALLA=maria     # menú «María: mis 2 pantallas» (igual con aurora y steven)
+flutter run --dart-define=PANTALLA=maria1    # solo la pantalla 1 de María (maria2, aurora1, aurora2, steven1, steven2)
 ```
 
 ## Pruebas
@@ -64,8 +66,8 @@ flutter test
 
 ## Capturas y videos de la Fase I
 
-Guarda las capturas del teléfono en `docs/capturas/` con este nombre:
-`maria_carga.png`, `maria_error.png`, `maria_vacio.png`, `maria_datos.png` (igual para `aurora_` y `steven_`).
+Guarda las capturas del teléfono en `docs/capturas/` con este nombre: `maria_1_carga.png`, `maria_1_error.png`,
+`maria_1_vacio.png`, `maria_1_datos.png` y lo mismo con `maria_2_…` (igual para `aurora_` y `steven_`).
 Luego regenera el informe con `python docs/informe/generar_informe.py` (necesita `python-docx`).
 
 ## Reglas del proyecto

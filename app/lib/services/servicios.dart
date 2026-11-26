@@ -3,9 +3,11 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../models/ficha.dart';
 import '../models/mensaje.dart';
 import '../models/oferta.dart';
 import '../models/perfil.dart';
+import '../models/reto.dart';
 import 'api_simulada.dart';
 
 /// Error de red o de servidor, con un mensaje listo para mostrar al estudiante.
@@ -15,6 +17,11 @@ class ApiException implements Exception {
 
   @override
   String toString() => mensaje;
+}
+
+/// El servidor respondió 404: lo pedido no existe (la pantalla muestra su estado vacío).
+class RecursoNoEncontrado extends ApiException {
+  const RecursoNoEncontrado() : super('No encontrado');
 }
 
 /// Cliente HTTP común: arma la URL, convierte fallos en [ApiException] y decodifica el JSON.
@@ -41,6 +48,7 @@ class ClienteApi {
   Future<Map<String, dynamic>> _ejecutar(Future<http.Response> Function() llamada) async {
     try {
       final respuesta = await llamada().timeout(const Duration(seconds: 15));
+      if (respuesta.statusCode == 404) throw const RecursoNoEncontrado();
       if (respuesta.statusCode != 200) {
         throw ApiException('El servidor respondió con el código ${respuesta.statusCode}.');
       }
@@ -101,4 +109,29 @@ class OfertasService {
         .map((e) => Oferta.fromJson(e as Map<String, dynamic>))
         .toList();
   }
+
+  /// GET /ofertas/{id}: una sola oferta, con costo del bus. Lanza [RecursoNoEncontrado] si no existe.
+  Future<Oferta> detalle(String id) async => Oferta.fromJson(await _api.get('/ofertas/$id'));
+}
+
+/// GET /carreras/{id}
+class FichaService {
+  FichaService([ClienteApi? api]) : _api = api ?? ClienteApi();
+  final ClienteApi _api;
+
+  Future<FichaCarrera> obtener(String id) async => FichaCarrera.fromJson(await _api.get('/carreras/$id'));
+}
+
+/// GET /retos y POST /retos/resultado
+class RetosService {
+  RetosService([ClienteApi? api]) : _api = api ?? ClienteApi();
+  final ClienteApi _api;
+
+  Future<List<Reto>> listar() async {
+    final json = await _api.get('/retos');
+    return (json['retos'] as List<dynamic>).map((e) => Reto.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<ResultadoRetos> enviar(String codigo, List<String> letras) async =>
+      ResultadoRetos.fromJson(await _api.post('/retos/resultado', {'codigo': codigo, 'respuestas': letras}));
 }

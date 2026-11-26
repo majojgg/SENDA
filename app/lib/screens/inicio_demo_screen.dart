@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../core/tema.dart';
 import '../core/widgets.dart';
-import 'donde_estudiar_screen.dart';
-import 'mis_carreras_screen.dart';
-import 'sesion_tutor_screen.dart';
+import 'integrantes.dart';
+import 'menu_integrante_screen.dart';
 
-/// Portada de la Fase I: lista las tres pantallas, una por integrante.
+/// Portada de la Fase I: un acceso por integrante, y cada uno abre sus 2 pantallas.
 /// Las pantallas todavía no están conectadas entre sí (eso es de la Fase II).
 class InicioDemoScreen extends StatelessWidget {
   const InicioDemoScreen({super.key});
@@ -33,38 +32,16 @@ class InicioDemoScreen extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Proyecto integrador · Fase I · una pantalla por integrante',
+              'Proyecto integrador · Fase I · dos pantallas por integrante',
               textAlign: TextAlign.center,
               style: SendaTexto.cuerpo(size: 13, color: SendaColores.textoSuave),
             ),
             const SizedBox(height: 24),
-            _Entrada(
-              integrante: 'María Guanca',
-              pantalla: 'Mis carreras (top 3 y radar)',
-              icono: Icons.school_outlined,
-              fondo: SendaColores.celeste,
-              color: SendaColores.celesteOscuro,
-              destino: (_) => const MisCarrerasScreen(),
-            ),
-            const SizedBox(height: 14),
-            _Entrada(
-              integrante: 'Aurora Zhuma',
-              pantalla: 'Sesión con el tutor (chat)',
-              icono: Icons.chat_bubble_outline_rounded,
-              fondo: SendaColores.lila,
-              color: SendaColores.lilaOscuro,
-              destino: (_) => const SesionTutorScreen(),
-            ),
-            const SizedBox(height: 14),
-            _Entrada(
-              integrante: 'Steven Chininin',
-              pantalla: '¿Dónde estudiar?',
-              icono: Icons.place_outlined,
-              fondo: SendaColores.durazno,
-              color: SendaColores.duraznoOscuro,
-              destino: (_) => const DondeEstudiarScreen(),
-            ),
-            const SizedBox(height: 20),
+            for (final integrante in integrantes) ...[
+              _Entrada(integrante: integrante),
+              const SizedBox(height: 14),
+            ],
+            const SizedBox(height: 6),
             Text(
               'Datos de ejemplo servidos por una API simulada. '
               'Usa el ícono del frasco en cada pantalla para ver los estados de carga, error y vacío.',
@@ -79,43 +56,36 @@ class InicioDemoScreen extends StatelessWidget {
 }
 
 class _Entrada extends StatelessWidget {
-  const _Entrada({
-    required this.integrante,
-    required this.pantalla,
-    required this.icono,
-    required this.fondo,
-    required this.color,
-    required this.destino,
-  });
-
-  final String integrante;
-  final String pantalla;
-  final IconData icono;
-  final Color fondo;
-  final Color color;
-  final WidgetBuilder destino;
+  const _Entrada({required this.integrante});
+  final Integrante integrante;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       borderRadius: BorderRadius.circular(24),
-      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: destino)),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => MenuIntegranteScreen(integrante: integrante)),
+      ),
       child: TarjetaSenda(
         child: Row(
           children: [
             Container(
               width: 52,
               height: 52,
-              decoration: BoxDecoration(color: fondo, borderRadius: BorderRadius.circular(16)),
-              child: Icon(icono, color: color),
+              decoration: BoxDecoration(color: integrante.fondo, borderRadius: BorderRadius.circular(16)),
+              child: Icon(Icons.person_outline_rounded, color: integrante.color),
             ),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(integrante, style: SendaTexto.cuerpo(size: 12, peso: 900, color: color)),
-                  Text(pantalla, style: SendaTexto.titulo(size: 18)),
+                  Text(integrante.nombre, style: SendaTexto.cuerpo(size: 12, peso: 900, color: integrante.color)),
+                  Text('${integrante.nombre.split(' ').first}: mis 2 pantallas', style: SendaTexto.titulo(size: 18)),
+                  Text(
+                    integrante.pantallas.map((p) => p.titulo).join(' · '),
+                    style: SendaTexto.cuerpo(size: 12, color: SendaColores.textoSuave),
+                  ),
                 ],
               ),
             ),

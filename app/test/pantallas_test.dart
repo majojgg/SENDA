@@ -5,9 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:senda/core/formato.dart';
 import 'package:senda/models/oferta.dart';
-import 'package:senda/screens/donde_estudiar_screen.dart';
-import 'package:senda/screens/mis_carreras_screen.dart';
-import 'package:senda/screens/sesion_tutor_screen.dart';
+import 'package:senda/screens/aurora/mini_retos_screen.dart';
+import 'package:senda/screens/maria/ficha_carrera_screen.dart';
+import 'package:senda/screens/steven/detalle_oferta_screen.dart';
+import 'package:senda/screens/steven/donde_estudiar_screen.dart';
+import 'package:senda/screens/maria/mis_carreras_screen.dart';
+import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
 import 'package:senda/services/api_simulada.dart';
 import 'package:senda/services/servicios.dart';
 
@@ -170,6 +173,108 @@ void main() {
       await tester.pumpWidget(_app(DondeEstudiarScreen(api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
       await tester.pumpAndSettle();
       expect(find.text('No hay ofertas con ese presupuesto'), findsOneWidget);
+    });
+  });
+
+  group('Ficha de carrera (María, pantalla 2)', () {
+    testWidgets('con datos: afinidad, perfil ideal y qué se estudia', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(FichaCarreraScreen(api: api, servicio: FichaService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      expect(find.text('Arquitectura'), findsOneWidget);
+      expect(find.text('89%'), findsOneWidget);
+      expect(find.text('A·I·S'), findsOneWidget);
+      expect(find.text('Historia de la arquitectura'), findsOneWidget);
+    });
+
+    testWidgets('error: Reintentar', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api()..modo.value = ModoApi.error;
+      await tester.pumpWidget(_app(FichaCarreraScreen(api: api, servicio: FichaService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      expect(find.text('Reintentar'), findsOneWidget);
+    });
+
+    testWidgets('vacío: ficha no disponible (404)', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(FichaCarreraScreen(
+        idCarrera: 'ing_ambiental',
+        api: api,
+        servicio: FichaService(ClienteApi(cliente: api.cliente)),
+      )));
+      await tester.pumpAndSettle();
+      expect(find.text('Esta ficha todavía no está disponible'), findsOneWidget);
+    });
+  });
+
+  group('Mini retos (Aurora, pantalla 2)', () {
+    testWidgets('con datos: responde los 4 retos y ve el resultado', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(MiniRetosScreen(api: api, servicio: RetosService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      expect(find.text('RETO 1 DE 4'), findsOneWidget);
+      await tester.tap(find.text('Armar o reparar algo'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Buscar datos y comprobar que todo tenga sentido'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Construir las bancas y los juegos con mis manos'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Armo una tabla y reviso cada dato'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Hoy elegiste más como'), findsOneWidget);
+      expect(find.text('Repetir los retos'), findsOneWidget);
+    });
+
+    testWidgets('error: Reintentar', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api()..modo.value = ModoApi.error;
+      await tester.pumpWidget(_app(MiniRetosScreen(api: api, servicio: RetosService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      expect(find.text('Reintentar'), findsOneWidget);
+    });
+
+    testWidgets('vacío: hoy no hay retos', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api()..modo.value = ModoApi.vacio;
+      await tester.pumpWidget(_app(MiniRetosScreen(api: api, servicio: RetosService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      expect(find.text('Hoy no hay retos nuevos'), findsOneWidget);
+    });
+  });
+
+  group('Detalle de institución (Steven, pantalla 2)', () {
+    testWidgets('con datos: costo total y bus', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(DetalleOfertaScreen(api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      expect(find.text('UIDE · Loja'), findsOneWidget);
+      expect(find.text('USD 14.811,12'), findsOneWidget);
+      expect(find.text('USD 3 a 11 por trayecto'), findsOneWidget);
+    });
+
+    testWidgets('error: Sin conexión', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api()..modo.value = ModoApi.error;
+      await tester.pumpWidget(_app(DetalleOfertaScreen(api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      expect(find.text('Sin conexión'), findsOneWidget);
+      expect(find.text('Reintentar'), findsOneWidget);
+    });
+
+    testWidgets('vacío: oferta no disponible (404)', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(DetalleOfertaScreen(
+        idOferta: 'OF-999',
+        api: api,
+        servicio: OfertasService(ClienteApi(cliente: api.cliente)),
+      )));
+      await tester.pumpAndSettle();
+      expect(find.text('Esta oferta ya no está disponible'), findsOneWidget);
     });
   });
 }

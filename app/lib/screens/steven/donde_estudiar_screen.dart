@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../core/formato.dart';
-import '../core/tema.dart';
-import '../core/widgets.dart';
-import '../models/oferta.dart';
-import '../services/api_simulada.dart';
-import '../services/servicios.dart';
+import '../../core/formato.dart';
+import '../../core/tema.dart';
+import '../../core/widgets.dart';
+import '../../models/oferta.dart';
+import '../../services/api_simulada.dart';
+import '../../services/servicios.dart';
+import 'detalle_oferta_screen.dart';
 
 enum _Estado { cargando, error, vacio, datos }
 
@@ -94,7 +95,7 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
                 titulo: '¿Dónde estudiar?',
-                subtitulo: 'Pantalla de Steven · desde Catacocha, por distancia',
+                subtitulo: 'Pantalla 1 de Steven · desde Catacocha',
                 accion: MenuModoDemo(api: _api, alCambiar: _cargar),
               ),
             ),
@@ -300,6 +301,9 @@ class _TarjetaOferta extends StatelessWidget {
     }
 
     return TarjetaSenda(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => DetalleOfertaScreen(idOferta: oferta.id)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

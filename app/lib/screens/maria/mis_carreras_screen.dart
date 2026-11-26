@@ -1,12 +1,13 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-import '../core/riasec.dart';
-import '../core/tema.dart';
-import '../core/widgets.dart';
-import '../models/perfil.dart';
-import '../services/api_simulada.dart';
-import '../services/servicios.dart';
+import '../../core/riasec.dart';
+import '../../core/tema.dart';
+import '../../core/widgets.dart';
+import '../../models/perfil.dart';
+import '../../services/api_simulada.dart';
+import '../../services/servicios.dart';
+import 'ficha_carrera_screen.dart';
 
 enum _Estado { cargando, error, vacio, datos }
 
@@ -71,7 +72,7 @@ class _MisCarrerasScreenState extends State<MisCarrerasScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
                 titulo: 'Carreras que van contigo',
-                subtitulo: 'Pantalla de María · Mis carreras',
+                subtitulo: 'Pantalla 1 de María · Mis carreras',
                 arriba: const Align(
                   alignment: Alignment.centerLeft,
                   child: Etiqueta(
@@ -281,6 +282,9 @@ class _TarjetaCarrera extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TarjetaSenda(
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => FichaCarreraScreen(idCarrera: carrera.id)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

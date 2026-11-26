@@ -1,0 +1,85 @@
+{
+  "sesion": 5,
+  "retos": [
+    {
+      "id": "R1",
+      "enunciado": "¿Qué preferirías hacer un sábado libre?",
+      "opciones": [
+        {
+          "texto": "Armar o reparar algo",
+          "letra": "R"
+        },
+        {
+          "texto": "Pintar, diseñar o hacer música",
+          "letra": "A"
+        },
+        {
+          "texto": "Leer o investigar un tema que me intriga",
+          "letra": "I"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "enunciado": "En un trabajo en grupo, ¿qué papel te sale más natural?",
+      "opciones": [
+        {
+          "texto": "Buscar datos y comprobar que todo tenga sentido",
+          "letra": "I"
+        },
+        {
+          "texto": "Animar al grupo y ayudar a quien se queda atrás",
+          "letra": "S"
+        },
+        {
+          "texto": "Organizar tareas y fechas",
+          "letra": "C"
+        },
+        {
+          "texto": "Proponer la idea y convencer a los demás",
+          "letra": "E"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "enunciado": "Tu comunidad quiere mejorar un parque. ¿Qué harías primero?",
+      "opciones": [
+        {
+          "texto": "Construir las bancas y los juegos con mis manos",
+          "letra": "R"
+        },
+        {
+          "texto": "Dibujar cómo se vería el parque",
+          "letra": "A"
+        },
+        {
+          "texto": "Hablar con los vecinos para saber qué necesitan",
+          "letra": "S"
+        },
+        {
+          "texto": "Conseguir apoyo y presupuesto",
+          "letra": "E"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "enunciado": "Te piden revisar las cuentas de un evento del colegio. ¿Cómo lo haces?",
+      "opciones": [
+        {
+          "texto": "Armo una tabla y reviso cada dato",
+          "letra": "C"
+        },
+        {
+          "texto": "Busco por qué no cuadran los números",
+          "letra": "I"
+        },
+        {
+          "texto": "Pido ayuda y reparto la revisión entre varios",
+          "letra": "S"
+        }
+      ]
+    }
+  ]
+}

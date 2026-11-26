@@ -10,15 +10,19 @@ class TarjetaSenda extends StatelessWidget {
     required this.child,
     this.color = Colors.white,
     this.padding = const EdgeInsets.all(16),
+    this.onTap,
   });
 
   final Widget child;
   final Color color;
   final EdgeInsetsGeometry padding;
 
+  /// Si se da, toda la tarjeta se puede tocar.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final tarjeta = Container(
       padding: padding,
       decoration: BoxDecoration(
         color: color,
@@ -28,6 +32,7 @@ class TarjetaSenda extends StatelessWidget {
       ),
       child: child,
     );
+    return onTap == null ? tarjeta : GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: tarjeta);
   }
 }
 

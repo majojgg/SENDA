@@ -1,0 +1,32 @@
+{
+  "arquitectura": {
+    "id_carrera": "arquitectura",
+    "nombre": "Arquitectura",
+    "afinidad": 89,
+    "semestres": 10,
+    "perfil_ideal": "AIS",
+    "por_que": "Combinas lo artístico con lo investigador: te gusta crear cosas que se ven y que funcionan. Mencionaste tus maquetas y tu idea de una Loja más verde.",
+    "que_se_estudia": [
+      "Diseño arquitectónico y urbano",
+      "Estructuras y construcción",
+      "Representación digital y maquetas",
+      "Historia de la arquitectura"
+    ],
+    "donde_estudiar": [
+      "UIDE · Campus Loja"
+    ]
+  },
+  "psicologia": {
+    "id_carrera": "psicologia",
+    "nombre": "Psicología",
+    "afinidad": 81,
+    "semestres": 9,
+    "perfil_ideal": null,
+    "por_que": "Tu lado social es de los más altos de tu perfil, y en la sesión 3 contaste que tus amigos te buscan para pedirte consejo.",
+    "que_se_estudia": [],
+    "donde_estudiar": [
+      "Universidad Nacional de Loja (UNL) · Psicología Clínica · pública",
+      "UIDE · Loja · Psicología Clínica"
+    ]
+  }
+}

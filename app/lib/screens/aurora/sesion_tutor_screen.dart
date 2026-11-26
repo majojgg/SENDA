@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../core/tema.dart';
-import '../core/widgets.dart';
-import '../models/mensaje.dart';
-import '../services/api_simulada.dart';
-import '../services/servicios.dart';
+import '../../core/tema.dart';
+import '../../core/widgets.dart';
+import '../../models/mensaje.dart';
+import '../../services/api_simulada.dart';
+import '../../services/servicios.dart';
 
 /// Pantalla de Aurora Zhuma: «Sesión con el tutor».
 /// Consume GET /chat/historial al abrir y POST /chat cada vez que el estudiante responde.
@@ -161,7 +161,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
               padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
                 titulo: 'Sesión con Brote',
-                subtitulo: 'Pantalla de Aurora · Sesión con el tutor',
+                subtitulo: 'Pantalla 1 de Aurora · Sesión con el tutor',
                 accion: MenuModoDemo(api: _api, alCambiar: _cargarHistorial),
               ),
             ),

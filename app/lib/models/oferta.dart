@@ -11,6 +11,8 @@ class Oferta {
     required this.ciudad,
     required this.distanciaKm,
     required this.tiempoBusMin,
+    required this.busCostoMin,
+    required this.busCostoMax,
     required this.descuentoPaltas,
     required this.nota,
     required this.fuente,
@@ -31,6 +33,10 @@ class Oferta {
   final String ciudad;
   final double? distanciaKm;
   final int? tiempoBusMin;
+
+  /// Costo del bus por trayecto desde Catacocha (rango en USD). Nulo si no se conoce.
+  final double? busCostoMin;
+  final double? busCostoMax;
   final int? descuentoPaltas;
   final String? nota;
   final String fuente;
@@ -57,6 +63,8 @@ class Oferta {
         ciudad: json['ciudad'] as String,
         distanciaKm: (json['distancia_km'] as num?)?.toDouble(),
         tiempoBusMin: json['tiempo_bus_min'] as int?,
+        busCostoMin: (json['bus_costo_usd_min'] as num?)?.toDouble(),
+        busCostoMax: (json['bus_costo_usd_max'] as num?)?.toDouble(),
         descuentoPaltas: json['descuento_paltas'] as int?,
         nota: json['nota'] as String?,
         fuente: json['fuente'] as String,
