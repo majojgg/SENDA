@@ -22,15 +22,15 @@ NODOS = {
     "consent": (3.2, 7.8, "Consentimiento\n(+ representante si < 18)", GRIS, ""),
     "panel": (7.4, 7.8, "Panel del orientador", GRIS, ""),
     "inicio": (4.6, 6.5, "Inicio\n(avance de las 5 sesiones)", GRIS, ""),
-    "sesion": (1.4, 5.0, "Sesión con el tutor\n(chat)", AURORA, "★ Aurora 1"),
+    "sesion": (1.4, 5.0, "Sesión con el tutor\n(chat)", AURORA, "★ Aurora"),
     "perfil": (3.9, 5.0, "Mi perfil RIASEC\n(radar)", GRIS, ""),
-    "carreras": (6.4, 5.0, "Mis carreras\n(top 3)", MARIA, "★ María 1"),
+    "carreras": (6.4, 5.0, "Mis carreras\n(top 3)", MARIA, "★ María"),
     "ajustes": (8.8, 5.0, "Ajustes y privacidad\n(borrar mis datos)", GRIS, ""),
-    "retos": (1.4, 3.5, "Mini retos\nde profesiones", AURORA, "★ Aurora 2"),
+    "retos": (1.4, 3.5, "Mini retos\nde profesiones", GRIS, ""),
     "apoyo": (3.9, 3.5, "Apoyo / contacto\nDECE", GRIS, ""),
-    "ficha": (6.4, 3.5, "Ficha de carrera", MARIA, "★ María 2"),
-    "donde": (6.4, 2.0, "¿Dónde estudiar?", STEVEN, "★ Steven 1"),
-    "detalle": (6.4, 0.6, "Detalle de institución\n(costo total, bus)", STEVEN, "★ Steven 2"),
+    "ficha": (6.4, 3.5, "Ficha de carrera", GRIS, ""),
+    "donde": (6.4, 2.0, "¿Dónde estudiar?", STEVEN, "★ Steven"),
+    "detalle": (6.4, 0.6, "Detalle de institución\n(costo total, bus)", GRIS, ""),
 }
 
 # (origen, destino, texto, discontinua)
@@ -88,7 +88,7 @@ for a, b, texto, discontinua in FLECHAS:
 
 # leyenda
 ley = [("María Guanca", MARIA), ("Aurora Zhuma", AURORA), ("Steven Chininin", STEVEN)]
-ax.text(0.3, 2.3, "★ Pantallas de la Fase I\n    (2 por integrante)", fontsize=8.6, va="center", color="#222222", fontweight="bold")
+ax.text(0.3, 2.3, "★ Pantallas de la Fase I\n    (1 por integrante)", fontsize=8.6, va="center", color="#222222", fontweight="bold")
 for i, (nombre, (fondo, borde)) in enumerate(ley):
     y = 1.45 - i * 0.5
     ax.add_patch(FancyBboxPatch((0.35, y - 0.16), 0.45, 0.32, boxstyle="round,pad=0.01,rounding_size=0.08",

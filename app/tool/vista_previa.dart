@@ -4,7 +4,6 @@
 //   cd app
 //   flutter test tool/vista_previa.dart --update-goldens
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

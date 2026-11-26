@@ -25,9 +25,14 @@ class RecursoNoEncontrado extends ApiException {
 }
 
 /// Cliente HTTP común: arma la URL, convierte fallos en [ApiException] y decodifica el JSON.
+/// URL del backend real. Si se corre con `--dart-define=API_URL=https://...` la app usa
+/// `http` de verdad contra esa URL; si no, usa la API simulada (JSON en assets/api).
+const _urlReal = String.fromEnvironment('API_URL');
+
 class ClienteApi {
-  ClienteApi({http.Client? cliente, this.baseUrl = ApiSimulada.baseUrl})
-      : _cliente = cliente ?? ApiSimulada.instancia.cliente;
+  ClienteApi({http.Client? cliente, String? baseUrl})
+      : baseUrl = baseUrl ?? (_urlReal.isEmpty ? ApiSimulada.baseUrl : _urlReal),
+        _cliente = cliente ?? (_urlReal.isEmpty ? ApiSimulada.instancia.cliente : http.Client());
 
   final http.Client _cliente;
   final String baseUrl;
