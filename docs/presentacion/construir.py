@@ -26,6 +26,12 @@ def jpeg_b64(ruta, ancho, calidad=82):
 
 html = open(os.path.join(AQUI, "plantilla.html"), encoding="utf-8").read()
 
+# Fuentes dentro del archivo: la presentación se ve igual sin internet y en cualquier red.
+for nombre in ("Fredoka", "NunitoSans"):
+    ruta = os.path.join(RAIZ, "app", "assets", "fonts", nombre + ".ttf")
+    datos = "data:font/ttf;base64," + base64.b64encode(open(ruta, "rb").read()).decode("ascii")
+    html = html.replace(f"__FONT_{nombre}__", datos)
+
 html = html.replace("__IMG_brote__", jpeg_b64(os.path.join(RAIZ, "app", "assets", "images", "brote.png"), 320, 86))
 
 for persona in ("maria", "aurora", "steven"):
