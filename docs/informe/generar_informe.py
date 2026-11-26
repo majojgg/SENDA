@@ -24,13 +24,13 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PLANTILLA = os.path.join(AQUI, "plantilla_UIDE.docx")
 FIGURAS = os.path.join(AQUI, "..", "figuras")
 CAPTURAS = os.path.join(AQUI, "..", "capturas")
-SALIDA = os.path.join(AQUI, "GA_S5_FaseI_Grupo.docx")
+SALIDA = os.path.join(AQUI, "GA_S5_FaseI_Grupo4.docx")
 
 BURDEOS = RGBColor(0x99, 0x18, 0x44)  # color del logo de UIDE
 FUENTE = "Calibri"
 
 # ---- Datos que solo el equipo conoce: complétalos aquí o directamente en el Word ----
-GRUPO = None  # por ejemplo "3"
+GRUPO = "4"
 REPO = "https://github.com/majojgg/SENDA"
 VIDEOS = {"María": None, "Aurora": None, "Steven": None}  # pega aquí los enlaces a los videos
 
@@ -284,38 +284,52 @@ def insertar_despues(par, texto, size=12, bold=False, resaltar=False):
 
 
 TITULO = "Senda: orientación vocacional con inteligencia artificial y minería de datos para jóvenes de Catacocha"
-poner_texto(parrafos[4], TITULO)  # el tema principal, en negritas
-poner_texto(parrafos[26], "26 de Noviembre de 2026")
-poner_texto(parrafos[11], "María Guanca – Líder de la app")
-poner_texto(parrafos[12], "Aurora Zhuma – Líder de IA y datos; relación con el cliente")
-poner_texto(parrafos[13], "Steven Chininin – Líder de backend y seguridad; Scrum Master")
 
-# Datos que pide la actividad en la portada, con el mismo estilo del modelo
-x = insertar_despues(parrafos[4], "Proyecto integrador – Fase I", size=12)
-x = insertar_despues(x, "Cliente: Unidad Educativa Paltas (Catacocha) – Departamento de Consejería Estudiantil (DECE)", size=11)
-if GRUPO:
-    x = insertar_despues(x, f"Grupo {GRUPO}", size=11)
-else:
-    x = insertar_despues(x, "Grupo [N.º de grupo]", size=11, resaltar=True)
-y = insertar_despues(
-    parrafos[8],
+# Se rehace la portada con el mismo estilo del modelo (Times New Roman, centrada, logo y pie de UIDE)
+# pero con los espacios repartidos de forma pareja.
+for par in list(doc.paragraphs):
+    par._p.getparent().remove(par._p)
+for tbl in list(doc.tables):
+    tbl._tbl.getparent().remove(tbl._tbl)
+
+
+def PORTADA(texto, size=12, bold=False, antes=0, despues=0):
+    par = doc.add_paragraph()
+    _formato(par, antes=antes, despues=despues, alinear=WD_ALIGN_PARAGRAPH.CENTER, interlineado=1.15)
+    r = par.add_run(texto)
+    r.font.name = "Times New Roman"
+    rpr = r._element.get_or_add_rPr()
+    rf = rpr.find(qn("w:rFonts"))
+    if rf is None:
+        rf = OxmlElement("w:rFonts")
+        rpr.append(rf)
+    for a in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+        rf.set(qn(a), "Times New Roman")
+    r.font.size = Pt(size)
+    r.bold = bold
+    return par
+
+
+PORTADA(TITULO, size=20, bold=True, antes=10, despues=16)
+PORTADA("Proyecto integrador – Fase I", size=14, despues=6)
+PORTADA(f"Grupo {GRUPO}", size=14, bold=True, despues=6)
+PORTADA("Cliente: Unidad Educativa Paltas (Catacocha) – Departamento de Consejería Estudiantil (DECE)", size=11, despues=52)
+PORTADA("PROGRAMACIÓN MÓVIL", size=16, despues=8)
+PORTADA(
     "Materias que integra el proyecto: Programación Móvil · Minería de Datos · Inteligencia Artificial · "
     "Estructura de Datos · Ingeniería de Software · Gestión y Seguridad en Redes",
     size=10,
+    despues=52,
 )
-
-# Quitar algunos párrafos vacíos para que la portada siga cabiendo en una página
-for i in (0, 1, 2, 5, 6, 10, 15, 19, 24):
-    el = parrafos[i]._p
-    el.getparent().remove(el)
-
-# Quitar el contenido del informe anterior (desde el párrafo 28 en adelante) y empezar página nueva
-for par in parrafos[28:]:
-    el = par._p
-    if el.getparent() is not None:
-        el.getparent().remove(el)
-for tbl in list(doc.tables):
-    tbl._tbl.getparent().remove(tbl._tbl)
+PORTADA("Integrantes", size=12, bold=True, despues=8)
+PORTADA("María Guanca – Líder de la app", size=12, despues=6)
+PORTADA("Aurora Zhuma – Líder de IA y datos; relación con el cliente", size=12, despues=6)
+PORTADA("Steven Chininin – Líder de backend y seguridad; Scrum Master", size=12, despues=52)
+PORTADA("UNIVERSIDAD INTERNACIONAL DEL ECUADOR", size=12, despues=6)
+PORTADA("SEDE - LOJA", size=12, despues=6)
+PORTADA("Paralelo “A”", size=12, despues=36)
+PORTADA("Docente: Mgtr. Richard Armijos", size=12, despues=20)
+PORTADA("26 de Noviembre de 2026", size=12)
 
 seccion = doc.sections[0]
 seccion.left_margin = Cm(2.5)
@@ -352,17 +366,17 @@ H1("2. Cliente y problema")
 H2("2.1 Quién es el cliente")
 P(
     "El cliente es la **Unidad Educativa Paltas**, institución fiscal de Catacocha (cabecera del cantón Paltas, "
-    "provincia de Loja), con código AMIE 11H01150, Educación General Básica y Bachillerato, 929 estudiantes y "
-    "56 docentes (Escuelas Ecuador, 2026). Funciona en Ventura Encalada y avenida Panamericana; su teléfono "
-    "publicado es 07 268 3040 y su correo institucional, uepaltas@gmail.com. El rector, según una publicación "
-    "institucional del 14 de enero de 2026, es el Lcdo. Luis Alberto González Pardo (Unidad Educativa Paltas, 2026); "
-    "el rectorado autoriza el piloto."
+    "provincia de Loja), con código AMIE 11H01150 (Ministerio de Educación del Ecuador, 2021), Educación General "
+    "Básica y Bachillerato, 929 estudiantes y 56 docentes (Escuelas Ecuador, 2026). Funciona en Ventura Encalada y "
+    "avenida Panamericana; su teléfono publicado es 07 268 3040 y su correo institucional, uepaltas@gmail.com. "
+    "El rector, Lcdo. Luis Alberto González Pardo, participó en la reunión con el equipo y el rectorado autoriza "
+    "el piloto."
 )
 P(
     "El área con la que trabajamos es el **DECE** (Departamento de Consejería Estudiantil), responsable de la "
-    "orientación vocacional. Persona de contacto: [[nombre completo y cargo; confirmar con el DECE]]. Documentos "
-    "institucionales de 2024 mencionan a personal del DECE, pero no encontramos evidencia pública de quién lo "
-    "dirige hoy, por eso lo confirmamos directamente con el plantel."
+    "orientación vocacional. Persona de contacto: la psicóloga **María Estrella**, del DECE (su nombre completo y "
+    "título profesional se confirman por escrito con el plantel). La reunión con el rector y con ella se hizo el "
+    "sábado 14 de noviembre de 2026, de forma virtual (Tabla 1)."
 )
 
 H2("2.2 Qué problema tiene y cómo lo resuelve hoy")
@@ -371,21 +385,21 @@ P(
     "bachillerato, unos [[n.º]] por año lectivo."
 )
 P(
-    "**Cómo debe funcionar un DECE.** El modelo oficial del Ministerio de Educación contempla entrevistas "
-    "individuales en un espacio privado, charlas y talleres grupales, atención a las familias y coordinación con "
-    "docentes y tutores. Ante una necesidad, el procedimiento es: identificar la situación, escuchar al "
-    "estudiante, entrevistar y recopilar información, valorar, elaborar un plan de intervención, aplicarlo y "
-    "hacer seguimiento (Ministerio de Educación del Ecuador, 2023). La intervención individual no tiene una "
-    "duración fija: depende del caso y puede requerir varias entrevistas durante semanas o meses."
+    "**Cómo debe funcionar un DECE.** El modelo oficial del Ministerio de Educación organiza el trabajo del DECE "
+    "en procesos de promoción, prevención, detección, intervención, remisión, seguimiento e inclusión, dirigidos a "
+    "los estudiantes, sus familias, los docentes y las autoridades. Cualquier conversación o entrevista con el "
+    "estudiante debe hacerse en un espacio adecuado dentro de la institución y respetando la confidencialidad "
+    "(Ministerio de Educación del Ecuador, 2016)."
 )
 P(
-    "**Cómo lo hace el plantel hoy.** Hay evidencia documental de que la U. E. Paltas tiene oficina del DECE, "
-    "que atiende a estudiantes en entrevista individual y que el DECE participa en las juntas de curso con un "
-    "«Informe del DECE» (convocatoria del 11 de septiembre de 2024). Un informe de rendición de cuentas del "
-    "Ministerio de 2020 registraba tres profesionales DECE para el plantel; es un dato histórico que no "
-    "atribuimos al equipo actual. Todavía no está confirmado cuántos profesionales tiene hoy, si usan Excel, "
-    "grupos de WhatsApp o charlas de universidades, ni cuánto dura el proceso: [[completar con lo que responda el "
-    "DECE: n.º de profesionales, instrumentos, tiempo de atención por estudiante y duración del proceso]]."
+    "**Cómo lo hace el plantel hoy.** La U. E. Paltas cuenta con DECE. El informe de rendición de cuentas 2020 "
+    "del Ministerio registraba tres profesionales DECE en el plantel y 126 bachilleres graduados en 2019–2020 "
+    "(Ministerio de Educación del Ecuador, 2021); son datos históricos que no atribuimos al equipo actual. En la "
+    "reunión virtual del 14 de noviembre de 2026 participaron el rector y la psicóloga del DECE, y el plantel nos "
+    "compartió ejemplos de datos. Todavía no está confirmado cuántos profesionales tiene hoy, cuántos estudiantes "
+    "de tercero hay este año lectivo, si usan Excel, grupos de WhatsApp o charlas de universidades, ni cuánto dura "
+    "el proceso: [[completar con lo que responda el DECE: n.º de profesionales, instrumentos, tiempo de atención "
+    "por estudiante y duración del proceso]]."
 )
 P("**Qué sale mal:**", despues=2)
 VINETAS(
@@ -410,35 +424,49 @@ TABLA(
     [
         [
             "Fuentes públicas revisadas",
-            "• Código AMIE, sostenimiento fiscal y datos de contacto de la U. E. Paltas.\n"
-            "• Publicación institucional del 14/01/2026 (rector).\n"
-            "• Convocatoria a junta de curso del 11/09/2024, con punto «Informe del DECE».\n"
-            "• Modelo de gestión del DECE (Ministerio de Educación, 2023).\n"
-            "• Informe de rendición de cuentas 2020, distrito 11D03.",
+            "• Informe de rendición de cuentas 2020, distrito 11D03: código AMIE, tres profesionales DECE (2020) y 126 bachilleres 2019–2020.\n"
+            "• Modelo de funcionamiento de los DECE (Ministerio de Educación, 2016).\n"
+            "• 929 estudiantes y 56 docentes (Escuelas Ecuador, 2026).",
         ],
-        ["Fecha y lugar de la reunión", "[[dd/mm/2026, presencial en la U. E. Paltas o virtual]]"],
-        ["Participantes", "[[nombres y cargos del DECE / rectorado]]; por Senda: [[integrantes]]"],
+        ["Fecha y lugar de la reunión", "Sábado 14 de noviembre de 2026, reunión virtual."],
         [
-            "Preguntas realizadas",
-            "1. ¿Cómo orientan hoy a los estudiantes de tercero para elegir carrera?\n"
-            "2. ¿Cuántos profesionales tiene el DECE y cuántos estudiantes atiende cada uno?\n"
-            "3. ¿Qué instrumentos usan (tests, fichas, Excel) y cuánto tiempo toma el proceso?\n"
-            "4. ¿Saben a qué carreras e instituciones fueron los bachilleres del año pasado?\n"
-            "5. ¿Qué dificultades económicas o de distancia mencionan las familias?\n"
-            "6. ¿Qué frases o situaciones deberían activar una derivación al DECE?\n"
-            "[[ajustar a las preguntas que realmente hicieron]]",
+            "Participantes",
+            "U. E. Paltas: Lcdo. Luis Alberto González Pardo (rector) y la psicóloga María Estrella (DECE).\n"
+            "Por Senda: María Guanca, Aurora Zhuma y Steven Chininin.",
         ],
-        ["Hallazgos principales", "[[3 o 4 respuestas concretas del cliente, con cifras si las dieron]]"],
-        ["Datos o documentos entregados", "[[p. ej. formato del test actual, n.º de bachilleres por año, lista de destinos universitarios]]"],
+        [
+            "Preguntas que guiaron la reunión",
+            "1. ¿Cómo orientan hoy a los estudiantes de tercero de bachillerato para elegir carrera?\n"
+            "2. ¿Cuántos profesionales tiene el DECE y cuántos estudiantes atiende cada uno?\n"
+            "3. ¿Qué instrumentos usan (tests, fichas, Excel, WhatsApp) y cuánto tiempo toma el proceso por estudiante?\n"
+            "4. ¿Saben a qué carreras e instituciones fueron los bachilleres del año pasado?\n"
+            "5. ¿Qué dificultades económicas o de distancia mencionan las familias al elegir dónde estudiar?\n"
+            "6. ¿Qué frases o situaciones deberían activar una derivación al DECE?\n"
+            "7. ¿Qué autorizaciones se necesitan (rectorado, Distrito, representantes) para probar la app con estudiantes y cómo se protegen sus datos?",
+        ],
+        [
+            "Hallazgos principales",
+            "• El plantel respalda el piloto: el rector y la psicóloga del DECE participaron en la reunión.\n"
+            "• El DECE es el punto de contacto para la orientación vocacional y para recibir las alertas de apoyo; por eso Senda deriva a esta oficina y no decide por el estudiante.\n"
+            "• Con 929 estudiantes y una norma de un profesional por cada 450, la atención individual depende del número de profesionales, que falta confirmar.\n"
+            "• Probar la app con menores requiere autorización del rectorado y consentimiento firmado de los representantes (LOPDP).\n"
+            "• La información que necesitamos (estudiantes de tercero por año, instrumentos actuales y destinos universitarios) todavía no se entrega completa.",
+        ],
+        [
+            "Datos o documentos entregados",
+            "El plantel compartió ejemplos de datos. La información completa que necesitamos (n.º de bachilleres por año, formato del test actual y lista de destinos universitarios) aún está pendiente de entrega.",
+        ],
         [
             "Pendiente de confirmar con el plantel",
-            "• Quién es hoy el responsable del DECE y su título profesional.\n"
-            "• Cuántos profesionales conforman el departamento.\n"
+            "• Nombre completo y título profesional de la psicóloga María Estrella como responsable del DECE.\n"
+            "• Cuántos profesionales conforman hoy el departamento.\n"
+            "• Cuántos estudiantes de tercero hay este año lectivo.\n"
             "• Cómo se enteran de que un estudiante necesita ayuda (estudiante, docentes, padres u observación).\n"
             "• Si hacen charlas, talleres, entrevistas individuales o actividades con universidades.\n"
-            "• Cada cuánto hacen el seguimiento y cuándo cierran un caso.",
+            "• Cada cuánto hacen el seguimiento y cuándo cierran un caso.\n"
+            "• La información y los datos que faltan por entregar.",
         ],
-        ["Fotos del proceso actual", "Anexo A [[insertar fotos del test en papel, la oficina del DECE o la reunión]]"],
+        ["Fotos del proceso actual", "Anexo A [[insertar fotos de la reunión, del proceso actual y de los documentos entregados]]"],
     ],
     [4.2, 11.8],
 )
@@ -867,32 +895,18 @@ REFS = [
     "Google. (2026a). __Firebase documentation__. https://firebase.google.com/docs",
     "Google. (2026b). __Flutter documentation__. https://docs.flutter.dev",
     "Holland, J. L. (1997). __Making vocational choices: A theory of vocational personalities and work environments__ (3.ª ed.). Psychological Assessment Resources.",
-    "Ministerio de Educación del Ecuador. (2020). __Informe de rendición de cuentas 2020: Distrito 11D03 Paltas-Educación__. [[URL]]",
-    "Ministerio de Educación del Ecuador. (2023). __Modelo de gestión del Departamento de Consejería Estudiantil__. [[URL]]",
+    "Ministerio de Educación del Ecuador. (2016). __Modelo de funcionamiento de los Departamentos de Consejería Estudiantil__. https://educacion.gob.ec/wp-content/uploads/downloads/2016/07/modelodece_05072016.pdf",
+    "Ministerio de Educación del Ecuador. (2021). __Informe de rendición de cuentas 2020: Dirección Distrital 11D03 Paltas-Educación__. https://educacion.gob.ec/wp-content/uploads/downloads/2021/05/11D03.pdf",
     "National Center for O*NET Development. (2026). __O*NET 30.3 Database: Career Interest Types__. U.S. Department of Labor. https://www.onetcenter.org/database.html",
     "Open-Source Psychometrics Project. (2018). __Answers to the Holland Code (RIASEC) Test__ [Conjunto de datos]. https://openpsychometrics.org/_rawdata/",
     "Rome2Rio. (2026). __Catacocha a Loja: bus, auto o taxi__. https://www.rome2rio.com/s/Catacocha/Loja",
     "Secretaría de Educación Superior, Ciencia, Tecnología e Innovación. (2025). __Oferta académica de las instituciones de educación superior__ [Conjunto de datos]. https://datosabiertos.gob.ec/dataset/b2c4bf96-7c3b-40d5-8f8c-3a7a929bdb4b",
     "Teleamazonas. (2023, 12 de septiembre). __Estudio Senescyt: deserción universitaria en Ecuador llega al 20,46 %__. https://www.teleamazonas.com/estudio-senescyt-desercion-universitaria-ecuador/",
-    "Unidad Educativa Paltas. (2024, 11 de septiembre). __Convocatoria a junta de curso__ [Documento institucional]. [[URL o archivo]]",
-    "Unidad Educativa Paltas. (2026, 14 de enero). __Reunión de trabajo con el alcalde de Paltas y el director distrital de Educación__ [Publicación institucional]. [[URL]]",
 ]
 for ref in REFS:
     par = doc.add_paragraph()
     _formato(par, despues=4, alinear=WD_ALIGN_PARAGRAPH.LEFT, sangria=1.0, primera=-1.0, interlineado=1.0)
     runs(par, ref, size=10)
-
-# ------------------------- Nota del autor -------------------------
-H1("Nota del autor")
-NOTA_AUTOR = (
-    "Usamos Claude (Anthropic) para ordenar el contenido del informe de Minería de Datos en la estructura de "
-    "esta fase, redactar borradores de secciones, generar el código base de las tres pantallas en Flutter y "
-    "preparar los diagramas, siempre a partir de nuestras decisiones. La elección del cliente, la arquitectura "
-    "en Firebase, los modelos, el reparto del trabajo y el cronograma son del equipo. Revisamos el texto y el "
-    "código, y las capturas, los videos y la evidencia del cliente son nuestros."
-)
-assert len(NOTA_AUTOR.split()) <= 100
-P(NOTA_AUTOR)
 
 # ------------------------- Anexo A -------------------------
 SALTO_PAGINA()

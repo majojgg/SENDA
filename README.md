@@ -33,6 +33,9 @@ responde con los JSON de `app/assets/api/`. Cuando exista el backend solo se cam
 Los datos de María y Aurora son de ejemplo del prototipo; los de Steven salen del dataset D4 (nov-2026) y los
 campos `null` se muestran como «consultar».
 
+Vista previa de cómo se ve cada pantalla (4 estados): [`docs/vista_previa/`](docs/vista_previa)
+(`hoja_maria.png`, `hoja_aurora.png`, `hoja_steven.png`). Son imágenes hechas en la computadora, no las capturas del teléfono.
+
 ## Cómo correrlo en un teléfono Android
 
 1. Instala Flutter (3.x) y Android Studio (o solo las herramientas de línea de comandos de Android).
