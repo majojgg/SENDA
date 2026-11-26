@@ -434,7 +434,7 @@ TABLA(
             "• Modelo de funcionamiento de los DECE (Ministerio de Educación, 2016).\n"
             "• 929 estudiantes y 56 docentes (Escuelas Ecuador, 2026).",
         ],
-        ["Fecha y lugar de la reunión", "Sábado 14 de noviembre de 2026, reunión virtual."],
+        ["Fecha y lugar de la reunión", "Sábado 14 de noviembre de 2026, 10:00 a. m., reunión virtual por Zoom, coordinada con el rector por WhatsApp el 10 de noviembre (Figura 4, Anexo A)."],
         [
             "Participantes",
             "U. E. Paltas: Lcdo. Luis Alberto González Pardo (rector) y la psicóloga María Estrella (DECE).\n"
@@ -475,7 +475,7 @@ TABLA(
             "• Cada cuánto hacen el seguimiento y cuándo cierran un caso.\n"
             "• La información y los datos que faltan por entregar.",
         ],
-        ["Fotos del proceso actual", "Anexo A [[insertar fotos de la reunión, del proceso actual y de los documentos entregados]]"],
+        ["Evidencia gráfica", "Anexo A: conversación por WhatsApp con el rector para coordinar la reunión (Figura 4)."],
     ],
     [4.2, 11.8],
 )
@@ -888,8 +888,14 @@ for ref in REFS:
 _anexo = H1("Anexo A. Evidencia de la reunión con el cliente")
 _anexo.paragraph_format.page_break_before = True
 P(
-    "[[Insertar fotos de la reunión, del proceso actual de orientación (test en papel, fichas, registros) y de "
-    "los documentos entregados por el DECE, cada una como figura con número y título.]]"
+    "El 10 de noviembre de 2026 coordinamos con el rector, por WhatsApp, la reunión virtual con el equipo: "
+    "quedó para el sábado 14 de noviembre a las 10:00 a. m., por Zoom."
+)
+FIGURA(
+    "Conversación por WhatsApp con el rector para coordinar la reunión virtual",
+    "figura4_conversacion_rector.png",
+    6.2,
+    "Captura de pantalla del equipo, 10 de noviembre de 2026.",
 )
 
 doc.save(SALIDA)
