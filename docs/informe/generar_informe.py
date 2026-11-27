@@ -33,6 +33,11 @@ FUENTE = "Calibri"
 # ---- Datos que solo el equipo conoce: complétalos aquí o directamente en el Word ----
 GRUPO = "4"
 REPO = "https://github.com/majojgg/SENDA"
+VIDEOS = [
+    ("María · Mis carreras (archivo «PANTALLAS MARIA (2).mp4»)", "https://drive.google.com/file/d/1Punxvf9dzLRkat0eFYTkNvT57IJgH-Pl/view?usp=drive_link"),
+    ("Video de pantalla en el teléfono (archivo «FullSizeRender.mov»)", "https://drive.google.com/file/d/1nP5fknr45hQZ2u5dvoy78XcoSFDLr270/view?usp=sharing"),
+    ("Carpeta de Drive «PRESENTACION SENDA SEMANA 5» con más videos de las pantallas", "https://drive.google.com/drive/folders/15rEBxUEoYRmmd3FIpe56qSnymrBVHZKL?usp=share_link"),
+]
 
 # ----------------------------------------------------------------------------------------
 doc = Document(PLANTILLA)
@@ -129,6 +134,38 @@ def VINETAS(items, size=11):
         par = doc.add_paragraph()
         _formato(par, despues=3, alinear=WD_ALIGN_PARAGRAPH.JUSTIFY, sangria=0.9, primera=-0.5)
         runs(par, "•  " + texto, size=size)
+
+
+def VINETA_ENLACE(etiqueta, url, size=10.5):
+    """Viñeta con una etiqueta y el enlace completo, clicable en el Word y en el PDF."""
+    par = doc.add_paragraph()
+    _formato(par, despues=3, alinear=WD_ALIGN_PARAGRAPH.LEFT, sangria=0.9, primera=-0.5, interlineado=1.1)
+    runs(par, "•\u00a0\u00a0" + etiqueta + ": ", size=size)
+    rid = par.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+    h = OxmlElement("w:hyperlink")
+    h.set(qn("r:id"), rid)
+    h.set(qn("w:history"), "1")
+    r = OxmlElement("w:r")
+    rpr = OxmlElement("w:rPr")
+    rf = OxmlElement("w:rFonts")
+    for a in ("w:ascii", "w:hAnsi", "w:cs"):
+        rf.set(qn(a), FUENTE)
+    rpr.append(rf)
+    col = OxmlElement("w:color")
+    col.set(qn("w:val"), "0563C1")
+    rpr.append(col)
+    sz = OxmlElement("w:sz")
+    sz.set(qn("w:val"), str(int(size * 2)))
+    rpr.append(sz)
+    u = OxmlElement("w:u")
+    u.set(qn("w:val"), "single")
+    rpr.append(u)
+    r.append(rpr)
+    t = OxmlElement("w:t")
+    t.text = url
+    r.append(t)
+    h.append(r)
+    par._p.append(h)
 
 
 def SALTO_PAGINA():
@@ -735,6 +772,9 @@ TABLA(
     [3.0, 3.25, 3.25, 3.25, 3.25],
     size=9,
 )
+P("**Videos de las pantallas funcionando en el teléfono** (Google Drive):", despues=3)
+for _etq, _url in VIDEOS:
+    VINETA_ENLACE(_etq, _url)
 
 # ------------------------- 9. Integración con las materias -------------------------
 H1("9. Integración con las materias del semestre")
@@ -855,6 +895,10 @@ P(
     "flutter run en un teléfono Android con la depuración USB activada (con --dart-define=PANTALLA=maria, aurora o "
     "steven se abre directamente la pantalla de cada integrante, con maria1, aurora1 o steven1; cada carpeta de app/lib/screens trae su guía LEEME.md) y cómo apuntar la app a la API simulada o a la real."
 )
+
+P("**Videos de las pantallas** (Google Drive):", despues=3)
+for _etq, _url in VIDEOS:
+    VINETA_ENLACE(_etq, _url)
 
 # ------------------------- Referencias -------------------------
 H1("Referencias")
