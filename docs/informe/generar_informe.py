@@ -34,9 +34,9 @@ FUENTE = "Calibri"
 GRUPO = "4"
 REPO = "https://github.com/majojgg/SENDA"
 VIDEOS = [
-    ("María · Mis carreras (archivo «PANTALLAS MARIA (2).mp4»)", "https://drive.google.com/file/d/1Punxvf9dzLRkat0eFYTkNvT57IJgH-Pl/view?usp=drive_link"),
-    ("Video de pantalla en el teléfono (archivo «FullSizeRender.mov»)", "https://drive.google.com/file/d/1nP5fknr45hQZ2u5dvoy78XcoSFDLr270/view?usp=sharing"),
-    ("Carpeta de Drive «PRESENTACION SENDA SEMANA 5» con más videos de las pantallas", "https://drive.google.com/drive/folders/15rEBxUEoYRmmd3FIpe56qSnymrBVHZKL?usp=share_link"),
+    ("María · Mis carreras", "https://drive.google.com/file/d/1Punxvf9dzLRkat0eFYTkNvT57IJgH-Pl/view?usp=drive_link"),
+    ("Aurora · Sesión con el tutor", "https://drive.google.com/file/d/1nP5fknr45hQZ2u5dvoy78XcoSFDLr270/view?usp=sharing"),
+    ("Steven · ¿Dónde estudiar? (carpeta de Drive)", "https://drive.google.com/drive/folders/15rEBxUEoYRmmd3FIpe56qSnymrBVHZKL?usp=share_link"),
 ]
 
 # ----------------------------------------------------------------------------------------
