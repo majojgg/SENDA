@@ -13,6 +13,7 @@ import 'package:senda/screens/aurora/mini_retos_screen.dart';
 import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
 import 'package:senda/screens/maria/ficha_carrera_screen.dart';
 import 'package:senda/screens/maria/mis_carreras_screen.dart';
+import 'package:senda/screens/integrantes.dart';
 import 'package:senda/screens/steven/detalle_oferta_screen.dart';
 import 'package:senda/screens/steven/donde_estudiar_screen.dart';
 import 'package:senda/services/api_simulada.dart';
@@ -54,7 +55,7 @@ final _pantallas = <String, Widget Function(ApiSimulada)>{
   'aurora_1': (a) => SesionTutorScreen(api: a, servicio: ChatService(ClienteApi(cliente: a.cliente))),
   'aurora_2': (a) => MiniRetosScreen(api: a, servicio: RetosService(ClienteApi(cliente: a.cliente))),
   'steven_1': (a) => DondeEstudiarScreen(api: a, servicio: OfertasService(ClienteApi(cliente: a.cliente))),
-  'steven_2': (a) => DetalleOfertaScreen(api: a, servicio: OfertasService(ClienteApi(cliente: a.cliente))),
+  'steven_2': (a) => DetalleOfertaScreen(oferta: ofertaEjemplo, api: a, servicio: OfertasService(ClienteApi(cliente: a.cliente))),
 };
 
 const _estados = {

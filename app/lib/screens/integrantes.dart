@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/tema.dart';
+import '../models/oferta.dart';
 import 'aurora/mini_retos_screen.dart';
 import 'aurora/sesion_tutor_screen.dart';
 import 'maria/ficha_carrera_screen.dart';
@@ -104,8 +105,28 @@ final integrantes = <Integrante>[
         titulo: 'Detalle de institución',
         detalle: 'Costo total y viaje en bus',
         icono: Icons.directions_bus_outlined,
-        construir: (_) => const DetalleOfertaScreen(),
+        construir: (_) => const DetalleOfertaScreen(oferta: ofertaEjemplo),
       ),
     ],
   ),
 ];
+
+/// Oferta de ejemplo para abrir el detalle directo (`steven2`); la pantalla la refresca con GET /ofertas/OF-006.
+const ofertaEjemplo = Oferta(
+  id: 'OF-006',
+  institucion: 'UIDE · Loja',
+  tipo: 'particular',
+  carrera: 'Psicología Clínica',
+  modalidad: 'Presencial',
+  duracionSemestres: 8,
+  costoSemestre: 1851.39,
+  ciudad: 'Loja',
+  distanciaKm: 85,
+  tiempoBusMin: 110,
+  busCostoMin: 3,
+  busCostoMax: 11,
+  descuentoPaltas: null,
+  nota: null,
+  fuente: 'UIDE (2026)',
+  fechaConsulta: '2026-11',
+);

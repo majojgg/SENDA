@@ -75,6 +75,34 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
     }
   }
 
+  /// Evita abrir dos detalles con un doble toque.
+  bool _abriendoDetalle = false;
+
+  /// Abre el detalle pasando la oferta y espera la oferta actualizada (o null).
+  Future<void> _abrirDetalle(Oferta oferta) async {
+    if (_abriendoDetalle) return;
+    _abriendoDetalle = true;
+    final actualizada = await Navigator.of(context).push<Oferta>(
+      MaterialPageRoute(
+        builder: (_) => DetalleOfertaScreen(oferta: oferta, servicio: _servicio, api: _api),
+      ),
+    );
+    _abriendoDetalle = false;
+    if (!mounted) return; // mounted del State = context.mounted de su context
+    // null: volvió sin cambios (o con el gesto antes de cambiar algo).
+    if (actualizada == null || actualizada.guardada == oferta.guardada) return;
+    setState(() {
+      _ofertas = [for (final o in _ofertas) o.id == actualizada.id ? actualizada : o];
+    });
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(actualizada.guardada
+            ? '${actualizada.institucion} quedó en tus opciones'
+            : '${actualizada.institucion} salió de tus opciones'),
+      ));
+  }
+
   void _cambiarFiltro(FiltroOfertas nuevo) {
     _filtro = nuevo;
     _cargar();
@@ -257,7 +285,11 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
               style: SendaTexto.titulo(size: 18),
             ),
           ),
-          for (final o in _ofertas) Padding(padding: const EdgeInsets.only(bottom: 14), child: _TarjetaOferta(oferta: o)),
+          for (final o in _ofertas)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: _TarjetaOferta(oferta: o, alTocar: () => _abrirDetalle(o)),
+            ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text(
@@ -273,8 +305,9 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
 }
 
 class _TarjetaOferta extends StatelessWidget {
-  const _TarjetaOferta({required this.oferta});
+  const _TarjetaOferta({required this.oferta, required this.alTocar});
   final Oferta oferta;
+  final VoidCallback alTocar;
 
   (String, Color, Color) get _tipo => switch (oferta.tipo) {
         'publica' => ('Pública', SendaColores.verdeSuave, const Color(0xFF2F7A3A)),
@@ -301,9 +334,7 @@ class _TarjetaOferta extends StatelessWidget {
     }
 
     return TarjetaSenda(
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => DetalleOfertaScreen(idOferta: oferta.id)),
-      ),
+      onTap: alTocar,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -354,6 +385,13 @@ class _TarjetaOferta extends StatelessWidget {
                   fondo: SendaColores.amarillo,
                   color: SendaColores.amarilloOscuro,
                   icono: Icons.local_offer_outlined,
+                ),
+              if (oferta.guardada)
+                const Etiqueta(
+                  'En mis opciones',
+                  fondo: SendaColores.verdeSuave,
+                  color: SendaColores.hoja,
+                  icono: Icons.bookmark_rounded,
                 ),
             ],
           ),

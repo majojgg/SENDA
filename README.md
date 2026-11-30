@@ -72,10 +72,28 @@ de frasco (modo de demostración) para cambiar el modo de la API simulada y verl
 Vista previa de cada pantalla (4 estados): [`docs/vista_previa/`](docs/vista_previa)
 (`hoja_maria.png`, `hoja_aurora.png`, `hoja_steven.png`; son imágenes hechas en la computadora, no capturas del teléfono).
 
+## Diagrama de navegación
+
+Cajas = pantallas; cada flecha lleva el dato que viaja. Cada integrante agrega aquí su parte.
+
+```mermaid
+flowchart LR
+  subgraph Steven
+    L["¿Dónde estudiar?<br/>(lista de ofertas)"] -- "push · Oferta (constructor, required)" --> D["Detalle de institución"]
+    D -- "pop · Oferta actualizada (guardada) o null" --> L
+    D -. "POST /ofertas/{id}/guardada" .-> API[(API)]
+  end
+```
+
+- **Steven:** la lista abre el detalle con `Navigator.push(MaterialPageRoute)` pasando la `Oferta`. En el detalle se
+  marca «Guardar en mis opciones» (el botón se deshabilita mientras se envía). Al volver con la flecha o con el
+  gesto atrás de Android, `PopScope` devuelve la oferta con `Navigator.pop(oferta)`; la lista la recibe con `await`,
+  revisa `mounted`, ignora `null`, actualiza la tarjeta («En mis opciones») y muestra el SnackBar.
+
 ## API simulada o API real
 
 Por defecto la app usa una **API simulada**: las pantallas llaman con `package:http` a rutas REST
-(`GET /perfil/{codigo}`, `GET /chat/historial`, `POST /chat`, `GET /ofertas`, entre otras) y un `MockClient`
+(`GET /perfil/{codigo}`, `GET /chat/historial`, `POST /chat`, `GET /ofertas`, `POST /ofertas/{id}/guardada`, entre otras) y un `MockClient`
 (`app/lib/services/api_simulada.dart`) responde con los JSON de `app/assets/api/`, con retardo artificial.
 Los datos de María y Aurora son de ejemplo del prototipo; los de Steven salen del dataset D4 (nov-2026) y los
 campos `null` se muestran como «consultar».

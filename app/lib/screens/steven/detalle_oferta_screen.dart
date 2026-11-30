@@ -11,19 +11,20 @@ import '../../services/servicios.dart';
 enum _Estado { cargando, error, vacio, datos }
 
 /// Pantalla 2 de Steven Chininin: «Detalle de institución».
-/// Consume GET /ofertas/{id}: costo por semestre y de la carrera, distancia,
-/// tiempo y costo del bus desde Catacocha, descuento, fuente y fecha de consulta.
+/// Recibe la oferta tocada en «¿Dónde estudiar?», la refresca con GET /ofertas/{id}
+/// (costo, distancia, bus, fuente) y deja guardarla con POST /ofertas/{id}/guardada.
+/// Al volver (flecha o gesto) devuelve la oferta actualizada con Navigator.pop.
 class DetalleOfertaScreen extends StatefulWidget {
   const DetalleOfertaScreen({
     super.key,
+    required this.oferta,
     this.servicio,
     this.api,
-    this.idOferta = 'OF-006',
   });
 
+  final Oferta oferta;
   final OfertasService? servicio;
   final ApiSimulada? api;
-  final String idOferta;
 
   @override
   State<DetalleOfertaScreen> createState() => _DetalleOfertaScreenState();
@@ -34,7 +35,7 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
   late final ApiSimulada _api = widget.api ?? ApiSimulada.instancia;
 
   _Estado _estado = _Estado.cargando;
-  Oferta? _oferta;
+  late Oferta _oferta = widget.oferta;
   String _mensajeError = '';
 
   @override
@@ -46,7 +47,7 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
   Future<void> _cargar() async {
     setState(() => _estado = _Estado.cargando);
     try {
-      final oferta = await _servicio.detalle(widget.idOferta);
+      final oferta = await _servicio.detalle(widget.oferta.id);
       if (!mounted) return;
       setState(() {
         _oferta = oferta;
@@ -64,8 +65,32 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
     }
   }
 
+  /// Llama a la API; el botón se deshabilita mientras tanto (ver [_BotonGuardar]).
+  Future<void> _alternarGuardada() async {
+    try {
+      final oferta = await _servicio.guardar(_oferta.id, !_oferta.guardada);
+      if (!mounted) return;
+      setState(() => _oferta = oferta);
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('No se pudo guardar: ${e.mensaje}')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    // Sin cambios se vuelve normal (la lista recibe null). Con cambios se intercepta
+    // el retroceso para devolver la oferta actualizada.
+    return PopScope<Oferta>(
+      canPop: _oferta.guardada == widget.oferta.guardada,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) Navigator.of(context).pop(_oferta);
+      },
+      child: _pantalla(),
+    );
+  }
+
+  Widget _pantalla() {
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -106,14 +131,18 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
           detalle: 'Puede que la institución la haya retirado. Vuelve a la lista y elige otra opción.',
         );
       case _Estado.datos:
-        return RefreshIndicator(onRefresh: _cargar, child: _Detalle(oferta: _oferta!));
+        return RefreshIndicator(
+          onRefresh: _cargar,
+          child: _Detalle(oferta: _oferta, alGuardar: _alternarGuardada),
+        );
     }
   }
 }
 
 class _Detalle extends StatelessWidget {
-  const _Detalle({required this.oferta});
+  const _Detalle({required this.oferta, required this.alGuardar});
   final Oferta oferta;
+  final Future<void> Function() alGuardar;
 
   (String, Color, Color) get _tipo => switch (oferta.tipo) {
         'publica' => ('Pública', SendaColores.verdeSuave, const Color(0xFF2F7A3A)),
@@ -176,6 +205,8 @@ class _Detalle extends StatelessWidget {
                     ),
                 ],
               ),
+              const SizedBox(height: 14),
+              _BotonGuardar(guardada: oferta.guardada, alPresionar: alGuardar),
             ],
           ),
         ),
@@ -265,6 +296,52 @@ class _Detalle extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Botón «Guardar en mis opciones». Su único estado propio es si está enviando:
+/// la oferta (guardada o no) vive en la pantalla, que es quien la devuelve al volver.
+class _BotonGuardar extends StatefulWidget {
+  const _BotonGuardar({required this.guardada, required this.alPresionar});
+  final bool guardada;
+  final Future<void> Function() alPresionar;
+
+  @override
+  State<_BotonGuardar> createState() => _BotonGuardarState();
+}
+
+class _BotonGuardarState extends State<_BotonGuardar> {
+  bool _enviando = false;
+
+  Future<void> _presionar() async {
+    setState(() => _enviando = true);
+    await widget.alPresionar();
+    if (!mounted) return;
+    setState(() => _enviando = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final guardada = widget.guardada;
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton.icon(
+        onPressed: _enviando ? null : _presionar,
+        style: FilledButton.styleFrom(
+          backgroundColor: guardada ? SendaColores.verdeSuave : SendaColores.hoja,
+          foregroundColor: guardada ? SendaColores.hoja : Colors.white,
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        ),
+        icon: _enviando
+            ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2.5))
+            : Icon(guardada ? Icons.bookmark_rounded : Icons.bookmark_add_outlined),
+        label: Text(
+          _enviando ? 'Guardando…' : (guardada ? 'En mis opciones · quitar' : 'Guardar en mis opciones'),
+          style: SendaTexto.cuerpo(size: 15, peso: 800, color: guardada ? SendaColores.hoja : Colors.white),
+        ),
+      ),
     );
   }
 }

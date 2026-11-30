@@ -5,11 +5,23 @@
 | # | Pantalla | Archivo | API que consume | Cómo abrirla |
 |---|---|---|---|---|
 | 1 | **¿Dónde estudiar?** | `donde_estudiar_screen.dart` | `GET /ofertas?carrera=…&presupuesto=…&tipo=…&modalidad=…` | Se abre sola al entrar a «Steven: mis 2 pantallas». |
-| 2 | **Detalle de institución** | `detalle_oferta_screen.dart` | `GET /ofertas/{id}` | Desde «¿Dónde estudiar?» toca una institución (o ábrela directo con `steven2`). |
+| 2 | **Detalle de institución** | `detalle_oferta_screen.dart` | `GET /ofertas/{id}` y `POST /ofertas/{id}/guardada` | Desde «¿Dónde estudiar?» toca una institución (o ábrela directo con `steven2`). |
 
 Widgets principales: pantalla 1 → DropdownButtonFormField, Slider, FilterChip, ListView de Cards, esqueleto con shimmer. Pantalla 2 → ListView, Cards, filas con ícono, esqueleto con shimmer, RefreshIndicator.
 
 > Los datos son de ejemplo y vienen de una **API simulada** (`app/assets/api/*.json`). No necesitas internet ni backend.
+
+## GPE S4 · Navegación y estado (cómo probarlo)
+
+1. `flutter run --dart-define=PANTALLA=steven1` y toca una institución (dos toques rápidos abren un solo detalle).
+2. En el detalle toca **Guardar en mis opciones**: el botón muestra «Guardando…» y queda deshabilitado.
+3. Vuelve con la flecha o con el gesto atrás: la tarjeta muestra «En mis opciones» y sale el SnackBar en la lista.
+4. Gira el teléfono en el detalle: lo guardado se conserva (vive en el `State` de la pantalla).
+5. Frasco → «Carga lenta (4 s)», abre un detalle y vuelve antes de que cargue: no hay errores en la terminal.
+
+Dónde vive cada dato: la lista de ofertas vive en el `State` de «¿Dónde estudiar?»; la oferta que se está viendo
+(y si está guardada) vive en el `State` del detalle; «enviando» vive solo en el botón `_BotonGuardar`.
+El detalle devuelve la oferta con `Navigator.pop`, y la lista la reemplaza por `id` en su `setState`.
 
 ---
 

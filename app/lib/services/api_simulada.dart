@@ -44,6 +44,9 @@ class ApiSimulada {
   /// Posición de la próxima pregunta del tutor en la sesión simulada.
   int _siguientePregunta = 0;
 
+  /// Ofertas que el estudiante guardó (en Fase II vivirán en Firestore).
+  final Set<String> _guardadas = {};
+
   late final http.Client cliente = MockClient(_manejar);
 
   Future<http.Response> _manejar(http.Request peticion) async {
@@ -66,6 +69,12 @@ class ApiSimulada {
     }
     if (peticion.method == 'GET' && ruta == '/ofertas') {
       return _ofertas(peticion.url.queryParameters, actual);
+    }
+    if (peticion.method == 'POST' && ruta.startsWith('/ofertas/') && ruta.endsWith('/guardada')) {
+      final id = ruta.substring('/ofertas/'.length, ruta.length - '/guardada'.length);
+      final guardada = (jsonDecode(peticion.body) as Map<String, dynamic>)['guardada'] == true;
+      guardada ? _guardadas.add(id) : _guardadas.remove(id);
+      return _oferta(id, ModoApi.normal);
     }
     if (peticion.method == 'GET' && ruta.startsWith('/ofertas/')) {
       return _oferta(ruta.substring('/ofertas/'.length), actual);
@@ -151,6 +160,9 @@ class ApiSimulada {
         if (db == null) return -1;
         return da.compareTo(db);
       });
+    for (final o in ofertas) {
+      o['guardada'] = _guardadas.contains(o['id_oferta']);
+    }
 
     return _json({'total': ofertas.length, 'ofertas': ofertas});
   }
@@ -159,7 +171,7 @@ class ApiSimulada {
     if (actual == ModoApi.vacio) return _json({'error': 'Oferta no encontrada'}, 404);
     final datos = await _leer('ofertas.json');
     for (final o in (datos['ofertas'] as List<dynamic>).cast<Map<String, dynamic>>()) {
-      if (o['id_oferta'] == id) return _json(o);
+      if (o['id_oferta'] == id) return _json(o..['guardada'] = _guardadas.contains(id));
     }
     return _json({'error': 'Oferta no encontrada'}, 404);
   }

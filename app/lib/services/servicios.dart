@@ -117,6 +117,10 @@ class OfertasService {
 
   /// GET /ofertas/{id}: una sola oferta, con costo del bus. Lanza [RecursoNoEncontrado] si no existe.
   Future<Oferta> detalle(String id) async => Oferta.fromJson(await _api.get('/ofertas/$id'));
+
+  /// POST /ofertas/{id}/guardada: marca o desmarca la oferta como opción del estudiante.
+  Future<Oferta> guardar(String id, bool guardada) async =>
+      Oferta.fromJson(await _api.post('/ofertas/$id/guardada', {'guardada': guardada}));
 }
 
 /// GET /carreras/{id}

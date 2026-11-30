@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:senda/core/formato.dart';
 import 'package:senda/models/oferta.dart';
 import 'package:senda/screens/aurora/mini_retos_screen.dart';
+import 'package:senda/screens/integrantes.dart';
 import 'package:senda/screens/maria/ficha_carrera_screen.dart';
 import 'package:senda/screens/steven/detalle_oferta_screen.dart';
 import 'package:senda/screens/steven/donde_estudiar_screen.dart';
@@ -249,7 +250,7 @@ void main() {
     testWidgets('con datos: costo total y bus', (tester) async {
       _pantallaAlta(tester);
       final api = _api();
-      await tester.pumpWidget(_app(DetalleOfertaScreen(api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpWidget(_app(DetalleOfertaScreen(oferta: ofertaEjemplo, api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
       await tester.pumpAndSettle();
       expect(find.text('UIDE · Loja'), findsOneWidget);
       expect(find.text('USD 14.811,12'), findsOneWidget);
@@ -259,7 +260,7 @@ void main() {
     testWidgets('error: Sin conexión', (tester) async {
       _pantallaAlta(tester);
       final api = _api()..modo.value = ModoApi.error;
-      await tester.pumpWidget(_app(DetalleOfertaScreen(api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpWidget(_app(DetalleOfertaScreen(oferta: ofertaEjemplo, api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
       await tester.pumpAndSettle();
       expect(find.text('Sin conexión'), findsOneWidget);
       expect(find.text('Reintentar'), findsOneWidget);
@@ -269,12 +270,58 @@ void main() {
       _pantallaAlta(tester);
       final api = _api();
       await tester.pumpWidget(_app(DetalleOfertaScreen(
-        idOferta: 'OF-999',
+        oferta: Oferta.fromJson({
+          'id_oferta': 'OF-999',
+          'institucion': 'X',
+          'tipo': 'publica',
+          'carrera': 'X',
+          'ciudad': 'Loja',
+          'fuente': 'X',
+          'fecha_consulta': '2026-11',
+        }),
         api: api,
         servicio: OfertasService(ClienteApi(cliente: api.cliente)),
       )));
       await tester.pumpAndSettle();
       expect(find.text('Esta oferta ya no está disponible'), findsOneWidget);
+    });
+  });
+
+  group('Navegación lista → detalle (Steven, GPE S4)', () {
+    testWidgets('doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(DondeEstudiarScreen(api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('UIDE · Loja').first);
+      await tester.tap(find.text('UIDE · Loja').first, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.byType(DetalleOfertaScreen), findsOneWidget);
+
+      await tester.tap(find.text('Guardar en mis opciones'));
+      await tester.pump();
+      expect(find.text('Guardando…'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.text('En mis opciones · quitar'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DetalleOfertaScreen), findsNothing);
+      expect(find.text('UIDE · Loja quedó en tus opciones'), findsOneWidget);
+      expect(find.text('En mis opciones'), findsOneWidget);
+    });
+
+    testWidgets('volver sin cambios no muestra SnackBar', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(DondeEstudiarScreen(api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('UIDE · Loja').first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SnackBar), findsNothing);
     });
   });
 }

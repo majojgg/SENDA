@@ -17,6 +17,7 @@ class Oferta {
     required this.nota,
     required this.fuente,
     required this.fechaConsulta,
+    this.guardada = false,
   });
 
   final String id;
@@ -41,6 +42,29 @@ class Oferta {
   final String? nota;
   final String fuente;
   final String fechaConsulta;
+
+  /// El estudiante la guardó como una de sus opciones (POST /ofertas/{id}/guardada).
+  final bool guardada;
+
+  Oferta copiar({required bool guardada}) => Oferta(
+        id: id,
+        institucion: institucion,
+        tipo: tipo,
+        carrera: carrera,
+        modalidad: modalidad,
+        duracionSemestres: duracionSemestres,
+        costoSemestre: costoSemestre,
+        ciudad: ciudad,
+        distanciaKm: distanciaKm,
+        tiempoBusMin: tiempoBusMin,
+        busCostoMin: busCostoMin,
+        busCostoMax: busCostoMax,
+        descuentoPaltas: descuentoPaltas,
+        nota: nota,
+        fuente: fuente,
+        fechaConsulta: fechaConsulta,
+        guardada: guardada,
+      );
 
   /// Costo estimado de la carrera = costo por semestre × semestres.
   /// Solo colegiatura: no incluye transporte, vivienda ni materiales.
@@ -69,6 +93,7 @@ class Oferta {
         nota: json['nota'] as String?,
         fuente: json['fuente'] as String,
         fechaConsulta: json['fecha_consulta'] as String,
+        guardada: json['guardada'] as bool? ?? false,
       );
 }
 
