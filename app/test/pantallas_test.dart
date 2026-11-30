@@ -304,6 +304,7 @@ void main() {
       expect(find.text('Guardando…'), findsOneWidget);
       await tester.pumpAndSettle();
       expect(find.text('En mis opciones · quitar'), findsOneWidget);
+      expect(find.text('UIDE · Loja quedó en tus opciones'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Volver'));
       await tester.pumpAndSettle();

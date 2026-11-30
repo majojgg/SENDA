@@ -71,6 +71,13 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
       final oferta = await _servicio.guardar(_oferta.id, !_oferta.guardada);
       if (!mounted) return;
       setState(() => _oferta = oferta);
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+          content: Text(oferta.guardada
+              ? '${oferta.institucion} quedó en tus opciones'
+              : '${oferta.institucion} salió de tus opciones'),
+        ));
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('No se pudo guardar: ${e.mensaje}')));
