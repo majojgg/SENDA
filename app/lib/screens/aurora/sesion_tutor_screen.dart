@@ -300,7 +300,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
                   textCapitalization: TextCapitalization.sentences,
                   textInputAction: TextInputAction.send,
                   onSubmitted: _enviar,
-                  style: SendaTexto.cuerpo(size: 15),
+                  style: SendaTexto.cuerpo(size: 15, color: context.colores.onSurface),
                   decoration: InputDecoration(
                     hintText: 'Escribe tu respuesta…',
                     filled: true,

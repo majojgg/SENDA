@@ -56,7 +56,7 @@ class PanelFiltros extends StatelessWidget {
                 borderSide: BorderSide(color: context.colores.outlineVariant, width: 2),
               ),
             ),
-            style: SendaTexto.cuerpo(size: 15, peso: 700),
+            style: SendaTexto.cuerpo(size: 15, peso: 700, color: context.colores.onSurface),
             items: [
               const DropdownMenuItem<String?>(value: null, child: Text('Todas las carreras')),
               for (final c in _carreras) DropdownMenuItem<String?>(value: c, child: Text(c)),
