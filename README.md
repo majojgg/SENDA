@@ -14,6 +14,9 @@ Proyecto integrador del quinto nivel · UIDE Sede Loja · Grupo 4 · Cliente pil
 | `modelo/` | Cuaderno de Colab (KDD), modelos `.pkl` y perfiles de carreras en JSON (se va llenando) |
 | `docs/` | Informe de la Fase I, figuras, capturas, vista previa de pantallas, generador del informe y la presentación (`docs/presentacion/index.html`, con su `guion.md`) |
 
+Para ponerte al día con los cambios de las semanas 4 a 6 (navegación, refactor, tema y diseño adaptable) lee
+[`docs/CONTEXTO_DESARROLLO.md`](docs/CONTEXTO_DESARROLLO.md).
+
 ## Requisitos
 
 | Para | Necesitas |
