@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/tema.dart';
+import '../tema/tema_app.dart';
 
 /// Botón «Guardar en mis opciones». Su único estado propio es si está enviando:
 /// la oferta (guardada o no) vive en la pantalla, que es quien la devuelve al volver.
@@ -31,8 +32,8 @@ class _BotonGuardarState extends State<BotonGuardar> {
       child: FilledButton.icon(
         onPressed: _enviando ? null : _presionar,
         style: FilledButton.styleFrom(
-          backgroundColor: guardada ? SendaColores.verdeSuave : SendaColores.hoja,
-          foregroundColor: guardada ? SendaColores.hoja : Colors.white,
+          backgroundColor: guardada ? context.colores.primaryContainer : context.colores.primary,
+          foregroundColor: guardada ? context.colores.primary : context.colores.onPrimary,
           padding: const EdgeInsets.symmetric(vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         ),
@@ -41,7 +42,7 @@ class _BotonGuardarState extends State<BotonGuardar> {
             : Icon(guardada ? Icons.bookmark_rounded : Icons.bookmark_add_outlined),
         label: Text(
           _enviando ? 'Guardando…' : (guardada ? 'En mis opciones · quitar' : 'Guardar en mis opciones'),
-          style: SendaTexto.cuerpo(size: 15, peso: 800, color: guardada ? SendaColores.hoja : Colors.white),
+          style: SendaTexto.cuerpo(size: 15, peso: 800, color: guardada ? context.colores.primary : context.colores.onPrimary),
         ),
       ),
     );

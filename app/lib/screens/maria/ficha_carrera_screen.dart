@@ -6,6 +6,7 @@ import '../../core/widgets.dart';
 import '../../models/ficha.dart';
 import '../../services/api_simulada.dart';
 import '../../services/servicios.dart';
+import '../../tema/tema_app.dart';
 
 enum _Estado { cargando, error, vacio, datos }
 
@@ -130,16 +131,16 @@ class _Ficha extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: SendaColores.lila, borderRadius: BorderRadius.circular(24)),
+          decoration: BoxDecoration(color: context.acentos.fondo(Acento.lila), borderRadius: BorderRadius.circular(24)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'FICHA DE CARRERA',
-                style: SendaTexto.cuerpo(size: 12, peso: 900, color: SendaColores.lilaOscuro),
+                style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(Acento.lila)),
               ),
               const SizedBox(height: 4),
-              Text(ficha.nombre, style: SendaTexto.titulo(size: 30, color: SendaColores.lilaOscuro)),
+              Text(ficha.nombre, style: SendaTexto.titulo(size: 30, color: context.acentos.texto(Acento.lila))),
               const SizedBox(height: 14),
               Row(
                 children: [
@@ -162,7 +163,7 @@ class _Ficha extends StatelessWidget {
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: SendaColores.amarillo, borderRadius: BorderRadius.circular(22)),
+          decoration: BoxDecoration(color: context.acentos.fondo(Acento.amarillo), borderRadius: BorderRadius.circular(22)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -174,10 +175,10 @@ class _Ficha extends StatelessWidget {
                   children: [
                     Text(
                       'Brote dice: por qué para ti',
-                      style: SendaTexto.cuerpo(size: 14, peso: 900, color: SendaColores.amarilloOscuro),
+                      style: SendaTexto.cuerpo(size: 14, peso: 900, color: context.acentos.texto(Acento.amarillo)),
                     ),
                     const SizedBox(height: 4),
-                    Text(ficha.porQue, style: SendaTexto.cuerpo(size: 14, peso: 600, color: SendaColores.amarilloOscuro)),
+                    Text(ficha.porQue, style: SendaTexto.cuerpo(size: 14, peso: 600, color: context.acentos.texto(Acento.amarillo))),
                   ],
                 ),
               ),
@@ -200,8 +201,8 @@ class _Ficha extends StatelessWidget {
                         Container(
                           width: 26,
                           height: 26,
-                          decoration: const BoxDecoration(color: SendaColores.verdeSuave, shape: BoxShape.circle),
-                          child: const Icon(Icons.check_rounded, size: 18, color: SendaColores.hoja),
+                          decoration: BoxDecoration(color: context.colores.primaryContainer, shape: BoxShape.circle),
+                          child: Icon(Icons.check_rounded, size: 18, color: context.colores.primary),
                         ),
                         const SizedBox(width: 10),
                         Expanded(child: Text(tema, style: SendaTexto.cuerpo(size: 15, peso: 600))),
@@ -220,7 +221,7 @@ class _Ficha extends StatelessWidget {
               Text('Dónde se estudia en Loja', style: SendaTexto.titulo(size: 18)),
               const SizedBox(height: 10),
               if (ficha.dondeEstudiar.isEmpty)
-                Text('Consultar', style: SendaTexto.cuerpo(size: 15, color: SendaColores.textoSuave))
+                Text('Consultar', style: SendaTexto.cuerpo(size: 15, color: context.colores.onSurfaceVariant))
               else
                 for (final lugar in ficha.dondeEstudiar)
                   Padding(
@@ -231,10 +232,10 @@ class _Ficha extends StatelessWidget {
                           width: 34,
                           height: 34,
                           decoration: BoxDecoration(
-                            color: tiposRiasec.first.fondo,
+                            color: context.acentos.fondo(tiposRiasec.first.acento),
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Icon(Icons.place_outlined, size: 20, color: tiposRiasec.first.texto),
+                          child: Icon(Icons.place_outlined, size: 20, color: context.acentos.texto(tiposRiasec.first.acento)),
                         ),
                         const SizedBox(width: 10),
                         Expanded(child: Text(lugar, style: SendaTexto.cuerpo(size: 15, peso: 700))),
@@ -250,7 +251,7 @@ class _Ficha extends StatelessWidget {
           child: Text(
             'Senda orienta, no decide. Datos de ejemplo del prototipo; confirma la oferta en cada institución.',
             textAlign: TextAlign.center,
-            style: SendaTexto.cuerpo(size: 12, color: SendaColores.textoSuave),
+            style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
           ),
         ),
       ],
@@ -268,17 +269,17 @@ class _Dato extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-      decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.7), borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: context.colores.surfaceContainerLow.withValues(alpha: 0.7), borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             valor,
-            style: SendaTexto.titulo(size: chico ? 14 : 22, color: SendaColores.lilaOscuro),
+            style: SendaTexto.titulo(size: chico ? 14 : 22, color: context.acentos.texto(Acento.lila)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          Text(titulo, style: SendaTexto.cuerpo(size: 12, peso: 800, color: SendaColores.lilaOscuro)),
+          Text(titulo, style: SendaTexto.cuerpo(size: 12, peso: 800, color: context.acentos.texto(Acento.lila))),
         ],
       ),
     );

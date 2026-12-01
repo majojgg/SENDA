@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/tema.dart';
+import '../tema/tema_app.dart';
 import '../models/oferta.dart';
 import 'aurora/mini_retos_screen.dart';
 import 'aurora/sesion_tutor_screen.dart';
@@ -30,8 +30,7 @@ class Integrante {
     required this.clave,
     required this.nombre,
     required this.rol,
-    required this.fondo,
-    required this.color,
+    required this.acento,
     required this.pantallas,
   });
 
@@ -39,8 +38,8 @@ class Integrante {
   final String clave;
   final String nombre;
   final String rol;
-  final Color fondo;
-  final Color color;
+  /// Color del integrante en el tema (par fondo/texto de [SendaAcentos]).
+  final Acento acento;
   final List<PantallaDemo> pantallas;
 }
 
@@ -50,8 +49,7 @@ final integrantes = <Integrante>[
     clave: 'maria',
     nombre: 'María Guanca',
     rol: 'Líder de la app',
-    fondo: SendaColores.celeste,
-    color: SendaColores.celesteOscuro,
+    acento: Acento.celeste,
     pantallas: [
       PantallaDemo(
         titulo: 'Mis carreras',
@@ -71,8 +69,7 @@ final integrantes = <Integrante>[
     clave: 'aurora',
     nombre: 'Aurora Zhuma',
     rol: 'Líder de IA y datos',
-    fondo: SendaColores.lila,
-    color: SendaColores.lilaOscuro,
+    acento: Acento.lila,
     pantallas: [
       PantallaDemo(
         titulo: 'Sesión con el tutor',
@@ -92,8 +89,7 @@ final integrantes = <Integrante>[
     clave: 'steven',
     nombre: 'Steven Chininin',
     rol: 'Líder de backend y seguridad',
-    fondo: SendaColores.durazno,
-    color: SendaColores.duraznoOscuro,
+    acento: Acento.durazno,
     pantallas: [
       PantallaDemo(
         titulo: '¿Dónde estudiar?',

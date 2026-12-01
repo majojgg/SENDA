@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'core/tema.dart';
+import 'tema/tema_app.dart';
 import 'screens/inicio_demo_screen.dart';
 import 'screens/integrantes.dart';
 import 'screens/menu_integrante_screen.dart';
@@ -33,7 +33,9 @@ class SendaApp extends StatelessWidget {
     return MaterialApp(
       title: 'Senda',
       debugShowCheckedModeBanner: false,
-      theme: construirTema(),
+      theme: temaClaro,
+      darkTheme: temaOscuro,
+      themeMode: ThemeMode.system,
       home: Builder(builder: _inicio),
     );
   }

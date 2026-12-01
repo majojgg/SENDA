@@ -90,6 +90,57 @@ flowchart LR
   gesto atrás de Android, `PopScope` devuelve la oferta con `Navigator.pop(oferta)`; la lista la recibe con `await`,
   revisa `mounted`, ignora `null`, actualiza la tarjeta («En mis opciones») y muestra el SnackBar.
 
+## GPE S6 · Tema claro/oscuro y diseño adaptable
+
+**Tema.** Un solo archivo para el grupo, [`app/lib/tema/tema_app.dart`](app/lib/tema/tema_app.dart): la semilla es el verde de
+Senda (`colorCliente`, #3F7A24) y `temaClaro` y `temaOscuro` salen de la misma función `_construirTema`. En `main.dart`:
+`theme: temaClaro`, `darkTheme: temaOscuro` y `themeMode: ThemeMode.system`. Las pantallas ya no usan `Color(0x…)` ni
+`Colors.…`: cada color es un rol de `Theme.of(context).colorScheme` (atajo `context.colores`) o un acento de la
+`ThemeExtension` `SendaAcentos` (tipos RIASEC, integrantes, tipo de institución), que tiene versión clara y oscura.
+La única excepción es `Colors.transparent` en el radar de «Mis carreras», que oculta la escala y no es un color de la paleta.
+
+**Diseño adaptable.**
+
+| Pantalla | Herramienta | Umbral | Qué cambia |
+|---|---|---|---|
+| Inicio (principal) | `MediaQuery.sizeOf` | 600 | `NavigationBar` abajo por debajo de 600; `NavigationRail` desde 600. La pila de pestañas tiene `GlobalKey` y conserva su estado al pasar de barra a riel |
+| ¿Dónde estudiar? | `LayoutBuilder` | 840 | Desde 840 los filtros quedan en una columna de 340 a la izquierda y la lista a la derecha |
+| Sesión con el tutor | `LayoutBuilder` | 560 de alto | Con poca altura (horizontal, teclado o letra grande) el encabezado se desplaza con el chat y las opciones se limitan al 30 % del alto |
+
+600 y 840 son los límites de las clases de ventana de Material 3 (compacta, mediana, expandida). Se decide por el espacio
+disponible, no por el tipo de dispositivo.
+
+**Robustez.** `app/test/adaptable_test.dart` abre las 7 pantallas en vertical (411×914), horizontal (914×411) y tableta
+(1280×800), en claro y en oscuro, con letra al 100 % y al 200 %: 84 casos sin desbordes. Todas las pantallas usan
+`SafeArea` en el `body`.
+
+**Contraste** (fórmula WCAG 2.x, la misma del verificador de WebAIM; mínimo AA 4.5:1 para texto normal):
+
+| Elemento | Claro (texto / fondo) | Razón | Oscuro (texto / fondo) | Razón |
+|---|---|---|---|---|
+| Texto principal sobre fondo | #1F4A33 / #FBF8EF | 9.48:1 | #E1E4D9 / #11140F | 14.42:1 |
+| Texto secundario sobre fondo | #4F6B59 / #FBF8EF | 5.52:1 | #C3C8BB / #11140F | 10.88:1 |
+| Texto principal sobre tarjeta | #1F4A33 / #FFFFFF | 10.07:1 | #E1E4D9 / #191D16 | 13.27:1 |
+| Texto secundario sobre tarjeta | #4F6B59 / #FFFFFF | 5.87:1 | #C3C8BB / #191D16 | 10.01:1 |
+| Títulos verdes sobre fondo | #3F7A24 / #FBF8EF | 4.92:1 | #A9D291 / #11140F | 10.89:1 |
+| Texto de botón (onPrimary/primary) | #FFFFFF / #3F7A24 | 5.22:1 | #173807 / #A9D291 | 7.67:1 |
+| Cifras (onSecondaryContainer) | #2F5D43 / #EEF5E4 | 6.80:1 | #D8E7CB / #3E4A36 | 7.25:1 |
+| Aviso de error (onErrorContainer) | #93000A / #FFDAD6 | 7.24:1 | #FFDAD6 / #93000A | 7.24:1 |
+| Etiqueta verde | #2A6E33 / #D5EBC2 | 4.88:1 | #D5EBC2 / #112C14 | 11.83:1 |
+| Etiqueta celeste | #1F6A99 / #CFE5F5 | 4.52:1 | #CFE5F5 / #0C2A3D | 11.39:1 |
+| Etiqueta lila | #5A3FA0 / #E3DBF4 | 5.92:1 | #E3DBF4 / #241940 | 12.18:1 |
+| Etiqueta amarillo | #7A5A00 / #FBEFC0 | 5.53:1 | #FBEFC0 / #312400 | 13.18:1 |
+| Etiqueta durazno | #933F24 / #F8D3C8 | 5.09:1 | #F8D3C8 / #3B190E | 11.37:1 |
+| Etiqueta rosa | #A8324E / #F9D0D6 | 4.65:1 | #F9D0D6 / #43141F | 11.04:1 |
+
+**Quién trabajó cada pantalla**
+
+| Integrante | Pantallas |
+|---|---|
+| María Guanca | Mis carreras · Ficha de carrera |
+| Aurora Zhuma | Sesión con el tutor · Mini retos |
+| Steven Chininin | ¿Dónde estudiar? · Detalle de institución · Inicio (navegación adaptable) |
+
 ## API simulada o API real
 
 Por defecto la app usa una **API simulada**: las pantallas llaman con `package:http` a rutas REST

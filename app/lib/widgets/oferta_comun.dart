@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/tema.dart';
 import '../core/widgets.dart';
+import '../tema/tema_app.dart';
 
 /// Etiqueta «Pública / Particular / Instituto» con su color. Antes estaba repetida
 /// como getter `_tipo` en la tarjeta y en el detalle.
@@ -12,9 +13,9 @@ class EtiquetaTipoOferta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (texto, fondo, color) = switch (tipo) {
-      'publica' => ('Pública', SendaColores.verdeSuave, const Color(0xFF2F7A3A)),
-      'particular' => ('Particular', SendaColores.lila, SendaColores.lilaOscuro),
-      _ => ('Instituto', SendaColores.celeste, SendaColores.celesteOscuro),
+      'publica' => ('Pública', context.acentos.fondo(Acento.verde), context.acentos.texto(Acento.verde)),
+      'particular' => ('Particular', context.acentos.fondo(Acento.lila), context.acentos.texto(Acento.lila)),
+      _ => ('Instituto', context.acentos.fondo(Acento.celeste), context.acentos.texto(Acento.celeste)),
     };
     return Etiqueta(texto, fondo: fondo, color: color);
   }
@@ -32,15 +33,15 @@ class CifraCosto extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: destacado ? SendaColores.verdeSuave : SendaColores.menta,
+        color: destacado ? context.colores.primaryContainer : context.colores.secondaryContainer,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(titulo, style: SendaTexto.cuerpo(size: 11, peso: 800, color: SendaColores.textoSuave)),
+          Text(titulo, style: SendaTexto.cuerpo(size: 11, peso: 800, color: context.colores.onSurfaceVariant)),
           const SizedBox(height: 2),
-          Text(valor, style: SendaTexto.titulo(size: 17, color: destacado ? SendaColores.hoja : SendaColores.tinta)),
+          Text(valor, style: SendaTexto.titulo(size: 17, color: destacado ? context.colores.primary : context.colores.onSurface)),
         ],
       ),
     );

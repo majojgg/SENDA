@@ -8,7 +8,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:senda/core/tema.dart';
+import 'package:senda/tema/tema_app.dart';
 import 'package:senda/screens/aurora/mini_retos_screen.dart';
 import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
 import 'package:senda/screens/maria/ficha_carrera_screen.dart';
@@ -82,7 +82,7 @@ void main() {
           bundle: _BundleDeDisco(),
         )..modo.value = estado.value;
 
-        await tester.pumpWidget(MaterialApp(theme: construirTema(), debugShowCheckedModeBanner: false, home: pantalla.value(api)));
+        await tester.pumpWidget(MaterialApp(theme: temaClaro, debugShowCheckedModeBanner: false, home: pantalla.value(api)));
         await tester.runAsync(() => precacheImage(const AssetImage('assets/images/brote.png'), tester.element(find.byType(Scaffold))));
 
         if (estado.key == 'carga') {

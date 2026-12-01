@@ -7,17 +7,12 @@ import '../../core/widgets.dart';
 import '../../models/mensaje.dart';
 import '../../services/api_simulada.dart';
 import '../../services/servicios.dart';
+import '../../tema/tema_app.dart';
 
 /// Pantalla de Aurora Zhuma: «Sesión con el tutor».
 /// Consume GET /chat/historial al abrir y POST /chat cada vez que el estudiante responde.
 class SesionTutorScreen extends StatefulWidget {
-  const SesionTutorScreen({
-    super.key,
-    this.servicio,
-    this.api,
-    this.codigo = 'EST-0231',
-    this.sesion = 4,
-  });
+  const SesionTutorScreen({super.key, this.servicio, this.api, this.codigo = 'EST-0231', this.sesion = 4});
 
   final ChatService? servicio;
   final ApiSimulada? api;
@@ -155,83 +150,101 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
     final sesion = _sesion;
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
-              child: EncabezadoPantalla(
-                titulo: 'Sesión con Brote',
-                subtitulo: 'Pantalla 1 de Aurora · Sesión con el tutor',
-                accion: MenuModoDemo(api: _api, alCambiar: _cargarHistorial),
+        // LayoutBuilder porque lo que importa es la altura que le queda al chat (con el
+        // teclado abierto o el teléfono horizontal es poca). Por debajo de 560 el
+        // encabezado se desplaza junto con los mensajes para que el chat no quede en cero.
+        child: LayoutBuilder(
+          builder: (context, medidas) {
+            final corto = medidas.maxHeight < 560;
+            final encabezado = <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
+                child: EncabezadoPantalla(
+                  titulo: 'Sesión con Brote',
+                  subtitulo: 'Pantalla 1 de Aurora · Sesión con el tutor',
+                  accion: MenuModoDemo(api: _api, alCambiar: _cargarHistorial),
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: LinearProgressIndicator(
-                      value: _progreso,
-                      minHeight: 10,
-                      backgroundColor: SendaColores.borde,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'SESIÓN ${sesion?.sesion ?? widget.sesion} DE ${sesion?.totalSesiones ?? 5}',
-                        style: SendaTexto.cuerpo(size: 12, peso: 900, color: SendaColores.hoja),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: _progreso,
+                        minHeight: 10,
+                        backgroundColor: context.colores.outlineVariant,
                       ),
-                      if (sesion != null)
-                        Flexible(
-                          child: Text(
-                            sesion.titulo,
-                            overflow: TextOverflow.ellipsis,
-                            style: SendaTexto.cuerpo(size: 12, peso: 700, color: SendaColores.textoSuave),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: SendaColores.celeste,
-                      borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Row(
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Icon(Icons.lock_outline_rounded, size: 16, color: SendaColores.celesteOscuro),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            'Brote es una IA. A la IA solo llega texto anónimo.',
-                            style: SendaTexto.cuerpo(size: 12, peso: 700, color: SendaColores.celesteOscuro),
-                          ),
+                        Text(
+                          'SESIÓN ${sesion?.sesion ?? widget.sesion} DE ${sesion?.totalSesiones ?? 5}',
+                          style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.colores.primary),
                         ),
+                        if (sesion != null)
+                          Flexible(
+                            child: Text(
+                              sesion.titulo,
+                              overflow: TextOverflow.ellipsis,
+                              style: SendaTexto.cuerpo(size: 12, peso: 700, color: context.colores.onSurfaceVariant),
+                            ),
+                          ),
                       ],
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: context.acentos.fondo(Acento.celeste),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.lock_outline_rounded, size: 16, color: context.acentos.texto(Acento.celeste)),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Brote es una IA. A la IA solo llega texto anónimo.',
+                              style: SendaTexto.cuerpo(
+                                size: 12,
+                                peso: 700,
+                                color: context.acentos.texto(Acento.celeste),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Expanded(child: _lista()),
-            _zonaRespuesta(),
-          ],
+            ];
+            return Column(
+              children: [
+                if (!corto) ...encabezado,
+                Expanded(child: _lista(arriba: corto ? encabezado : const [])),
+                _zonaRespuesta(altoOpciones: medidas.maxHeight * 0.3),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _lista() {
+  Widget _lista({List<Widget> arriba = const []}) {
     final sesion = _sesion;
     final elementos = <Widget>[
+      ...arriba,
       if (_vacio && sesion != null)
-        _Burbuja(mensaje: MensajeChat(rol: RolChat.tutor, texto: sesion.saludo)),
+        _Burbuja(
+          mensaje: MensajeChat(rol: RolChat.tutor, texto: sesion.saludo),
+        ),
       for (final m in _mensajes) _Burbuja(mensaje: m),
       if (_cargandoHistorial || _tutorEscribiendo) const _Escribiendo(),
       if (_hayError) _BurbujaError(mensaje: _errorMensaje!, alReintentar: _reintentar),
@@ -246,30 +259,34 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
     );
   }
 
-  Widget _zonaRespuesta() {
+  Widget _zonaRespuesta({required double altoOpciones}) {
     final opciones = _opcionesActuales;
     final bloqueado = _tutorEscribiendo || _cargandoHistorial || _hayError;
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: SendaColores.borde, width: 2)),
+      decoration: BoxDecoration(
+        color: context.colores.surfaceContainerLow,
+        border: Border(top: BorderSide(color: context.colores.outlineVariant, width: 2)),
       ),
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+      padding: EdgeInsets.fromLTRB(16, 10, 16, 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (opciones.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Column(
-                children: [
-                  for (var i = 0; i < opciones.length; i++)
-                    _BotonOpcion(
-                      texto: opciones[i],
-                      estilo: _estilosOpcion[i % _estilosOpcion.length],
-                      alTocar: () => _enviar(opciones[i]),
-                    ),
-                ],
+            // Las opciones nunca ocupan más del 30 % del alto; si no caben, se desplazan.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: altoOpciones),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Column(
+                  children: [
+                    for (var i = 0; i < opciones.length; i++)
+                      _BotonOpcion(
+                        texto: opciones[i],
+                        estilo: _estilosOpcion[i % _estilosOpcion.length],
+                        alTocar: () => _enviar(opciones[i]),
+                      ),
+                  ],
+                ),
               ),
             ),
           Row(
@@ -287,33 +304,33 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
                   decoration: InputDecoration(
                     hintText: 'Escribe tu respuesta…',
                     filled: true,
-                    fillColor: SendaColores.crema,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                    fillColor: context.colores.surface,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(24),
-                      borderSide: const BorderSide(color: SendaColores.borde, width: 2),
+                      borderSide: BorderSide(color: context.colores.outlineVariant, width: 2),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(24),
-                      borderSide: const BorderSide(color: SendaColores.borde, width: 2),
+                      borderSide: BorderSide(color: context.colores.outlineVariant, width: 2),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(24),
-                      borderSide: const BorderSide(color: SendaColores.hoja, width: 2),
+                      borderSide: BorderSide(color: context.colores.primary, width: 2),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               IconButton.filled(
                 tooltip: 'Enviar',
                 onPressed: bloqueado ? null : () => _enviar(_controlador.text),
                 style: IconButton.styleFrom(
-                  backgroundColor: SendaColores.hoja,
-                  disabledBackgroundColor: SendaColores.verdeClaro,
-                  minimumSize: const Size(48, 48),
+                  backgroundColor: context.colores.primary,
+                  disabledBackgroundColor: context.colores.secondary,
+                  minimumSize: Size(48, 48),
                 ),
-                icon: const Icon(Icons.send_rounded, color: Colors.white),
+                icon: Icon(Icons.send_rounded, color: context.colores.onPrimary),
               ),
             ],
           ),
@@ -324,17 +341,16 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
 }
 
 class _EstiloOpcion {
-  const _EstiloOpcion(this.fondo, this.color, this.icono);
-  final Color fondo;
-  final Color color;
+  const _EstiloOpcion(this.acento, this.icono);
+  final Acento acento;
   final IconData icono;
 }
 
 const _estilosOpcion = [
-  _EstiloOpcion(SendaColores.celeste, SendaColores.celesteOscuro, Icons.favorite_border_rounded),
-  _EstiloOpcion(SendaColores.lila, SendaColores.lilaOscuro, Icons.star_border_rounded),
-  _EstiloOpcion(SendaColores.durazno, SendaColores.duraznoOscuro, Icons.spa_outlined),
-  _EstiloOpcion(SendaColores.amarillo, SendaColores.amarilloOscuro, Icons.bolt_rounded),
+  _EstiloOpcion(Acento.celeste, Icons.favorite_border_rounded),
+  _EstiloOpcion(Acento.lila, Icons.star_border_rounded),
+  _EstiloOpcion(Acento.durazno, Icons.spa_outlined),
+  _EstiloOpcion(Acento.amarillo, Icons.bolt_rounded),
 ];
 
 class _BotonOpcion extends StatelessWidget {
@@ -348,7 +364,7 @@ class _BotonOpcion extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-        color: estilo.fondo,
+        color: context.acentos.fondo(estilo.acento),
         borderRadius: BorderRadius.circular(18),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
@@ -360,8 +376,11 @@ class _BotonOpcion extends StatelessWidget {
                 Container(
                   width: 34,
                   height: 34,
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                  child: Icon(estilo.icono, size: 20, color: estilo.color),
+                  decoration: BoxDecoration(
+                    color: context.colores.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(estilo.icono, size: 20, color: context.acentos.texto(estilo.acento)),
                 ),
                 const SizedBox(width: 12),
                 Expanded(child: Text(texto, style: SendaTexto.cuerpo(size: 15, peso: 800))),
@@ -387,16 +406,16 @@ class _Burbuja extends StatelessWidget {
       constraints: BoxConstraints(maxWidth: ancho),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: esTutor ? Colors.white : SendaColores.hoja,
+        color: esTutor ? context.colores.surfaceContainerLow : context.colores.primary,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: esTutor ? SendaColores.borde : SendaColores.hoja, width: 2),
+        border: Border.all(color: esTutor ? context.colores.outlineVariant : context.colores.primary, width: 2),
       ),
       child: Text(
         mensaje.texto,
         style: SendaTexto.cuerpo(
           size: 15,
           peso: esTutor ? 700 : 600,
-          color: esTutor ? SendaColores.tinta : Colors.white,
+          color: esTutor ? context.colores.onSurface : context.colores.onPrimary,
           altura: 1.35,
         ),
       ),
@@ -425,8 +444,10 @@ class _Escribiendo extends StatefulWidget {
 }
 
 class _EscribiendoState extends State<_Escribiendo> with SingleTickerProviderStateMixin {
-  late final AnimationController _animacion =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1000))..repeat();
+  late final AnimationController _animacion = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1000),
+  )..repeat();
 
   @override
   void dispose() {
@@ -441,41 +462,45 @@ class _EscribiendoState extends State<_Escribiendo> with SingleTickerProviderSta
       children: [
         const BroteAvatar(tamano: 38),
         const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: SendaColores.borde, width: 2),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AnimatedBuilder(
-                animation: _animacion,
-                builder: (_, _) => Row(
-                  children: [
-                    for (var i = 0; i < 3; i++)
-                      Container(
-                        width: 8,
-                        height: 8,
-                        margin: const EdgeInsets.only(right: 4),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: SendaColores.hoja.withValues(
-                            alpha: 0.35 + 0.65 * math.max(0, math.sin((_animacion.value * 2 * math.pi) - i * 0.9)),
+        Flexible(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: context.colores.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: context.colores.outlineVariant, width: 2),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedBuilder(
+                  animation: _animacion,
+                  builder: (_, _) => Row(
+                    children: [
+                      for (var i = 0; i < 3; i++)
+                        Container(
+                          width: 8,
+                          height: 8,
+                          margin: const EdgeInsets.only(right: 4),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: context.colores.primary.withValues(
+                              alpha: 0.35 + 0.65 * math.max(0, math.sin((_animacion.value * 2 * math.pi) - i * 0.9)),
+                            ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                'Brote está escribiendo…',
-                style: SendaTexto.cuerpo(size: 13, peso: 700, color: SendaColores.textoSuave),
-              ),
-            ],
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    'Brote está escribiendo…',
+                    style: SendaTexto.cuerpo(size: 13, peso: 700, color: context.colores.onSurfaceVariant),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -500,16 +525,16 @@ class _BurbujaError extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFFBE9E5),
+              color: context.colores.errorContainer,
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: SendaColores.coral.withValues(alpha: 0.5), width: 2),
+              border: Border.all(color: context.colores.error.withValues(alpha: 0.5), width: 2),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Ahora no puedo conectarme ($mensaje). Tu mensaje no se perdió.',
-                  style: SendaTexto.cuerpo(size: 14, peso: 700, color: SendaColores.coral),
+                  style: SendaTexto.cuerpo(size: 14, peso: 700, color: context.colores.onErrorContainer),
                 ),
                 const SizedBox(height: 10),
                 OutlinedButton.icon(
@@ -517,8 +542,8 @@ class _BurbujaError extends StatelessWidget {
                   icon: const Icon(Icons.refresh_rounded, size: 18),
                   label: const Text('Reintentar'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: SendaColores.coral,
-                    side: const BorderSide(color: SendaColores.coral, width: 2),
+                    foregroundColor: context.colores.error,
+                    side: BorderSide(color: context.colores.error, width: 2),
                   ),
                 ),
               ],

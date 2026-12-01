@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../core/tema.dart';
 import '../../core/widgets.dart';
 import '../../models/oferta.dart';
 import '../../services/api_simulada.dart';
 import '../../services/servicios.dart';
 import '../../widgets/detalle_oferta.dart';
+import '../../tema/tema_app.dart';
 
 enum _Estado { cargando, error, vacio, datos }
 
@@ -114,9 +114,9 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
                     etiquetaBoton: 'Reintentar',
                     onBoton: _cargar,
                   ),
-                  _Estado.vacio => const EstadoMensaje(
+                  _Estado.vacio => EstadoMensaje(
                     icono: Icons.search_off_rounded,
-                    colorIcono: SendaColores.hoja,
+                    colorIcono: context.colores.primary,
                     titulo: 'Esta oferta ya no está disponible',
                     detalle: 'Puede que la institución la haya retirado. Vuelve a la lista y elige otra opción.',
                   ),

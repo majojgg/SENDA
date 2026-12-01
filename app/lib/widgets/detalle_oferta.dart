@@ -7,6 +7,7 @@ import '../core/widgets.dart';
 import '../models/oferta.dart';
 import 'boton_guardar.dart';
 import 'oferta_comun.dart';
+import '../tema/tema_app.dart';
 
 /// Contenido del detalle con datos. Sin estado: muestra la oferta que le pasa la pantalla.
 class DetalleOfertaCuerpo extends StatelessWidget {
@@ -41,7 +42,7 @@ class DetalleOfertaCuerpo extends StatelessWidget {
               const SizedBox(height: 10),
               Text(oferta.institucion, style: SendaTexto.titulo(size: 24)),
               const SizedBox(height: 4),
-              Text(oferta.carrera, style: SendaTexto.cuerpo(size: 17, peso: 800, color: SendaColores.hoja)),
+              Text(oferta.carrera, style: SendaTexto.cuerpo(size: 17, peso: 800, color: context.colores.primary)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -49,21 +50,21 @@ class DetalleOfertaCuerpo extends StatelessWidget {
                 children: [
                   Etiqueta(
                     oferta.modalidad ?? 'Modalidad: consultar',
-                    fondo: SendaColores.menta,
-                    color: SendaColores.bosque,
+                    fondo: context.colores.secondaryContainer,
+                    color: context.colores.onSecondaryContainer,
                     icono: Icons.school_outlined,
                   ),
                   Etiqueta(
                     oferta.duracionSemestres == null ? 'Semestres: consultar' : '${oferta.duracionSemestres} semestres',
-                    fondo: SendaColores.menta,
-                    color: SendaColores.bosque,
+                    fondo: context.colores.secondaryContainer,
+                    color: context.colores.onSecondaryContainer,
                     icono: Icons.schedule_rounded,
                   ),
                   if (oferta.descuentoPaltas != null)
                     Etiqueta(
                       '${oferta.descuentoPaltas} % desc. Paltas',
-                      fondo: SendaColores.amarillo,
-                      color: SendaColores.amarilloOscuro,
+                      fondo: context.acentos.fondo(Acento.amarillo),
+                      color: context.acentos.texto(Acento.amarillo),
                       icono: Icons.local_offer_outlined,
                     ),
                 ],
@@ -102,7 +103,7 @@ class DetalleOfertaCuerpo extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'Solo colegiatura (costo × semestres): no incluye transporte, vivienda ni materiales.',
-                style: SendaTexto.cuerpo(size: 12, color: SendaColores.textoSuave),
+                style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
               ),
             ],
           ),
@@ -133,16 +134,16 @@ class DetalleOfertaCuerpo extends StatelessWidget {
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: SendaColores.amarillo, borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(color: context.acentos.fondo(Acento.amarillo), borderRadius: BorderRadius.circular(18)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.info_outline_rounded, size: 20, color: SendaColores.amarilloOscuro),
+                Icon(Icons.info_outline_rounded, size: 20, color: context.acentos.texto(Acento.amarillo)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     oferta.nota!,
-                    style: SendaTexto.cuerpo(size: 13, peso: 700, color: SendaColores.amarilloOscuro),
+                    style: SendaTexto.cuerpo(size: 13, peso: 700, color: context.acentos.texto(Acento.amarillo)),
                   ),
                 ),
               ],
@@ -155,7 +156,7 @@ class DetalleOfertaCuerpo extends StatelessWidget {
           child: Text(
             'Fuente: ${oferta.fuente} · consultado en ${oferta.fechaConsulta}. Confirma costos y cupos en la institución.',
             textAlign: TextAlign.center,
-            style: SendaTexto.cuerpo(size: 12, color: SendaColores.textoSuave),
+            style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
           ),
         ),
       ],
@@ -178,12 +179,12 @@ class FilaDato extends StatelessWidget {
           Container(
             width: 34,
             height: 34,
-            decoration: BoxDecoration(color: SendaColores.menta, borderRadius: BorderRadius.circular(10)),
-            child: Icon(icono, size: 19, color: SendaColores.bosque),
+            decoration: BoxDecoration(color: context.colores.secondaryContainer, borderRadius: BorderRadius.circular(10)),
+            child: Icon(icono, size: 19, color: context.colores.onSecondaryContainer),
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(titulo, style: SendaTexto.cuerpo(size: 14, peso: 700, color: SendaColores.textoSuave)),
+            child: Text(titulo, style: SendaTexto.cuerpo(size: 14, peso: 700, color: context.colores.onSurfaceVariant)),
           ),
           const SizedBox(width: 8),
           Flexible(
@@ -203,12 +204,12 @@ class EsqueletoDetalle extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget bloque(double alto) => Container(
       height: alto,
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: context.colores.surfaceContainerLow, borderRadius: BorderRadius.circular(20)),
     );
 
     return Shimmer.fromColors(
-      baseColor: SendaColores.borde,
-      highlightColor: SendaColores.crema,
+      baseColor: context.colores.outlineVariant,
+      highlightColor: context.colores.surface,
       child: ListView(
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),

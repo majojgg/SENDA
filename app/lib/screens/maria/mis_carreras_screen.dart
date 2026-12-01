@@ -8,6 +8,7 @@ import '../../models/perfil.dart';
 import '../../services/api_simulada.dart';
 import '../../services/servicios.dart';
 import 'ficha_carrera_screen.dart';
+import '../../tema/tema_app.dart';
 
 enum _Estado { cargando, error, vacio, datos }
 
@@ -73,12 +74,12 @@ class _MisCarrerasScreenState extends State<MisCarrerasScreen> {
               child: EncabezadoPantalla(
                 titulo: 'Carreras que van contigo',
                 subtitulo: 'Pantalla 1 de María · Mis carreras',
-                arriba: const Align(
+                arriba: Align(
                   alignment: Alignment.centerLeft,
                   child: Etiqueta(
                     'Preliminar',
-                    fondo: SendaColores.amarillo,
-                    color: SendaColores.amarilloOscuro,
+                    fondo: context.acentos.fondo(Acento.amarillo),
+                    color: context.acentos.texto(Acento.amarillo),
                   ),
                 ),
                 accion: MenuModoDemo(api: _api, alCambiar: _cargar),
@@ -153,7 +154,7 @@ class _Datos extends StatelessWidget {
             'Senda orienta, no decide: la elección final es tuya. '
             'Los datos de esta pantalla son un ejemplo del prototipo.',
             textAlign: TextAlign.center,
-            style: SendaTexto.cuerpo(size: 12, color: SendaColores.textoSuave),
+            style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
           ),
         ),
       ],
@@ -180,7 +181,7 @@ class _TarjetaRadar extends StatelessWidget {
                   TextSpan(
                     text: 'Eres más ',
                     children: [
-                      TextSpan(text: dominante.adjetivo, style: TextStyle(color: dominante.texto)),
+                      TextSpan(text: dominante.adjetivo, style: TextStyle(color: context.acentos.texto(dominante.acento))),
                     ],
                   ),
                   style: SendaTexto.titulo(size: 24),
@@ -188,15 +189,15 @@ class _TarjetaRadar extends StatelessWidget {
               ),
               Etiqueta(
                 '${perfil.sesionesCompletadas} de ${perfil.totalSesiones} sesiones',
-                fondo: SendaColores.amarillo,
-                color: SendaColores.amarilloOscuro,
+                fondo: context.acentos.fondo(Acento.amarillo),
+                color: context.acentos.texto(Acento.amarillo),
               ),
             ],
           ),
           const SizedBox(height: 4),
           Text(
             'Tu perfil RIASEC se completa con cada sesión.',
-            style: SendaTexto.cuerpo(size: 13, color: SendaColores.textoSuave),
+            style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
           ),
           SizedBox(
             height: 310,
@@ -212,8 +213,8 @@ class _TarjetaRadar extends StatelessWidget {
               for (final tipo in tiposRiasec)
                 Etiqueta(
                   '${tipo.letra} ${puntajes[tipo.letra]?.round() ?? 0}',
-                  fondo: tipo.fondo,
-                  color: tipo.texto,
+                  fondo: context.acentos.fondo(tipo.acento),
+                  color: context.acentos.texto(tipo.acento),
                 ),
             ],
           ),
@@ -233,10 +234,11 @@ class _Radar extends StatelessWidget {
       RadarChartData(
         radarShape: RadarShape.polygon,
         tickCount: 3,
+        // transparent no es un color de la paleta: oculta la escala fija del radar.
         ticksTextStyle: const TextStyle(color: Colors.transparent, fontSize: 1),
-        radarBorderData: const BorderSide(color: SendaColores.borde, width: 2),
-        gridBorderData: const BorderSide(color: SendaColores.borde, width: 1.5),
-        tickBorderData: const BorderSide(color: SendaColores.borde, width: 1),
+        radarBorderData: BorderSide(color: context.colores.outlineVariant, width: 2),
+        gridBorderData: BorderSide(color: context.colores.outlineVariant, width: 1.5),
+        tickBorderData: BorderSide(color: context.colores.outlineVariant, width: 1),
         titlePositionPercentageOffset: 0.2,
         getTitle: (indice, _) {
           final tipo = tiposRiasec[indice];
@@ -245,7 +247,7 @@ class _Radar extends StatelessWidget {
             children: [
               TextSpan(
                 text: tipo.nombre,
-                style: SendaTexto.titulo(size: 12, color: tipo.texto),
+                style: SendaTexto.titulo(size: 12, color: context.acentos.texto(tipo.acento)),
               ),
             ],
           );
@@ -263,8 +265,8 @@ class _Radar extends StatelessWidget {
             dataEntries: [
               for (final tipo in tiposRiasec) RadarEntry(value: puntajes[tipo.letra] ?? 0),
             ],
-            fillColor: SendaColores.verdeClaro.withValues(alpha: 0.45),
-            borderColor: SendaColores.hoja,
+            fillColor: context.colores.secondary.withValues(alpha: 0.45),
+            borderColor: context.colores.primary,
             borderWidth: 3,
             entryRadius: 3,
           ),
@@ -294,11 +296,11 @@ class _TarjetaCarrera extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: SendaColores.menta,
+                  color: context.colores.secondaryContainer,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 alignment: Alignment.center,
-                child: Text('#$posicion', style: SendaTexto.titulo(size: 18, color: SendaColores.hoja)),
+                child: Text('#$posicion', style: SendaTexto.titulo(size: 18, color: context.colores.primary)),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -308,12 +310,12 @@ class _TarjetaCarrera extends StatelessWidget {
                     Text(carrera.nombre, style: SendaTexto.titulo(size: 18)),
                     Text(
                       '${carrera.semestres} semestres',
-                      style: SendaTexto.cuerpo(size: 13, color: SendaColores.textoSuave),
+                      style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
                     ),
                   ],
                 ),
               ),
-              Text('${carrera.afinidad}%', style: SendaTexto.titulo(size: 26, color: SendaColores.hoja)),
+              Text('${carrera.afinidad}%', style: SendaTexto.titulo(size: 26, color: context.colores.primary)),
             ],
           ),
           const SizedBox(height: 12),
@@ -322,14 +324,14 @@ class _TarjetaCarrera extends StatelessWidget {
             child: LinearProgressIndicator(
               value: carrera.afinidad / 100,
               minHeight: 10,
-              backgroundColor: SendaColores.menta,
+              backgroundColor: context.colores.secondaryContainer,
             ),
           ),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: SendaColores.menta,
+              color: context.colores.secondaryContainer,
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(

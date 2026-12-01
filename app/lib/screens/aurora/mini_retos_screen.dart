@@ -6,6 +6,7 @@ import '../../core/widgets.dart';
 import '../../models/reto.dart';
 import '../../services/api_simulada.dart';
 import '../../services/servicios.dart';
+import '../../tema/tema_app.dart';
 
 enum _Fase { cargando, error, vacio, retos, enviando, resultado }
 
@@ -108,14 +109,14 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
+              padding: EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
                 titulo: 'Mini retos',
                 subtitulo: 'Pantalla 2 de Aurora · Mini retos de profesiones',
                 accion: MenuModoDemo(api: _api, alCambiar: _cargar),
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Expanded(child: _cuerpo()),
           ],
         ),
@@ -126,7 +127,7 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
   Widget _cuerpo() {
     switch (_fase) {
       case _Fase.cargando:
-        return const Center(
+        return Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -137,7 +138,7 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
           ),
         );
       case _Fase.enviando:
-        return const Center(
+        return Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -158,7 +159,7 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
           onBoton: _errorAlEnviar ? _enviar : _cargar,
         );
       case _Fase.vacio:
-        return const EstadoMensaje(
+        return EstadoMensaje(
           mostrarBrote: true,
           titulo: 'Hoy no hay retos nuevos',
           detalle: 'Vuelve mañana: Brote te prepara situaciones nuevas cada día.',
@@ -171,12 +172,7 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
   }
 }
 
-const _paletas = [
-  (SendaColores.celeste, SendaColores.celesteOscuro),
-  (SendaColores.lila, SendaColores.lilaOscuro),
-  (SendaColores.durazno, SendaColores.duraznoOscuro),
-  (SendaColores.amarillo, SendaColores.amarilloOscuro),
-];
+const _paletas = [Acento.celeste, Acento.lila, Acento.durazno, Acento.amarillo];
 
 class _Reto extends StatelessWidget {
   const _Reto({required this.reto, required this.numero, required this.total, required this.alElegir});
@@ -196,17 +192,17 @@ class _Reto extends StatelessWidget {
           child: LinearProgressIndicator(
             value: (numero - 1) / total,
             minHeight: 10,
-            backgroundColor: SendaColores.borde,
+            backgroundColor: context.colores.outlineVariant,
           ),
         ),
         const SizedBox(height: 10),
         Row(
           children: [
-            const Icon(Icons.bolt_rounded, size: 18, color: SendaColores.lilaOscuro),
+            Icon(Icons.bolt_rounded, size: 18, color: context.acentos.texto(Acento.lila)),
             const SizedBox(width: 4),
             Text(
               'RETO $numero DE $total',
-              style: SendaTexto.cuerpo(size: 12, peso: 900, color: SendaColores.lilaOscuro),
+              style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(Acento.lila)),
             ),
           ],
         ),
@@ -224,7 +220,7 @@ class _Reto extends StatelessWidget {
         const SizedBox(height: 14),
         for (var i = 0; i < reto.opciones.length; i++) ...[
           Material(
-            color: _paletas[i % _paletas.length].$1,
+            color: context.acentos.fondo(_paletas[i % _paletas.length]),
             borderRadius: BorderRadius.circular(18),
             child: InkWell(
               borderRadius: BorderRadius.circular(18),
@@ -233,7 +229,7 @@ class _Reto extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   reto.opciones[i].texto,
-                  style: SendaTexto.cuerpo(size: 16, peso: 800, color: _paletas[i % _paletas.length].$2),
+                  style: SendaTexto.cuerpo(size: 16, peso: 800, color: context.acentos.texto(_paletas[i % _paletas.length])),
                 ),
               ),
             ),
@@ -265,7 +261,7 @@ class _Resultado extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   text: 'Hoy elegiste más como ',
-                  children: [TextSpan(text: dominante.adjetivo, style: TextStyle(color: dominante.texto))],
+                  children: [TextSpan(text: dominante.adjetivo, style: TextStyle(color: context.acentos.texto(dominante.acento)))],
                 ),
                 style: SendaTexto.titulo(size: 24),
               ),
@@ -277,7 +273,7 @@ class _Resultado extends StatelessWidget {
                     children: [
                       SizedBox(
                         width: 104,
-                        child: Text(tipo.nombre, style: SendaTexto.cuerpo(size: 13, peso: 800, color: tipo.texto)),
+                        child: Text(tipo.nombre, style: SendaTexto.cuerpo(size: 13, peso: 800, color: context.acentos.texto(tipo.acento))),
                       ),
                       Expanded(
                         child: ClipRRect(
@@ -285,8 +281,8 @@ class _Resultado extends StatelessWidget {
                           child: LinearProgressIndicator(
                             value: total == 0 ? 0 : (resultado.conteo[tipo.letra] ?? 0) / total,
                             minHeight: 10,
-                            color: tipo.texto,
-                            backgroundColor: tipo.fondo,
+                            color: context.acentos.texto(tipo.acento),
+                            backgroundColor: context.acentos.fondo(tipo.acento),
                           ),
                         ),
                       ),
@@ -301,7 +297,7 @@ class _Resultado extends StatelessWidget {
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: SendaColores.menta, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(color: context.colores.secondaryContainer, borderRadius: BorderRadius.circular(20)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

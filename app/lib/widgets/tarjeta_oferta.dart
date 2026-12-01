@@ -6,6 +6,7 @@ import '../core/tema.dart';
 import '../core/widgets.dart';
 import '../models/oferta.dart';
 import 'oferta_comun.dart';
+import '../tema/tema_app.dart';
 
 /// Tarjeta de una oferta en la lista. Sin estado: todo llega por el constructor
 /// y el toque se avisa al padre con [alTocar].
@@ -45,16 +46,16 @@ class TarjetaOferta extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          Text(oferta.carrera, style: SendaTexto.cuerpo(size: 15, peso: 800, color: SendaColores.hoja)),
+          Text(oferta.carrera, style: SendaTexto.cuerpo(size: 15, peso: 800, color: context.colores.primary)),
           const SizedBox(height: 8),
           Row(
             children: [
-              const Icon(Icons.place_outlined, size: 16, color: SendaColores.textoSuave),
+              Icon(Icons.place_outlined, size: 16, color: context.colores.onSurfaceVariant),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
                   lugar.toString(),
-                  style: SendaTexto.cuerpo(size: 13, peso: 700, color: SendaColores.textoSuave),
+                  style: SendaTexto.cuerpo(size: 13, peso: 700, color: context.colores.onSurfaceVariant),
                 ),
               ),
             ],
@@ -66,29 +67,29 @@ class TarjetaOferta extends StatelessWidget {
             children: [
               Etiqueta(
                 oferta.modalidad ?? 'Modalidad: consultar',
-                fondo: SendaColores.menta,
-                color: SendaColores.bosque,
+                fondo: context.colores.secondaryContainer,
+                color: context.colores.onSecondaryContainer,
                 icono: Icons.school_outlined,
               ),
               if (oferta.duracionSemestres != null)
                 Etiqueta(
                   '${oferta.duracionSemestres} semestres',
-                  fondo: SendaColores.menta,
-                  color: SendaColores.bosque,
+                  fondo: context.colores.secondaryContainer,
+                  color: context.colores.onSecondaryContainer,
                   icono: Icons.schedule_rounded,
                 ),
               if (oferta.descuentoPaltas != null)
                 Etiqueta(
                   '${oferta.descuentoPaltas} % desc. Paltas',
-                  fondo: SendaColores.amarillo,
-                  color: SendaColores.amarilloOscuro,
+                  fondo: context.acentos.fondo(Acento.amarillo),
+                  color: context.acentos.texto(Acento.amarillo),
                   icono: Icons.local_offer_outlined,
                 ),
               if (oferta.guardada)
-                const Etiqueta(
+                Etiqueta(
                   'En mis opciones',
-                  fondo: SendaColores.verdeSuave,
-                  color: SendaColores.hoja,
+                  fondo: context.colores.primaryContainer,
+                  color: context.colores.primary,
                   icono: Icons.bookmark_rounded,
                 ),
             ],
@@ -115,7 +116,7 @@ class TarjetaOferta extends StatelessWidget {
           ),
           if (oferta.nota != null) ...[
             const SizedBox(height: 10),
-            Text(oferta.nota!, style: SendaTexto.cuerpo(size: 12, color: SendaColores.textoSuave)),
+            Text(oferta.nota!, style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant)),
           ],
         ],
       ),
@@ -132,12 +133,12 @@ class EsqueletoTarjetaOferta extends StatelessWidget {
     Widget barra(double ancho, double alto) => Container(
       width: ancho,
       height: alto,
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(color: context.colores.surfaceContainerLow, borderRadius: BorderRadius.circular(8)),
     );
 
     return Shimmer.fromColors(
-      baseColor: SendaColores.borde,
-      highlightColor: SendaColores.crema,
+      baseColor: context.colores.outlineVariant,
+      highlightColor: context.colores.surface,
       child: TarjetaSenda(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

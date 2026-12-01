@@ -8,6 +8,7 @@ import '../../services/servicios.dart';
 import '../../widgets/panel_filtros.dart';
 import '../../widgets/tarjeta_oferta.dart';
 import 'detalle_oferta_screen.dart';
+import '../../tema/tema_app.dart';
 
 enum _Estado { cargando, error, vacio, datos }
 
@@ -112,60 +113,82 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
               ),
             ),
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                children: [
-                  PanelFiltros(filtro: _filtro, alCambiar: _cambiarFiltro),
-                  const SizedBox(height: 14),
-                  ...switch (_estado) {
-                    _Estado.cargando => [
-                      for (var i = 0; i < 3; i++)
-                        const Padding(padding: EdgeInsets.only(bottom: 14), child: EsqueletoTarjetaOferta()),
-                    ],
-                    _Estado.error => [
-                      EstadoMensaje(
-                        icono: Icons.wifi_off_rounded,
-                        titulo: _mensajeError,
-                        detalle: 'No pudimos traer las ofertas. Revisa tu internet y vuelve a intentarlo.',
-                        etiquetaBoton: 'Reintentar',
-                        onBoton: _cargar,
-                      ),
-                    ],
-                    _Estado.vacio => [
-                      EstadoMensaje(
-                        icono: Icons.search_off_rounded,
-                        colorIcono: SendaColores.hoja,
-                        titulo: 'No hay ofertas con ese presupuesto',
-                        detalle: 'Sube el presupuesto o quita algún filtro para ver más opciones.',
-                        etiquetaBoton: 'Quitar filtros',
-                        onBoton: () => _cambiarFiltro(const FiltroOfertas()),
-                      ),
-                    ],
-                    _Estado.datos => [
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 10, left: 4),
-                        child: Text(
-                          '${_ofertas.length} ${_ofertas.length == 1 ? 'opción' : 'opciones'}',
-                          style: SendaTexto.titulo(size: 18),
+              // LayoutBuilder y no MediaQuery: lo que importa es el espacio que le queda a la
+              // lista (debajo del encabezado, dentro del riel si lo hay), no el de la ventana.
+              // 840 es el inicio de la clase de ventana «expandida»: desde ahí caben el panel
+              // de filtros (340) y las tarjetas lado a lado; por debajo, los filtros van arriba.
+              child: LayoutBuilder(
+                builder: (context, medidas) {
+                  final panel = PanelFiltros(filtro: _filtro, alCambiar: _cambiarFiltro);
+                  final resultados = <Widget>[
+                    ...switch (_estado) {
+                      _Estado.cargando => [
+                        for (var i = 0; i < 3; i++)
+                          const Padding(padding: EdgeInsets.only(bottom: 14), child: EsqueletoTarjetaOferta()),
+                      ],
+                      _Estado.error => [
+                        EstadoMensaje(
+                          icono: Icons.wifi_off_rounded,
+                          titulo: _mensajeError,
+                          detalle: 'No pudimos traer las ofertas. Revisa tu internet y vuelve a intentarlo.',
+                          etiquetaBoton: 'Reintentar',
+                          onBoton: _cargar,
                         ),
-                      ),
-                      for (final o in _ofertas)
+                      ],
+                      _Estado.vacio => [
+                        EstadoMensaje(
+                          icono: Icons.search_off_rounded,
+                          colorIcono: context.colores.primary,
+                          titulo: 'No hay ofertas con ese presupuesto',
+                          detalle: 'Sube el presupuesto o quita algún filtro para ver más opciones.',
+                          etiquetaBoton: 'Quitar filtros',
+                          onBoton: () => _cambiarFiltro(const FiltroOfertas()),
+                        ),
+                      ],
+                      _Estado.datos => [
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 14),
-                          child: TarjetaOferta(oferta: o, alTocar: () => _abrirDetalle(o)),
+                          padding: const EdgeInsets.only(bottom: 10, left: 4),
+                          child: Text(
+                            '${_ofertas.length} ${_ofertas.length == 1 ? 'opción' : 'opciones'}',
+                            style: SendaTexto.titulo(size: 18),
+                          ),
                         ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Text(
-                          'Solo colegiatura: no incluye transporte, vivienda ni materiales. '
-                          'Datos consultados en nov-2026; confírmalos en cada institución.',
-                          textAlign: TextAlign.center,
-                          style: SendaTexto.cuerpo(size: 12, color: SendaColores.textoSuave),
+                        for (final o in _ofertas)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: TarjetaOferta(oferta: o, alTocar: () => _abrirDetalle(o)),
+                          ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(
+                            'Solo colegiatura: no incluye transporte, vivienda ni materiales. '
+                            'Datos consultados en nov-2026; confírmalos en cada institución.',
+                            textAlign: TextAlign.center,
+                            style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
+                          ),
                         ),
+                      ],
+                    },
+                  ];
+                  if (medidas.maxWidth < 840) {
+                    return ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      children: [panel, const SizedBox(height: 14), ...resultados],
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 340,
+                        child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 8, 24), children: [panel]),
+                      ),
+                      Expanded(
+                        child: ListView(padding: const EdgeInsets.fromLTRB(8, 8, 16, 24), children: resultados),
                       ),
                     ],
-                  },
-                ],
+                  );
+                },
               ),
             ),
           ],

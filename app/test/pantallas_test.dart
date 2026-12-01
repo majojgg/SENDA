@@ -14,6 +14,7 @@ import 'package:senda/screens/maria/mis_carreras_screen.dart';
 import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
 import 'package:senda/services/api_simulada.dart';
 import 'package:senda/services/servicios.dart';
+import 'package:senda/tema/tema_app.dart';
 
 /// Lee los JSON de assets/api directamente del disco (sin E/S asíncrona del bundle de Flutter).
 class _BundleDeDisco extends CachingAssetBundle {
@@ -43,7 +44,7 @@ Future<void> _cargarFuentes() async {
   }
 }
 
-Widget _app(Widget pantalla) => MaterialApp(home: pantalla);
+Widget _app(Widget pantalla) => MaterialApp(theme: temaClaro, home: pantalla);
 
 /// Pantalla alta para que la lista construya todas las tarjetas (ListView es perezoso).
 void _pantallaAlta(WidgetTester tester) {

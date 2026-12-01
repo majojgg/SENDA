@@ -2,19 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../services/api_simulada.dart';
 import 'tema.dart';
+import '../tema/tema_app.dart';
 
 /// Tarjeta redondeada con borde y sombra "táctil", como en el prototipo.
 class TarjetaSenda extends StatelessWidget {
   const TarjetaSenda({
     super.key,
     required this.child,
-    this.color = Colors.white,
+    this.color,
     this.padding = const EdgeInsets.all(16),
     this.onTap,
   });
 
   final Widget child;
-  final Color color;
+  /// Si es null usa surfaceContainerLow del tema (blanco en claro, gris verdoso en oscuro).
+  final Color? color;
   final EdgeInsetsGeometry padding;
 
   /// Si se da, toda la tarjeta se puede tocar.
@@ -25,10 +27,10 @@ class TarjetaSenda extends StatelessWidget {
     final tarjeta = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? context.colores.surfaceContainerLow,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: SendaColores.borde, width: 2),
-        boxShadow: const [BoxShadow(color: SendaColores.borde, offset: Offset(0, 4))],
+        border: Border.all(color: context.colores.outlineVariant, width: 2),
+        boxShadow: [BoxShadow(color: context.colores.outlineVariant, offset: Offset(0, 4))],
       ),
       child: child,
     );
@@ -48,7 +50,7 @@ class BroteAvatar extends StatelessWidget {
       height: tamano,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: SendaColores.verdeClaro, width: 2),
+        border: Border.all(color: context.colores.secondary, width: 2),
       ),
       child: ClipOval(
         child: Image.asset('assets/images/brote.png', fit: BoxFit.cover),
@@ -95,7 +97,7 @@ class EstadoMensaje extends StatelessWidget {
     this.mostrarBrote = false,
     this.etiquetaBoton,
     this.onBoton,
-    this.colorIcono = SendaColores.coral,
+    this.colorIcono,
   });
 
   final String titulo;
@@ -104,10 +106,12 @@ class EstadoMensaje extends StatelessWidget {
   final bool mostrarBrote;
   final String? etiquetaBoton;
   final VoidCallback? onBoton;
-  final Color colorIcono;
+  /// Si es null usa el color de error del tema.
+  final Color? colorIcono;
 
   @override
   Widget build(BuildContext context) {
+    final colorIcono = this.colorIcono ?? context.colores.error;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
@@ -132,7 +136,7 @@ class EstadoMensaje extends StatelessWidget {
             Text(
               detalle,
               textAlign: TextAlign.center,
-              style: SendaTexto.cuerpo(size: 15, color: SendaColores.textoSuave),
+              style: SendaTexto.cuerpo(size: 15, color: context.colores.onSurfaceVariant),
             ),
             if (etiquetaBoton != null) ...[
               const SizedBox(height: 20),
@@ -162,7 +166,7 @@ class MenuModoDemo extends StatelessWidget {
       valueListenable: api.modo,
       builder: (context, actual, _) => PopupMenuButton<ModoApi>(
         tooltip: 'Modo de demostración',
-        icon: const Icon(Icons.science_outlined, color: SendaColores.bosque),
+        icon: Icon(Icons.science_outlined, color: context.colores.onSecondaryContainer),
         initialValue: actual,
         onSelected: (modo) {
           api.modo.value = modo;
@@ -205,7 +209,7 @@ class EncabezadoPantalla extends StatelessWidget {
             child: IconButton(
               tooltip: 'Volver',
               onPressed: () => Navigator.of(context).maybePop(),
-              icon: const Icon(Icons.arrow_back_rounded, color: SendaColores.bosque),
+              icon: Icon(Icons.arrow_back_rounded, color: context.colores.onSecondaryContainer),
             ),
           ),
         Expanded(
@@ -219,7 +223,7 @@ class EncabezadoPantalla extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 2),
                   child: Text(
                     subtitulo!,
-                    style: SendaTexto.cuerpo(size: 13, color: SendaColores.textoSuave),
+                    style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
                   ),
                 ),
             ],

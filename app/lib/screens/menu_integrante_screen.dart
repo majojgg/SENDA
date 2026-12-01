@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/tema.dart';
 import '../core/widgets.dart';
 import 'integrantes.dart';
+import '../tema/tema_app.dart';
 
 /// «Mis 2 pantallas»: el menú de cada integrante, con sus dos pantallas de la Fase I.
 class MenuIntegranteScreen extends StatelessWidget {
@@ -23,7 +24,7 @@ class MenuIntegranteScreen extends StatelessWidget {
                 child: IconButton(
                   tooltip: 'Volver',
                   onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(Icons.arrow_back_rounded, color: SendaColores.bosque),
+                  icon: Icon(Icons.arrow_back_rounded, color: context.colores.onSecondaryContainer),
                 ),
               ),
             const Center(child: BroteAvatar(tamano: 96)),
@@ -31,13 +32,13 @@ class MenuIntegranteScreen extends StatelessWidget {
             Text(
               '${integrante.nombre.split(' ').first} · mis 2 pantallas',
               textAlign: TextAlign.center,
-              style: SendaTexto.titulo(size: 28, color: integrante.color),
+              style: SendaTexto.titulo(size: 28, color: context.acentos.texto(integrante.acento)),
             ),
             const SizedBox(height: 4),
             Text(
               '${integrante.nombre} · ${integrante.rol}',
               textAlign: TextAlign.center,
-              style: SendaTexto.cuerpo(size: 13, color: SendaColores.textoSuave),
+              style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
             ),
             const SizedBox(height: 22),
             for (var i = 0; i < integrante.pantallas.length; i++) ...[
@@ -49,7 +50,7 @@ class MenuIntegranteScreen extends StatelessWidget {
               'En cada pantalla, el ícono del frasco cambia el modo de la API: '
               'con datos, carga lenta, error de conexión y sin datos. Así grabas los cuatro estados.',
               textAlign: TextAlign.center,
-              style: SendaTexto.cuerpo(size: 12, color: SendaColores.textoSuave),
+              style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
             ),
           ],
         ),
@@ -76,8 +77,8 @@ class _Tarjeta extends StatelessWidget {
             Container(
               width: 52,
               height: 52,
-              decoration: BoxDecoration(color: integrante.fondo, borderRadius: BorderRadius.circular(16)),
-              child: Icon(pantalla.icono, color: integrante.color),
+              decoration: BoxDecoration(color: context.acentos.fondo(integrante.acento), borderRadius: BorderRadius.circular(16)),
+              child: Icon(pantalla.icono, color: context.acentos.texto(integrante.acento)),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -86,14 +87,14 @@ class _Tarjeta extends StatelessWidget {
                 children: [
                   Text(
                     'PANTALLA $numero DE 2',
-                    style: SendaTexto.cuerpo(size: 12, peso: 900, color: integrante.color),
+                    style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(integrante.acento)),
                   ),
                   Text(pantalla.titulo, style: SendaTexto.titulo(size: 19)),
-                  Text(pantalla.detalle, style: SendaTexto.cuerpo(size: 13, color: SendaColores.textoSuave)),
+                  Text(pantalla.detalle, style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant)),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: SendaColores.textoSuave),
+            Icon(Icons.chevron_right_rounded, color: context.colores.onSurfaceVariant),
           ],
         ),
       ),

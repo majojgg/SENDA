@@ -4,6 +4,7 @@ import '../core/formato.dart';
 import '../core/tema.dart';
 import '../core/widgets.dart';
 import '../models/oferta.dart';
+import '../tema/tema_app.dart';
 
 const presupuestoMaximo = 2000.0;
 
@@ -32,7 +33,7 @@ class PanelFiltros extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rotulo = SendaTexto.cuerpo(size: 12, peso: 900, color: SendaColores.textoSuave);
+    final rotulo = SendaTexto.cuerpo(size: 12, peso: 900, color: context.colores.onSurfaceVariant);
     return TarjetaSenda(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,15 +45,15 @@ class PanelFiltros extends StatelessWidget {
             isExpanded: true,
             decoration: InputDecoration(
               filled: true,
-              fillColor: SendaColores.crema,
+              fillColor: context.colores.surface,
               contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
-                borderSide: const BorderSide(color: SendaColores.borde, width: 2),
+                borderSide: BorderSide(color: context.colores.outlineVariant, width: 2),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
-                borderSide: const BorderSide(color: SendaColores.borde, width: 2),
+                borderSide: BorderSide(color: context.colores.outlineVariant, width: 2),
               ),
             ),
             style: SendaTexto.cuerpo(size: 15, peso: 700),
@@ -142,12 +143,12 @@ class _SliderPresupuestoState extends State<SliderPresupuesto> {
             Flexible(
               child: Text(
                 'Presupuesto por semestre',
-                style: SendaTexto.cuerpo(size: 12, peso: 900, color: SendaColores.textoSuave),
+                style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.colores.onSurfaceVariant),
               ),
             ),
             Text(
               sinLimite ? 'Sin límite' : 'Hasta ${usd(_valor)}',
-              style: SendaTexto.cuerpo(size: 14, peso: 800, color: SendaColores.hoja),
+              style: SendaTexto.cuerpo(size: 14, peso: 800, color: context.colores.primary),
             ),
           ],
         ),
@@ -180,10 +181,10 @@ class ChipFiltro extends StatelessWidget {
       selected: activo,
       onSelected: (_) => alTocar(),
       showCheckmark: false,
-      labelStyle: SendaTexto.cuerpo(size: 13, peso: 800, color: activo ? Colors.white : SendaColores.tinta),
-      backgroundColor: Colors.white,
-      selectedColor: SendaColores.hoja,
-      side: const BorderSide(color: SendaColores.borde, width: 2),
+      labelStyle: SendaTexto.cuerpo(size: 13, peso: 800, color: activo ? context.colores.onPrimary : context.colores.onSurface),
+      backgroundColor: context.colores.surfaceContainerLow,
+      selectedColor: context.colores.primary,
+      side: BorderSide(color: context.colores.outlineVariant, width: 2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     );
   }
