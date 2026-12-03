@@ -33,7 +33,7 @@ class _BotonGuardarState extends State<BotonGuardar> {
         onPressed: _enviando ? null : _presionar,
         style: FilledButton.styleFrom(
           backgroundColor: guardada ? context.colores.primaryContainer : context.colores.primary,
-          foregroundColor: guardada ? context.colores.primary : context.colores.onPrimary,
+          foregroundColor: guardada ? context.colores.onPrimaryContainer : context.colores.onPrimary,
           padding: const EdgeInsets.symmetric(vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         ),
@@ -42,7 +42,7 @@ class _BotonGuardarState extends State<BotonGuardar> {
             : Icon(guardada ? Icons.bookmark_rounded : Icons.bookmark_add_outlined),
         label: Text(
           _enviando ? 'Guardando…' : (guardada ? 'En mis opciones · quitar' : 'Guardar en mis opciones'),
-          style: SendaTexto.cuerpo(size: 15, peso: 800, color: guardada ? context.colores.primary : context.colores.onPrimary),
+          style: SendaTexto.cuerpo(size: 15, peso: 800, color: guardada ? context.colores.onPrimaryContainer : context.colores.onPrimary),
         ),
       ),
     );
