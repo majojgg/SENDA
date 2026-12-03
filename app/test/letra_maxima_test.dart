@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:senda/screens/inicio_demo_screen.dart';
 import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
+import 'package:senda/screens/maria/mis_carreras_screen.dart';
 import 'package:senda/services/api_simulada.dart';
 import 'package:senda/services/servicios.dart';
 import 'package:senda/tema/tema_app.dart';
@@ -45,4 +46,12 @@ void main() {
     final pantalla = SesionTutorScreen(api: api, servicio: ChatService(ClienteApi(cliente: api.cliente)));
     return _probar(t, pantalla, const Size(402, 874));
   });
+
+  for (final tamano in const [Size(874, 402), Size(360, 640)]) {
+    testWidgets('Mis carreras en $tamano', (t) {
+      final api = _api();
+      final pantalla = MisCarrerasScreen(api: api, servicio: PerfilService(ClienteApi(cliente: api.cliente)));
+      return _probar(t, pantalla, tamano);
+    });
+  }
 }

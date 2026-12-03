@@ -80,7 +80,7 @@ class Etiqueta extends StatelessWidget {
             Icon(icono, size: 14, color: color),
             const SizedBox(width: 4),
           ],
-          Text(texto, style: SendaTexto.cuerpo(size: 12, peso: 800, color: color)),
+          Flexible(child: Text(texto, style: SendaTexto.cuerpo(size: 12, peso: 800, color: color))),
         ],
       ),
     );
@@ -213,20 +213,24 @@ class EncabezadoPantalla extends StatelessWidget {
             ),
           ),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (arriba != null) ...[arriba!, const SizedBox(height: 6)],
-              Text(titulo, style: SendaTexto.titulo(size: 26)),
-              if (subtitulo != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Text(
-                    subtitulo!,
-                    style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
+          // El encabezado no se desplaza: se limita a 200 % para que no tape la pantalla.
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (arriba != null) ...[arriba!, const SizedBox(height: 6)],
+                Text(titulo, style: SendaTexto.titulo(size: 26)),
+                if (subtitulo != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(
+                      subtitulo!,
+                      style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
         ?accion,
