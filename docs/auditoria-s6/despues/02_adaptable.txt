@@ -1,0 +1,3 @@
+lib/screens/steven/donde_estudiar_screen.dart:162:                        width: 340,
+lib/screens/aurora/mini_retos_screen.dart:275:                        width: 104,
+lib/screens/maria/mis_carreras_screen.dart:205:            height: 310,
