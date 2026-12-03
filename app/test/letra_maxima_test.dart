@@ -6,7 +6,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:senda/screens/inicio_demo_screen.dart';
+import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
+import 'package:senda/services/api_simulada.dart';
+import 'package:senda/services/servicios.dart';
 import 'package:senda/tema/tema_app.dart';
+
+class _Disco extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async => ByteData.sublistView(Uint8List.fromList(File(key).readAsBytesSync()));
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async => File(key).readAsStringSync();
+}
+
+ApiSimulada _api() => ApiSimulada(retardo: Duration.zero, retardoLento: Duration.zero, bundle: _Disco());
 
 Future<void> _probar(WidgetTester tester, Widget pantalla, Size tamano) async {
   tester.view.physicalSize = tamano;
@@ -27,4 +39,10 @@ void main() {
   });
 
   testWidgets('Inicio en horizontal', (t) => _probar(t, const InicioDemoScreen(), const Size(874, 402)));
+
+  testWidgets('Sesión con el tutor en vertical', (t) {
+    final api = _api();
+    final pantalla = SesionTutorScreen(api: api, servicio: ChatService(ClienteApi(cliente: api.cliente)));
+    return _probar(t, pantalla, const Size(402, 874));
+  });
 }
