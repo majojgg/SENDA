@@ -1,0 +1,6 @@
+     240 lib/core/widgets.dart
+     287 lib/screens/maria/ficha_carrera_screen.dart
+     319 lib/screens/aurora/mini_retos_screen.dart
+     352 lib/screens/maria/mis_carreras_screen.dart
+     558 lib/screens/aurora/sesion_tutor_screen.dart
+    4149 total
