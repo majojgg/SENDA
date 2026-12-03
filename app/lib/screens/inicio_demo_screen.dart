@@ -69,6 +69,8 @@ class _InicioDemoScreenState extends State<InicioDemoScreen> {
         child: Row(
           children: [
             NavigationRail(
+              // Con letra grande en horizontal los 4 destinos no caben: que se desplacen.
+              scrollable: true,
               selectedIndex: _indice,
               onDestinationSelected: elegir,
               labelType: NavigationRailLabelType.all,
