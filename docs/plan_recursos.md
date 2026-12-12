@@ -18,7 +18,7 @@ Revisión hecha sobre el commit `b38ba13` de `main`. El informe completo es `GTA
 | 2 | Rutas de assets en una clase de constantes | ❌ No cumple |
 | 3 | Variantes 2.0x/3.0x o vectores | ❌ No cumple |
 | 4 | Fotos no más grandes de lo necesario | ✅ Cumple |
-| 5 | Recursos con transparencia en claro y oscuro | ✅ Cumple |
+| 5 | Recursos con transparencia en claro y oscuro | ➖ No aplica (no hay imágenes con transparencia: `brote.png` es RGB sin alfa; aun así se ve en claro y oscuro) |
 | 6 | Sin assets sin uso | ✅ Cumple |
 | 7 | Un archivo de fuente por peso, con `weight` | ❌ No cumple |
 | 8 | Fuente aplicada desde el tema | ❌ No cumple |
@@ -48,7 +48,7 @@ Revisión hecha sobre el commit `b38ba13` de `main`. El informe completo es `GTA
     ```
 - Por qué alta: sin esto no funciona ningún ARB y los textos propios de Material salen en inglés.
 
-**H2 · Ítem 9: ~212 textos y 4 tooltips dentro de los widgets** · Responsables: **los tres, cada uno en sus pantallas**
+**H2 · Ítem 9: 212 textos dentro de los widgets (incluye 4 tooltips)** · Responsables: **los tres, cada uno en sus pantallas**
 - Evidencia: no existe `lib/l10n/`; conteo con `docs/contar_textos.sh`: Inicio 40, Mis carreras 20, Ficha 19, Sesión 10, Mini retos 14, ¿Dónde estudiar? 51, Detalle 35, compartidos 23.
 - Corrección: crear `lib/l10n/app_es.arb` y `app_en.arb`, y cambiar cada literal por `AppLocalizations.of(context)!.clave`. Ejemplo: `etiquetaBoton: 'Reintentar'` → `etiquetaBoton: t.reintentar`, con `"reintentar": "Reintentar"` en `app_es.arb`.
 - Por qué alta: la app solo puede existir en español.
@@ -127,7 +127,9 @@ Revisión hecha sobre el commit `b38ba13` de `main`. El informe completo es `GTA
 
 ## Indicador de escalabilidad (archivos que hay que tocar)
 
-| Cambio | Hoy | Después |
+Hoy = medido en `b38ba13`. Después = proyección al aplicar este plan (todavía no implementado).
+
+| Cambio | Hoy | Después (proyección) |
 |---|---|---|
 | (a) Logotipo | 6 (`brote.png` + 5 `ic_launcher.png`) | 1 (`brote.png` + `dart run flutter_launcher_icons`) |
 | (b) Tipografía | 3 (`pubspec.yaml`, `tema_app.dart`, `core/tema.dart`) | 2 (`pubspec.yaml`, `tema_app.dart`) |
