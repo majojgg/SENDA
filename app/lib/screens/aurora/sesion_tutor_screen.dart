@@ -144,10 +144,10 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> with RecargarAlCa
     return ultimo != null && ultimo.rol == RolChat.tutor ? ultimo.opciones : const [];
   }
 
-  double get _progreso {
-    final respuestas = _mensajes.where((m) => m.rol == RolChat.estudiante).length;
-    return (respuestas / 4).clamp(0.0, 1.0);
-  }
+  /// Respuestas del estudiante en esta sesión: mueven la barra y el contador con plural.
+  int get _respuestas => _mensajes.where((m) => m.rol == RolChat.estudiante).length;
+
+  double get _progreso => (_respuestas / 4).clamp(0.0, 1.0);
 
   @override
   Widget build(BuildContext context) {
@@ -190,6 +190,8 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> with RecargarAlCa
                           context.t.sesionNDeTotal(sesion?.sesion ?? widget.sesion, sesion?.totalSesiones ?? 5),
                           style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.colores.primary),
                         ),
+                        // Separación mínima: con letra al 200 % los dos textos se tocaban.
+                        const SizedBox(width: 8),
                         if (sesion != null)
                           Flexible(
                             child: Text(
@@ -200,6 +202,14 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> with RecargarAlCa
                           ),
                       ],
                     ),
+                    // Plural del ARB (respuestasSesion): 0, 1 y varias. Cambia en vivo al responder.
+                    if (!_cargandoHistorial && !_hayError) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        context.t.respuestasSesion(_respuestas),
+                        style: SendaTexto.cuerpo(size: 12, peso: 600, color: context.colores.onSurfaceVariant),
+                      ),
+                    ],
                     const SizedBox(height: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

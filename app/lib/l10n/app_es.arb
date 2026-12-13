@@ -382,6 +382,15 @@
       }
     }
   },
+  "respuestasSesion": "{count, plural, =0{Todavía no has respondido en esta sesión} =1{Llevas 1 respuesta en esta sesión} other{Llevas {count} respuestas en esta sesión}}",
+  "@respuestasSesion": {
+    "description": "Sesión con el tutor: cuántas respuestas lleva el estudiante en la sesión, debajo de «SESIÓN n DE 5». Plural con 0, 1 y varias; crece en vivo al responder.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "avisoIA": "Brote es una IA. A la IA solo llega texto anónimo.",
   "@avisoIA": {
     "description": "Aviso obligatorio de que el estudiante habla con una IA y de que solo llega texto anónimo."

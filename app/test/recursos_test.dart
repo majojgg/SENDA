@@ -11,6 +11,7 @@ import 'package:senda/core/idioma.dart';
 import 'package:senda/core/recursos.dart';
 import 'package:senda/core/widgets.dart';
 import 'package:senda/main.dart';
+import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
 import 'package:senda/screens/maria/mis_carreras_screen.dart';
 import 'package:senda/screens/muestra_tipografica_screen.dart';
 import 'package:senda/screens/steven/donde_estudiar_screen.dart';
@@ -139,6 +140,41 @@ void main() {
       final en = lookupAppLocalizations(const Locale('en'));
       expect([es.nOpciones(0), es.nOpciones(1), es.nOpciones(15)], ['Ninguna opción', '1 opción', '15 opciones']);
       expect([en.nOpciones(0), en.nOpciones(1), en.nOpciones(15)], ['No options', '1 option', '15 options']);
+    });
+
+    test('Sesión con el tutor: plural de respuestas con 0, 1 y varias, en español y en inglés', () {
+      final es = lookupAppLocalizations(const Locale('es'));
+      final en = lookupAppLocalizations(const Locale('en'));
+      expect([es.respuestasSesion(0), es.respuestasSesion(1), es.respuestasSesion(3)], [
+        'Todavía no has respondido en esta sesión',
+        'Llevas 1 respuesta en esta sesión',
+        'Llevas 3 respuestas en esta sesión',
+      ]);
+      expect([en.respuestasSesion(0), en.respuestasSesion(1), en.respuestasSesion(3)], [
+        "You haven't answered yet in this session",
+        'You have given 1 answer in this session',
+        'You have given 3 answers in this session',
+      ]);
+    });
+
+    testWidgets('Sesión con el tutor: el contador cambia en vivo: 1, luego 0 (sin datos) y 1 al responder', (tester) async {
+      tester.view.physicalSize = const Size(412, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final api = ApiSimulada(retardo: Duration.zero, retardoLento: Duration.zero, bundle: _BundleDeDisco());
+      await tester.pumpWidget(_app(SesionTutorScreen(api: api, servicio: ChatService(ClienteApi(cliente: api.cliente)))));
+      await tester.pumpAndSettle();
+      expect(find.text('Llevas 1 respuesta en esta sesión'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Modo de demostración'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sin datos (vacío)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Todavía no has respondido en esta sesión'), findsOneWidget);
+
+      await tester.tap(find.text('¡Estoy listo!'));
+      await tester.pumpAndSettle();
+      expect(find.text('Llevas 1 respuesta en esta sesión'), findsOneWidget);
     });
 
     test('cada clave del ARB español tiene descripción y está traducida al inglés', () {

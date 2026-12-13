@@ -83,6 +83,7 @@
   "sesionTutorEncabezado": "Session with Brote",
   "sesionTutorSubtitulo": "Aurora's screen 1 · Session with the tutor",
   "sesionNDeTotal": "SESSION {sesion} OF {total}",
+  "respuestasSesion": "{count, plural, =0{You haven't answered yet in this session} =1{You have given 1 answer in this session} other{You have given {count} answers in this session}}",
   "avisoIA": "Brote is an AI. Only anonymous text reaches the AI.",
   "estoyListo": "I'm ready!",
   "escribeRespuesta": "Type your answer…",
