@@ -43,7 +43,7 @@ class DetalleOfertaCuerpo extends StatelessWidget {
             children: [
               EtiquetaTipoOferta(oferta.tipo),
               const SizedBox(height: 10),
-              Text(oferta.institucion, style: SendaTexto.titulo(size: 24)),
+              Text(oferta.institucion, style: SendaTexto.titulo(context, size: 24)),
               const SizedBox(height: 4),
               Text(oferta.carrera, style: SendaTexto.cuerpo(size: 17, peso: 800, color: context.colores.primary)),
               const SizedBox(height: 10),
@@ -82,7 +82,7 @@ class DetalleOfertaCuerpo extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(t.cuantoCuesta, style: SendaTexto.titulo(size: 18)),
+              Text(t.cuantoCuesta, style: SendaTexto.titulo(context, size: 18)),
               const SizedBox(height: 10),
               Row(
                 children: [
@@ -116,7 +116,7 @@ class DetalleOfertaCuerpo extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(t.comoLlegar, style: SendaTexto.titulo(size: 18)),
+              Text(t.comoLlegar, style: SendaTexto.titulo(context, size: 18)),
               const SizedBox(height: 10),
               FilaDato(icono: Icons.place_outlined, titulo: t.ciudad, valor: oferta.ciudad),
               FilaDato(

@@ -141,7 +141,7 @@ class EstadoMensaje extends StatelessWidget {
                 child: Icon(icono, size: 42, color: colorIcono),
               ),
             const SizedBox(height: 18),
-            Text(titulo, textAlign: TextAlign.center, style: SendaTexto.titulo(size: 22)),
+            Text(titulo, textAlign: TextAlign.center, style: SendaTexto.titulo(context, size: 22)),
             const SizedBox(height: 8),
             Text(
               detalle,
@@ -269,7 +269,7 @@ class EncabezadoPantalla extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (arriba != null) ...[arriba!, const SizedBox(height: 6)],
-              Text(titulo, style: SendaTexto.titulo(size: 26)),
+              Text(titulo, style: SendaTexto.titulo(context, size: 26)),
               if (subtitulo != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 2),

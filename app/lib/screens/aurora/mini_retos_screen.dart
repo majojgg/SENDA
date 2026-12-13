@@ -217,7 +217,7 @@ class _Reto extends StatelessWidget {
             children: [
               const BroteAvatar(tamano: 42),
               const SizedBox(width: 12),
-              Expanded(child: Text(reto.enunciado, style: SendaTexto.titulo(size: 20))),
+              Expanded(child: Text(reto.enunciado, style: SendaTexto.titulo(context, size: 20))),
             ],
           ),
         ),
@@ -267,7 +267,7 @@ class _Resultado extends StatelessWidget {
                   text: context.t.hoyElegisteMas,
                   children: [TextSpan(text: dominante.adjetivo(context.t), style: TextStyle(color: context.acentos.texto(dominante.acento)))],
                 ),
-                style: SendaTexto.titulo(size: 24),
+                style: SendaTexto.titulo(context, size: 24),
               ),
               const SizedBox(height: 14),
               for (final tipo in tiposRiasec)

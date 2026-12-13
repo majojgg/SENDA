@@ -150,7 +150,7 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> with Recargar
                         // El contador también aparece con 0 («Ninguna opción»): así el plural se ve con 0, 1 y varias.
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10, left: 4),
-                          child: Text(context.t.nOpciones(0), style: SendaTexto.titulo(size: 18)),
+                          child: Text(context.t.nOpciones(0), style: SendaTexto.titulo(context, size: 18)),
                         ),
                         EstadoMensaje(
                           icono: Icons.search_off_rounded,
@@ -166,7 +166,7 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> with Recargar
                           padding: const EdgeInsets.only(bottom: 10, left: 4),
                           child: Text(
                             context.t.nOpciones(_ofertas.length),
-                            style: SendaTexto.titulo(size: 18),
+                            style: SendaTexto.titulo(context, size: 18),
                           ),
                         ),
                         for (final o in _ofertas)

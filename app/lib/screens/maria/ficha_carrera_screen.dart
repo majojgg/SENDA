@@ -144,7 +144,7 @@ class _Ficha extends StatelessWidget {
                 style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(Acento.lila)),
               ),
               const SizedBox(height: 4),
-              Text(ficha.nombre, style: SendaTexto.titulo(size: 30, color: context.acentos.texto(Acento.lila))),
+              Text(ficha.nombre, style: SendaTexto.titulo(context, size: 30, color: context.acentos.texto(Acento.lila))),
               const SizedBox(height: 14),
               Row(
                 children: [
@@ -195,7 +195,7 @@ class _Ficha extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(context.t.queSeEstudia, style: SendaTexto.titulo(size: 18)),
+                Text(context.t.queSeEstudia, style: SendaTexto.titulo(context, size: 18)),
                 const SizedBox(height: 10),
                 for (final tema in ficha.queSeEstudia)
                   Padding(
@@ -222,7 +222,7 @@ class _Ficha extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(context.t.dondeSeEstudiaLoja, style: SendaTexto.titulo(size: 18)),
+              Text(context.t.dondeSeEstudiaLoja, style: SendaTexto.titulo(context, size: 18)),
               const SizedBox(height: 10),
               if (ficha.dondeEstudiar.isEmpty)
                 Text(context.t.consultar, style: SendaTexto.cuerpo(size: 15, color: context.colores.onSurfaceVariant))
@@ -279,7 +279,7 @@ class _Dato extends StatelessWidget {
         children: [
           Text(
             valor,
-            style: SendaTexto.titulo(size: chico ? 14 : 22, color: context.acentos.texto(Acento.lila)),
+            style: SendaTexto.titulo(context, size: chico ? 14 : 22, color: context.acentos.texto(Acento.lila)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

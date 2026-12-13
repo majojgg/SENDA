@@ -391,6 +391,10 @@
       }
     }
   },
+  "progresoSesion": "Progreso de la sesión",
+  "@progresoSesion": {
+    "description": "Sesión con el tutor: etiqueta para el lector de pantalla (semanticsLabel) de la barra de progreso."
+  },
   "avisoIA": "Brote es una IA. A la IA solo llega texto anónimo.",
   "@avisoIA": {
     "description": "Aviso obligatorio de que el estudiante habla con una IA y de que solo llega texto anónimo."

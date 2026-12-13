@@ -178,6 +178,8 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> with RecargarAlCa
                       borderRadius: BorderRadius.circular(8),
                       child: LinearProgressIndicator(
                         value: _progreso,
+                        // Lo que lee el lector de pantalla (TalkBack/VoiceOver), traducido en el ARB.
+                        semanticsLabel: context.t.progresoSesion,
                         minHeight: 10,
                         backgroundColor: context.colores.outlineVariant,
                       ),

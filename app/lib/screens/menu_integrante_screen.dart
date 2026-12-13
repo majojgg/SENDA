@@ -33,7 +33,7 @@ class MenuIntegranteScreen extends StatelessWidget {
             Text(
               context.t.menuTitulo(integrante.nombre.split(' ').first),
               textAlign: TextAlign.center,
-              style: SendaTexto.titulo(size: 28, color: context.acentos.texto(integrante.acento)),
+              style: SendaTexto.titulo(context, size: 28, color: context.acentos.texto(integrante.acento)),
             ),
             const SizedBox(height: 4),
             Text(
@@ -89,7 +89,7 @@ class _Tarjeta extends StatelessWidget {
                     context.t.pantallaNDe2(numero),
                     style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(integrante.acento)),
                   ),
-                  Text(pantalla.titulo(context.t), style: SendaTexto.titulo(size: 19)),
+                  Text(pantalla.titulo(context.t), style: SendaTexto.titulo(context, size: 19)),
                   Text(pantalla.detalle(context.t), style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant)),
                 ],
               ),

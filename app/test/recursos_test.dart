@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:senda/core/idioma.dart';
 import 'package:senda/core/recursos.dart';
+import 'package:senda/core/tema.dart';
 import 'package:senda/core/widgets.dart';
 import 'package:senda/main.dart';
 import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
@@ -119,6 +120,41 @@ void main() {
       expect([for (final f in _codigo()) if (f.readAsStringSync().contains('FontVariation(')) f.path], isEmpty);
     });
 
+    testWidgets('SendaTexto.cuerpo no fija la familia: Nunito Sans llega del tema', (tester) async {
+      await tester.pumpWidget(_app(Scaffold(body: Text('Hola', style: SendaTexto.cuerpo(peso: 700)))));
+      expect(SendaTexto.cuerpo().fontFamily, isNull);
+      final estilo = tester.widget<RichText>(find.byType(RichText).first).text.style!;
+      expect(estilo.fontFamily, Fuentes.cuerpo);
+      expect(estilo.fontWeight, FontWeight.w700);
+    });
+
+    testWidgets('SendaTexto.titulo toma Fredoka 600 del textTheme del tema', (tester) async {
+      late TextStyle titulo;
+      await tester.pumpWidget(_app(Builder(builder: (context) {
+        titulo = SendaTexto.titulo(context, size: 30);
+        return const SizedBox();
+      })));
+      expect(titulo.fontFamily, temaClaro.textTheme.titleLarge!.fontFamily);
+      expect(titulo.fontFamily, Fuentes.titulos);
+      expect(titulo.fontWeight, FontWeight.w600);
+      expect(titulo.fontSize, 30);
+    });
+
+    test('ninguna familia tipográfica se escribe fuera de tema_app.dart', () {
+      final fuera = [
+        for (final f in _codigo())
+          if (!f.path.endsWith('tema_app.dart'))
+            for (final linea in f.readAsLinesSync())
+              // Solo cuenta un estilo que fija la familia (fontFamily:) con su nombre o con la
+              // constante; las etiquetas de la muestra tipográfica solo muestran el nombre.
+              if (!linea.trim().startsWith('//') &&
+                  linea.contains('fontFamily:') &&
+                  (linea.contains('Fuentes.') || linea.contains("'") || linea.contains('"')))
+                '${f.path}: ${linea.trim()}',
+      ];
+      expect(fuera, isEmpty);
+    });
+
     testWidgets('muestra tipográfica: la frase sale en cada peso con la familia del tema', (tester) async {
       tester.view.physicalSize = const Size(412, 2400);
       tester.view.devicePixelRatio = 1;
@@ -175,6 +211,66 @@ void main() {
       await tester.tap(find.text('¡Estoy listo!'));
       await tester.pumpAndSettle();
       expect(find.text('Llevas 1 respuesta en esta sesión'), findsOneWidget);
+    });
+
+    for (final (idioma, cero, uno, tres) in const [
+      (Locale('es'), 'Todavía no has respondido en esta sesión', 'Llevas 1 respuesta en esta sesión',
+          'Llevas 3 respuestas en esta sesión'),
+      (Locale('en'), "You haven't answered yet in this session", 'You have given 1 answer in this session',
+          'You have given 3 answers in this session'),
+    ]) {
+      testWidgets('Sesión con el tutor (${idioma.languageCode}): el contador pasa por 0, 1 y 3 respuestas en vivo',
+          (tester) async {
+        tester.view.physicalSize = const Size(412, 3000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        addTearDown(() => ClienteApi.idioma = 'es');
+        final api = ApiSimulada(retardo: Duration.zero, retardoLento: Duration.zero, bundle: _BundleDeDisco());
+        final l = lookupAppLocalizations(idioma);
+        await tester.pumpWidget(_app(SesionTutorScreen(api: api, servicio: ChatService(ClienteApi(cliente: api.cliente))),
+            idioma: idioma));
+        await tester.pumpAndSettle();
+
+        // 0: modo «sin datos» de la API simulada (la sesión empieza vacía).
+        await tester.tap(find.byTooltip(l.modoDemoTooltip));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(l.modoVacio));
+        await tester.pumpAndSettle();
+        expect(find.text(cero), findsOneWidget);
+
+        // 1: «¡Estoy listo!».
+        await tester.tap(find.text(l.estoyListo));
+        await tester.pumpAndSettle();
+        expect(find.text(uno), findsOneWidget);
+
+        // 2 y 3: se responde con la primera opción que ofrece Brote.
+        Future<void> responder() async {
+          final opcion = find.descendant(of: find.byType(InkWell), matching: find.byType(Text)).evaluate().map((e) => (e.widget as Text).data).firstWhere(
+                (t) => t != null && t.isNotEmpty && t != l.enviar,
+              );
+          await tester.tap(find.text(opcion!).last);
+          await tester.pumpAndSettle();
+        }
+
+        await responder();
+        await responder();
+        expect(find.text(tres), findsOneWidget);
+      });
+    }
+
+    testWidgets('Sesión con el tutor: la barra de progreso tiene semanticsLabel traducido', (tester) async {
+      tester.view.physicalSize = const Size(412, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      for (final (idioma, texto) in [(const Locale('es'), 'Progreso de la sesión'), (const Locale('en'), 'Session progress')]) {
+        final api = ApiSimulada(retardo: Duration.zero, retardoLento: Duration.zero, bundle: _BundleDeDisco());
+        await tester.pumpWidget(_app(SesionTutorScreen(api: api, servicio: ChatService(ClienteApi(cliente: api.cliente))),
+            idioma: idioma));
+        await tester.pumpAndSettle();
+        final barra = tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator));
+        expect(barra.semanticsLabel, texto);
+      }
+      ClienteApi.idioma = 'es';
     });
 
     test('cada clave del ARB español tiene descripción y está traducida al inglés', () {

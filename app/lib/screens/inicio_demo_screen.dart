@@ -131,7 +131,7 @@ class _Portada extends StatelessWidget {
               Text(
                 context.t.marca,
                 textAlign: TextAlign.center,
-                style: SendaTexto.titulo(size: 44, color: context.colores.primary),
+                style: SendaTexto.titulo(context, size: 44, color: context.colores.primary),
               ),
               const SizedBox(height: 6),
               Text(
@@ -195,7 +195,7 @@ class _Entrada extends StatelessWidget {
                     integrante.nombre,
                     style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(integrante.acento)),
                   ),
-                  Text(context.t.misDosPantallas(integrante.nombre.split(' ').first), style: SendaTexto.titulo(size: 18)),
+                  Text(context.t.misDosPantallas(integrante.nombre.split(' ').first), style: SendaTexto.titulo(context, size: 18)),
                   Text(
                     integrante.pantallas.map((p) => p.titulo(context.t)).join(' · '),
                     style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),

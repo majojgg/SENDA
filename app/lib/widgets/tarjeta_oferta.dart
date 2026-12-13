@@ -43,7 +43,7 @@ class TarjetaOferta extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(oferta.institucion, style: SendaTexto.titulo(size: 17))),
+              Expanded(child: Text(oferta.institucion, style: SendaTexto.titulo(context, size: 17))),
               const SizedBox(width: 8),
               EtiquetaTipoOferta(oferta.tipo),
             ],

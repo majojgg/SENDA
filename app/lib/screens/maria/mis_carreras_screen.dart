@@ -146,7 +146,7 @@ class _Datos extends StatelessWidget {
       children: [
         _TarjetaRadar(perfil: perfil, dominante: dominante),
         const SizedBox(height: 16),
-        Text(context.t.tuTop3, style: SendaTexto.titulo(size: 20)),
+        Text(context.t.tuTop3, style: SendaTexto.titulo(context, size: 20)),
         const SizedBox(height: 10),
         for (var i = 0; i < perfil.top3.length; i++) ...[
           _TarjetaCarrera(posicion: i + 1, carrera: perfil.top3[i]),
@@ -187,7 +187,7 @@ class _TarjetaRadar extends StatelessWidget {
                       TextSpan(text: dominante.adjetivo(context.t), style: TextStyle(color: context.acentos.texto(dominante.acento))),
                     ],
                   ),
-                  style: SendaTexto.titulo(size: 24),
+                  style: SendaTexto.titulo(context, size: 24),
                 ),
               ),
               Etiqueta(
@@ -250,7 +250,7 @@ class _Radar extends StatelessWidget {
             children: [
               TextSpan(
                 text: tipo.nombre(context.t),
-                style: SendaTexto.titulo(size: 12, color: context.acentos.texto(tipo.acento)),
+                style: SendaTexto.titulo(context, size: 12, color: context.acentos.texto(tipo.acento)),
               ),
             ],
           );
@@ -303,14 +303,14 @@ class _TarjetaCarrera extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 alignment: Alignment.center,
-                child: Text('#$posicion', style: SendaTexto.titulo(size: 18, color: context.colores.primary)),
+                child: Text('#$posicion', style: SendaTexto.titulo(context, size: 18, color: context.colores.primary)),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(carrera.nombre, style: SendaTexto.titulo(size: 18)),
+                    Text(carrera.nombre, style: SendaTexto.titulo(context, size: 18)),
                     Text(
                       context.t.semestres(carrera.semestres),
                       style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
@@ -318,7 +318,7 @@ class _TarjetaCarrera extends StatelessWidget {
                   ],
                 ),
               ),
-              Text('${carrera.afinidad}%', style: SendaTexto.titulo(size: 26, color: context.colores.primary)),
+              Text('${carrera.afinidad}%', style: SendaTexto.titulo(context, size: 26, color: context.colores.primary)),
             ],
           ),
           const SizedBox(height: 12),
