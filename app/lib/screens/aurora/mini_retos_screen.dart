@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/idioma.dart';
 import '../../core/riasec.dart';
 import '../../core/tema.dart';
 import '../../core/widgets.dart';
@@ -65,7 +66,7 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _mensajeError = e.mensaje;
+        _mensajeError = e.mensaje(context.t);
         _fase = _Fase.error;
       });
     }
@@ -95,7 +96,7 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _mensajeError = e.mensaje;
+        _mensajeError = e.mensaje(context.t);
         _errorAlEnviar = true;
         _fase = _Fase.error;
       });
@@ -111,8 +112,8 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
             Padding(
               padding: EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
-                titulo: 'Mini retos',
-                subtitulo: 'Pantalla 2 de Aurora · Mini retos de profesiones',
+                titulo: context.t.miniRetosTitulo,
+                subtitulo: context.t.miniRetosSubtitulo,
                 accion: MenuModoDemo(api: _api, alCambiar: _cargar),
               ),
             ),
@@ -133,7 +134,7 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
             children: [
               CircularProgressIndicator(),
               SizedBox(height: 16),
-              Text('Brote está preparando tus retos…'),
+              Text(context.t.retosCargando),
             ],
           ),
         );
@@ -144,25 +145,25 @@ class _MiniRetosScreenState extends State<MiniRetosScreen> {
             children: [
               CircularProgressIndicator(),
               SizedBox(height: 16),
-              Text('Brote está sumando tus respuestas…'),
+              Text(context.t.retosEnviando),
             ],
           ),
         );
       case _Fase.error:
         return EstadoMensaje(
           icono: Icons.wifi_off_rounded,
-          titulo: 'Ahora no puedo conectarme',
+          titulo: context.t.noPuedoConectarme,
           detalle: _errorAlEnviar
-              ? '$_mensajeError. Tus respuestas no se perdieron; reintenta para enviarlas.'
-              : '$_mensajeError. Revisa tu internet y vuelve a intentarlo.',
-          etiquetaBoton: 'Reintentar',
+              ? context.t.retosErrorEnviar(_mensajeError)
+              : context.t.revisaInternet(_mensajeError),
+          etiquetaBoton: context.t.reintentar,
           onBoton: _errorAlEnviar ? _enviar : _cargar,
         );
       case _Fase.vacio:
         return EstadoMensaje(
           mostrarBrote: true,
-          titulo: 'Hoy no hay retos nuevos',
-          detalle: 'Vuelve mañana: Brote te prepara situaciones nuevas cada día.',
+          titulo: context.t.retosVacioTitulo,
+          detalle: context.t.retosVacioDetalle,
         );
       case _Fase.retos:
         return _Reto(reto: _retos[_letras.length], numero: _letras.length + 1, total: _retos.length, alElegir: _elegir);
@@ -201,7 +202,7 @@ class _Reto extends StatelessWidget {
             Icon(Icons.bolt_rounded, size: 18, color: context.acentos.texto(Acento.lila)),
             const SizedBox(width: 4),
             Text(
-              'RETO $numero DE $total',
+              context.t.retoNDeTotal(numero, total),
               style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(Acento.lila)),
             ),
           ],
@@ -260,8 +261,8 @@ class _Resultado extends StatelessWidget {
             children: [
               Text.rich(
                 TextSpan(
-                  text: 'Hoy elegiste más como ',
-                  children: [TextSpan(text: dominante.adjetivo, style: TextStyle(color: context.acentos.texto(dominante.acento)))],
+                  text: context.t.hoyElegisteMas,
+                  children: [TextSpan(text: dominante.adjetivo(context.t), style: TextStyle(color: context.acentos.texto(dominante.acento)))],
                 ),
                 style: SendaTexto.titulo(size: 24),
               ),
@@ -273,7 +274,7 @@ class _Resultado extends StatelessWidget {
                     children: [
                       SizedBox(
                         width: 104,
-                        child: Text(tipo.nombre, style: SendaTexto.cuerpo(size: 13, peso: 800, color: context.acentos.texto(tipo.acento))),
+                        child: Text(tipo.nombre(context.t), style: SendaTexto.cuerpo(size: 13, peso: 800, color: context.acentos.texto(tipo.acento))),
                       ),
                       Expanded(
                         child: ClipRRect(
@@ -311,7 +312,7 @@ class _Resultado extends StatelessWidget {
         FilledButton.icon(
           onPressed: alRepetir,
           icon: const Icon(Icons.replay_rounded),
-          label: const Text('Repetir los retos'),
+          label: Text(context.t.repetirRetos),
         ),
       ],
     );

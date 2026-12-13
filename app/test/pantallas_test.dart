@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:senda/core/idioma.dart';
 import 'package:senda/core/formato.dart';
 import 'package:senda/models/oferta.dart';
 import 'package:senda/screens/aurora/mini_retos_screen.dart';
@@ -44,7 +46,18 @@ Future<void> _cargarFuentes() async {
   }
 }
 
-Widget _app(Widget pantalla) => MaterialApp(theme: temaClaro, home: pantalla);
+/// App de prueba con los delegados de idioma (español por defecto, como la app real).
+Widget _app(Widget pantalla, {Locale idioma = const Locale('es')}) => MaterialApp(
+      theme: temaClaro,
+      locale: idioma,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, child) {
+        ClienteApi.idioma = context.idioma;
+        return child!;
+      },
+      home: pantalla,
+    );
 
 /// Pantalla alta para que la lista construya todas las tarjetas (ListView es perezoso).
 void _pantallaAlta(WidgetTester tester) {
@@ -59,12 +72,32 @@ void main() {
 
   group('Formato', () {
     test('dólares, km y bus', () {
-      expect(usd(1851.39), 'USD 1.851,39');
-      expect(usd(14811.12), 'USD 14.811,12');
-      expect(usd(0), 'USD 0');
-      expect(kilometros(155.7), '155,7 km');
-      expect(kilometros(85), '85 km');
+      expect(usd(1851.39, 'es'), 'USD 1.851,39');
+      expect(usd(14811.12, 'es'), 'USD 14.811,12');
+      expect(usd(0, 'es'), 'USD 0');
+      expect(kilometros(155.7, 'es'), '155,7 km');
+      expect(kilometros(85, 'es'), '85 km');
       expect(duracionBus(110), '1 h 50 min');
+    });
+
+    test('montos, km y fechas en inglés (ítem 10)', () async {
+      await initializeDateFormatting('es');
+      await initializeDateFormatting('en');
+      expect(usd(1851.39, 'en'), 'USD 1,851.39');
+      expect(kilometros(155.7, 'en'), '155.7 km');
+      expect(mesConsulta('2026-11', 'es'), 'noviembre de 2026');
+      expect(mesConsulta('2026-11', 'en'), 'November 2026');
+    });
+
+    test('plurales del ARB (ítem 10)', () async {
+      final es = await AppLocalizations.delegate.load(const Locale('es'));
+      final en = await AppLocalizations.delegate.load(const Locale('en'));
+      expect(es.semestres(1), '1 semestre');
+      expect(es.semestres(10), '10 semestres');
+      expect(en.semestres(1), '1 semester');
+      expect(en.semestres(10), '10 semesters');
+      expect(es.nOpciones(1), '1 opción');
+      expect(en.nOpciones(15), '15 options');
     });
 
     test('costo estimado = costo × semestres', () {
@@ -324,6 +357,46 @@ void main() {
       await tester.tap(find.byTooltip('Volver'));
       await tester.pumpAndSettle();
       expect(find.byType(SnackBar), findsNothing);
+    });
+  });
+
+  group('Inglés (ítems 9 y 11)', () {
+    tearDown(() => ClienteApi.idioma = 'es');
+
+    testWidgets('Mis carreras en inglés, con datos de la API en inglés', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(MisCarrerasScreen(api: api, servicio: PerfilService(ClienteApi(cliente: api.cliente))),
+          idioma: const Locale('en')));
+      await tester.pumpAndSettle();
+      expect(find.text('Careers that suit you'), findsOneWidget);
+      expect(find.text('Your top 3'), findsOneWidget);
+      expect(find.text('Architecture'), findsOneWidget);
+      expect(find.text('10 semesters'), findsWidgets);
+      expect(find.text('Tu top 3'), findsNothing);
+    });
+
+    testWidgets('Detalle en inglés: montos y fecha con formato del idioma', (tester) async {
+      _pantallaAlta(tester);
+      final api = _api();
+      await tester.pumpWidget(_app(
+          DetalleOfertaScreen(oferta: ofertaEjemplo, api: api, servicio: OfertasService(ClienteApi(cliente: api.cliente))),
+          idioma: const Locale('en')));
+      await tester.pumpAndSettle();
+      expect(find.text('USD 14,811.12'), findsOneWidget);
+      expect(find.text('USD 3 to 11 per trip'), findsOneWidget);
+      expect(find.textContaining('November 2026'), findsOneWidget);
+      expect(find.text('Save to my options'), findsOneWidget);
+    });
+
+    testWidgets('Los textos de Material también cambian de idioma', (tester) async {
+      await tester.pumpWidget(_app(const SizedBox(), idioma: const Locale('en')));
+      final ctx = tester.element(find.byType(SizedBox));
+      expect(MaterialLocalizations.of(ctx).okButtonLabel, 'OK');
+      expect(MaterialLocalizations.of(ctx).backButtonTooltip, 'Back');
+      await tester.pumpWidget(_app(const SizedBox(), idioma: const Locale('es')));
+      final ctxEs = tester.element(find.byType(SizedBox));
+      expect(MaterialLocalizations.of(ctxEs).cancelButtonLabel, 'Cancelar');
     });
   });
 }

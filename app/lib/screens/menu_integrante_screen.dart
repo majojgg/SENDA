@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/idioma.dart';
 import '../core/tema.dart';
 import '../core/widgets.dart';
 import 'integrantes.dart';
@@ -22,7 +23,7 @@ class MenuIntegranteScreen extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: IconButton(
-                  tooltip: 'Volver',
+                  tooltip: context.t.volver,
                   onPressed: () => Navigator.of(context).maybePop(),
                   icon: Icon(Icons.arrow_back_rounded, color: context.colores.onSecondaryContainer),
                 ),
@@ -30,13 +31,13 @@ class MenuIntegranteScreen extends StatelessWidget {
             const Center(child: BroteAvatar(tamano: 96)),
             const SizedBox(height: 12),
             Text(
-              '${integrante.nombre.split(' ').first} · mis 2 pantallas',
+              context.t.menuTitulo(integrante.nombre.split(' ').first),
               textAlign: TextAlign.center,
               style: SendaTexto.titulo(size: 28, color: context.acentos.texto(integrante.acento)),
             ),
             const SizedBox(height: 4),
             Text(
-              '${integrante.nombre} · ${integrante.rol}',
+              '${integrante.nombre} · ${integrante.rol(context.t)}',
               textAlign: TextAlign.center,
               style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
             ),
@@ -47,8 +48,7 @@ class MenuIntegranteScreen extends StatelessWidget {
             ],
             const SizedBox(height: 6),
             Text(
-              'En cada pantalla, el ícono del frasco cambia el modo de la API: '
-              'con datos, carga lenta, error de conexión y sin datos. Así grabas los cuatro estados.',
+              context.t.menuNota,
               textAlign: TextAlign.center,
               style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
             ),
@@ -86,11 +86,11 @@ class _Tarjeta extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'PANTALLA $numero DE 2',
+                    context.t.pantallaNDe2(numero),
                     style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(integrante.acento)),
                   ),
-                  Text(pantalla.titulo, style: SendaTexto.titulo(size: 19)),
-                  Text(pantalla.detalle, style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant)),
+                  Text(pantalla.titulo(context.t), style: SendaTexto.titulo(size: 19)),
+                  Text(pantalla.detalle(context.t), style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant)),
                 ],
               ),
             ),

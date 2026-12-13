@@ -1,0 +1,66 @@
+{
+  "sesion": 4,
+  "total_sesiones": 5,
+  "titulo": "Values and lifestyle",
+  "saludo": "Hi! I'm Brote. Today we'll talk about your values and your lifestyle. There are no right answers, only yours.",
+  "mensajes": [
+    {
+      "rol": "tutor",
+      "texto": "Hi again! Today we'll talk about your values and your lifestyle. There are no right answers, only yours."
+    },
+    {
+      "rol": "tutor",
+      "texto": "Imagine a normal working day ten years from now. Do you spend it mostly with people, with ideas or making something with your hands?",
+      "opciones": [
+        "With people",
+        "With ideas",
+        "Making things with my hands"
+      ]
+    },
+    {
+      "rol": "estudiante",
+      "texto": "With people. I picture myself helping others solve their problems."
+    },
+    {
+      "rol": "tutor",
+      "texto": "Thanks for telling me. What matters most to you when choosing your job: helping others, creating something new, earning well or having stability?",
+      "opciones": [
+        "Helping others",
+        "Creating something new",
+        "Earning well",
+        "Having stability"
+      ]
+    }
+  ],
+  "siguientes": [
+    {
+      "pregunta": "Imagine a normal working day ten years from now. Do you spend it mostly with people, with ideas or making something with your hands?",
+      "opciones": [
+        "With people",
+        "With ideas",
+        "Making things with my hands"
+      ]
+    },
+    {
+      "pregunta": "Thanks for telling me. What matters most to you when choosing your job: helping others, creating something new, earning well or having stability?",
+      "opciones": [
+        "Helping others",
+        "Creating something new",
+        "Earning well",
+        "Having stability"
+      ]
+    },
+    {
+      "pregunta": "And where do you see yourself working: in an office, in the countryside or moving between different places?",
+      "opciones": [
+        "In an office",
+        "In the countryside",
+        "Moving between places"
+      ]
+    },
+    {
+      "pregunta": "Thanks, I will update your profile with this. Whenever you want, we can move on to session 5: your situation for studying. Is there anything from this session you would like to add?",
+      "opciones": []
+    }
+  ]
+}

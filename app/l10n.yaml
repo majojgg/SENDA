@@ -1,0 +1,10 @@
+# Internacionalización de Senda (ítems 9 y 11 de la GTA S7).
+# Las clases se generan dentro del proyecto (lib/l10n/app_localizations.dart) al compilar,
+# porque pubspec.yaml tiene `generate: true`. No se usa el import antiguo package:flutter_gen.
+arb-dir: lib/l10n
+template-arb-file: app_es.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# El español va primero: es el idioma por defecto si el teléfono usa un idioma no soportado.
+preferred-supported-locales: [es]
+nullable-getter: false

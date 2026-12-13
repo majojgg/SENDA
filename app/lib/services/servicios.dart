@@ -8,20 +8,35 @@ import '../models/mensaje.dart';
 import '../models/oferta.dart';
 import '../models/perfil.dart';
 import '../models/reto.dart';
+import '../l10n/app_localizations.dart';
 import 'api_simulada.dart';
 
-/// Error de red o de servidor, con un mensaje listo para mostrar al estudiante.
+/// Qué falló al llamar a la API. El texto para el estudiante sale del ARB del idioma activo.
+enum FalloApi { sinConexion, tiempoAgotado, respuestaIlegible, servidor, noEncontrado }
+
+/// Error de red o de servidor. [mensaje] da el texto traducido para mostrar al estudiante.
 class ApiException implements Exception {
-  const ApiException(this.mensaje);
-  final String mensaje;
+  const ApiException(this.fallo, [this.codigo]);
+  final FalloApi fallo;
+
+  /// Código HTTP cuando el fallo es del servidor.
+  final int? codigo;
+
+  String mensaje(AppLocalizations t) => switch (fallo) {
+        FalloApi.sinConexion => t.errorSinConexion,
+        FalloApi.tiempoAgotado => t.errorTiempo,
+        FalloApi.respuestaIlegible => t.errorFormato,
+        FalloApi.servidor => t.errorServidor(codigo ?? 0),
+        FalloApi.noEncontrado => t.errorNoEncontrado,
+      };
 
   @override
-  String toString() => mensaje;
+  String toString() => 'ApiException($fallo, $codigo)';
 }
 
 /// El servidor respondió 404: lo pedido no existe (la pantalla muestra su estado vacío).
 class RecursoNoEncontrado extends ApiException {
-  const RecursoNoEncontrado() : super('No encontrado');
+  const RecursoNoEncontrado() : super(FalloApi.noEncontrado);
 }
 
 /// Cliente HTTP común: arma la URL, convierte fallos en [ApiException] y decodifica el JSON.
@@ -37,16 +52,22 @@ class ClienteApi {
   final http.Client _cliente;
   final String baseUrl;
 
+  /// Idioma activo de la app («es» o «en»). Lo actualiza MaterialApp.builder en main.dart
+  /// y viaja en la cabecera Accept-Language para que la API responda en ese idioma.
+  static String idioma = 'es';
+
+  Map<String, String> get _cabeceras => {'accept-language': idioma};
+
   Uri _uri(String ruta, [Map<String, String>? consulta]) =>
       Uri.parse(baseUrl).replace(path: ruta, queryParameters: consulta);
 
   Future<Map<String, dynamic>> get(String ruta, {Map<String, String>? consulta}) =>
-      _ejecutar(() => _cliente.get(_uri(ruta, consulta)));
+      _ejecutar(() => _cliente.get(_uri(ruta, consulta), headers: _cabeceras));
 
   Future<Map<String, dynamic>> post(String ruta, Map<String, dynamic> cuerpo) =>
       _ejecutar(() => _cliente.post(
             _uri(ruta),
-            headers: {'content-type': 'application/json; charset=utf-8'},
+            headers: {..._cabeceras, 'content-type': 'application/json; charset=utf-8'},
             body: jsonEncode(cuerpo),
           ));
 
@@ -55,15 +76,15 @@ class ClienteApi {
       final respuesta = await llamada().timeout(const Duration(seconds: 15));
       if (respuesta.statusCode == 404) throw const RecursoNoEncontrado();
       if (respuesta.statusCode != 200) {
-        throw ApiException('El servidor respondió con el código ${respuesta.statusCode}.');
+        throw ApiException(FalloApi.servidor, respuesta.statusCode);
       }
       return jsonDecode(utf8.decode(respuesta.bodyBytes)) as Map<String, dynamic>;
     } on http.ClientException {
-      throw const ApiException('Sin conexión');
+      throw const ApiException(FalloApi.sinConexion);
     } on TimeoutException {
-      throw const ApiException('La conexión tardó demasiado');
+      throw const ApiException(FalloApi.tiempoAgotado);
     } on FormatException {
-      throw const ApiException('La respuesta del servidor no se entendió');
+      throw const ApiException(FalloApi.respuestaIlegible);
     }
   }
 }
@@ -108,8 +129,12 @@ class OfertasService {
   OfertasService([ClienteApi? api]) : _api = api ?? ClienteApi();
   final ClienteApi _api;
 
+  /// Carreras del filtro, en el idioma de la última respuesta (vienen de la API, no del widget).
+  List<String> carrerasFiltro = const [];
+
   Future<List<Oferta>> listar(FiltroOfertas filtro) async {
     final json = await _api.get('/ofertas', consulta: filtro.toQuery());
+    carrerasFiltro = (json['carreras_filtro'] as List<dynamic>? ?? const []).cast<String>();
     return (json['ofertas'] as List<dynamic>)
         .map((e) => Oferta.fromJson(e as Map<String, dynamic>))
         .toList();

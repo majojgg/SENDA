@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/idioma.dart';
 import '../../core/riasec.dart';
 import '../../core/tema.dart';
 import '../../core/widgets.dart';
@@ -56,7 +57,7 @@ class _MisCarrerasScreenState extends State<MisCarrerasScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _mensajeError = e.mensaje;
+        _mensajeError = e.mensaje(context.t);
         _estado = _Estado.error;
       });
     }
@@ -72,12 +73,12 @@ class _MisCarrerasScreenState extends State<MisCarrerasScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
-                titulo: 'Carreras que van contigo',
-                subtitulo: 'Pantalla 1 de María · Mis carreras',
+                titulo: context.t.misCarrerasEncabezado,
+                subtitulo: context.t.misCarrerasSubtitulo,
                 arriba: Align(
                   alignment: Alignment.centerLeft,
                   child: Etiqueta(
-                    'Preliminar',
+                    context.t.preliminar,
                     fondo: context.acentos.fondo(Acento.amarillo),
                     color: context.acentos.texto(Acento.amarillo),
                   ),
@@ -96,29 +97,29 @@ class _MisCarrerasScreenState extends State<MisCarrerasScreen> {
   Widget _cuerpo() {
     switch (_estado) {
       case _Estado.cargando:
-        return const Center(
+        return Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircularProgressIndicator(),
-              SizedBox(height: 16),
-              Text('Brote está buscando tus carreras…'),
+              const CircularProgressIndicator(),
+              const SizedBox(height: 16),
+              Text(context.t.misCarrerasCargando),
             ],
           ),
         );
       case _Estado.error:
         return EstadoMensaje(
           icono: Icons.wifi_off_rounded,
-          titulo: 'No pude cargar tus carreras',
-          detalle: '$_mensajeError. Revisa tu internet y vuelve a intentarlo.',
-          etiquetaBoton: 'Reintentar',
+          titulo: context.t.misCarrerasError,
+          detalle: context.t.revisaInternet(_mensajeError),
+          etiquetaBoton: context.t.reintentar,
           onBoton: _cargar,
         );
       case _Estado.vacio:
-        return const EstadoMensaje(
+        return EstadoMensaje(
           mostrarBrote: true,
-          titulo: 'Completa tu primera sesión',
-          detalle: 'Cuando termines una sesión con Brote, aquí verás tu perfil y tus primeras carreras.',
+          titulo: context.t.misCarrerasVacioTitulo,
+          detalle: context.t.misCarrerasVacioDetalle,
         );
       case _Estado.datos:
         return RefreshIndicator(
@@ -142,7 +143,7 @@ class _Datos extends StatelessWidget {
       children: [
         _TarjetaRadar(perfil: perfil, dominante: dominante),
         const SizedBox(height: 16),
-        Text('Tu top 3', style: SendaTexto.titulo(size: 20)),
+        Text(context.t.tuTop3, style: SendaTexto.titulo(size: 20)),
         const SizedBox(height: 10),
         for (var i = 0; i < perfil.top3.length; i++) ...[
           _TarjetaCarrera(posicion: i + 1, carrera: perfil.top3[i]),
@@ -151,8 +152,7 @@ class _Datos extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
-            'Senda orienta, no decide: la elección final es tuya. '
-            'Los datos de esta pantalla son un ejemplo del prototipo.',
+            context.t.misCarrerasAviso,
             textAlign: TextAlign.center,
             style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
           ),
@@ -179,16 +179,16 @@ class _TarjetaRadar extends StatelessWidget {
               Expanded(
                 child: Text.rich(
                   TextSpan(
-                    text: 'Eres más ',
+                    text: context.t.eresMas,
                     children: [
-                      TextSpan(text: dominante.adjetivo, style: TextStyle(color: context.acentos.texto(dominante.acento))),
+                      TextSpan(text: dominante.adjetivo(context.t), style: TextStyle(color: context.acentos.texto(dominante.acento))),
                     ],
                   ),
                   style: SendaTexto.titulo(size: 24),
                 ),
               ),
               Etiqueta(
-                '${perfil.sesionesCompletadas} de ${perfil.totalSesiones} sesiones',
+                context.t.sesionesDeTotal(perfil.sesionesCompletadas, perfil.totalSesiones),
                 fondo: context.acentos.fondo(Acento.amarillo),
                 color: context.acentos.texto(Acento.amarillo),
               ),
@@ -196,7 +196,7 @@ class _TarjetaRadar extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Tu perfil RIASEC se completa con cada sesión.',
+            context.t.perfilSeCompleta,
             style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
           ),
           SizedBox(
@@ -246,7 +246,7 @@ class _Radar extends StatelessWidget {
             text: '',
             children: [
               TextSpan(
-                text: tipo.nombre,
+                text: tipo.nombre(context.t),
                 style: SendaTexto.titulo(size: 12, color: context.acentos.texto(tipo.acento)),
               ),
             ],
@@ -309,7 +309,7 @@ class _TarjetaCarrera extends StatelessWidget {
                   children: [
                     Text(carrera.nombre, style: SendaTexto.titulo(size: 18)),
                     Text(
-                      '${carrera.semestres} semestres',
+                      context.t.semestres(carrera.semestres),
                       style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
                     ),
                   ],

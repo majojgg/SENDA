@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/idioma.dart';
 import '../core/tema.dart';
 import '../core/widgets.dart';
 import 'integrantes.dart';
@@ -50,10 +51,10 @@ class _InicioDemoScreenState extends State<InicioDemoScreen> {
           selectedIndex: _indice,
           onDestinationSelected: elegir,
           destinations: [
-            const NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Inicio',
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home_rounded),
+              label: context.t.navInicio,
             ),
             for (final integrante in integrantes)
               NavigationDestination(
@@ -74,10 +75,10 @@ class _InicioDemoScreenState extends State<InicioDemoScreen> {
               labelType: NavigationRailLabelType.all,
               leading: const Padding(padding: EdgeInsets.only(top: 8), child: BroteAvatar(tamano: 40)),
               destinations: [
-                const NavigationRailDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home_rounded),
-                  label: Text('Inicio'),
+                NavigationRailDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home_rounded),
+                  label: Text(context.t.navInicio),
                 ),
                 for (final integrante in integrantes)
                   NavigationRailDestination(
@@ -113,19 +114,19 @@ class _Portada extends StatelessWidget {
               const Center(child: BroteAvatar(tamano: 150)),
               const SizedBox(height: 16),
               Text(
-                'SENDA',
+                context.t.marca,
                 textAlign: TextAlign.center,
                 style: SendaTexto.titulo(size: 44, color: context.colores.primary),
               ),
               const SizedBox(height: 6),
               Text(
-                'Encuentra tu camino. Brote te acompaña en cada paso.',
+                context.t.portadaLema,
                 textAlign: TextAlign.center,
                 style: SendaTexto.cuerpo(size: 16, peso: 700),
               ),
               const SizedBox(height: 4),
               Text(
-                'Proyecto integrador · Fase I · dos pantallas por integrante',
+                context.t.portadaSubtitulo,
                 textAlign: TextAlign.center,
                 style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
               ),
@@ -136,8 +137,7 @@ class _Portada extends StatelessWidget {
               ],
               const SizedBox(height: 6),
               Text(
-                'Datos de ejemplo servidos por una API simulada. '
-                'Usa el ícono del frasco en cada pantalla para ver los estados de carga, error y vacío.',
+                context.t.portadaNota,
                 textAlign: TextAlign.center,
                 style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
               ),
@@ -180,9 +180,9 @@ class _Entrada extends StatelessWidget {
                     integrante.nombre,
                     style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(integrante.acento)),
                   ),
-                  Text('${integrante.nombre.split(' ').first}: mis 2 pantallas', style: SendaTexto.titulo(size: 18)),
+                  Text(context.t.misDosPantallas(integrante.nombre.split(' ').first), style: SendaTexto.titulo(size: 18)),
                   Text(
-                    integrante.pantallas.map((p) => p.titulo).join(' · '),
+                    integrante.pantallas.map((p) => p.titulo(context.t)).join(' · '),
                     style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
                   ),
                 ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/idioma.dart';
 import '../tema/tema_app.dart';
 import '../models/oferta.dart';
 import 'aurora/mini_retos_screen.dart';
@@ -8,6 +9,9 @@ import 'maria/ficha_carrera_screen.dart';
 import 'maria/mis_carreras_screen.dart';
 import 'steven/detalle_oferta_screen.dart';
 import 'steven/donde_estudiar_screen.dart';
+
+/// Texto que depende del idioma: se pide al ARB con el contexto.
+typedef TextoIdioma = String Function(AppLocalizations t);
 
 /// Una pantalla de la demo de la Fase I.
 class PantallaDemo {
@@ -18,8 +22,8 @@ class PantallaDemo {
     required this.construir,
   });
 
-  final String titulo;
-  final String detalle;
+  final TextoIdioma titulo;
+  final TextoIdioma detalle;
   final IconData icono;
   final WidgetBuilder construir;
 }
@@ -36,8 +40,9 @@ class Integrante {
 
   /// Se usa en `--dart-define=PANTALLA=<clave>`.
   final String clave;
+  /// Nombre propio: no se traduce.
   final String nombre;
-  final String rol;
+  final TextoIdioma rol;
   /// Color del integrante en el tema (par fondo/texto de [SendaAcentos]).
   final Acento acento;
   final List<PantallaDemo> pantallas;
@@ -48,18 +53,18 @@ final integrantes = <Integrante>[
   Integrante(
     clave: 'maria',
     nombre: 'María Guanca',
-    rol: 'Líder de la app',
+    rol: (t) => t.rolMaria,
     acento: Acento.celeste,
     pantallas: [
       PantallaDemo(
-        titulo: 'Mis carreras',
-        detalle: 'Radar RIASEC y top 3 con afinidad',
+        titulo: (t) => t.misCarrerasTitulo,
+        detalle: (t) => t.misCarrerasDetalle,
         icono: Icons.school_outlined,
         construir: (_) => const MisCarrerasScreen(),
       ),
       PantallaDemo(
-        titulo: 'Ficha de carrera',
-        detalle: 'Por qué para ti, qué se estudia y dónde',
+        titulo: (t) => t.fichaTitulo,
+        detalle: (t) => t.fichaDetalle,
         icono: Icons.menu_book_outlined,
         construir: (_) => const FichaCarreraScreen(),
       ),
@@ -68,18 +73,18 @@ final integrantes = <Integrante>[
   Integrante(
     clave: 'aurora',
     nombre: 'Aurora Zhuma',
-    rol: 'Líder de IA y datos',
+    rol: (t) => t.rolAurora,
     acento: Acento.lila,
     pantallas: [
       PantallaDemo(
-        titulo: 'Sesión con el tutor',
-        detalle: 'Chat con Brote',
+        titulo: (t) => t.sesionTutorTitulo,
+        detalle: (t) => t.sesionTutorDetalle,
         icono: Icons.chat_bubble_outline_rounded,
         construir: (_) => const SesionTutorScreen(),
       ),
       PantallaDemo(
-        titulo: 'Mini retos',
-        detalle: 'Situaciones de un día de trabajo',
+        titulo: (t) => t.miniRetosTitulo,
+        detalle: (t) => t.miniRetosDetalle,
         icono: Icons.bolt_rounded,
         construir: (_) => const MiniRetosScreen(),
       ),
@@ -88,18 +93,18 @@ final integrantes = <Integrante>[
   Integrante(
     clave: 'steven',
     nombre: 'Steven Chininin',
-    rol: 'Líder de backend y seguridad',
+    rol: (t) => t.rolSteven,
     acento: Acento.durazno,
     pantallas: [
       PantallaDemo(
-        titulo: '¿Dónde estudiar?',
-        detalle: 'Instituciones con filtros, costo y distancia',
+        titulo: (t) => t.dondeEstudiarTitulo,
+        detalle: (t) => t.dondeEstudiarDetalle,
         icono: Icons.place_outlined,
         construir: (_) => const DondeEstudiarScreen(),
       ),
       PantallaDemo(
-        titulo: 'Detalle de institución',
-        detalle: 'Costo total y viaje en bus',
+        titulo: (t) => t.detalleTitulo,
+        detalle: (t) => t.detalleDetalle,
         icono: Icons.directions_bus_outlined,
         construir: (_) => const DetalleOfertaScreen(oferta: ofertaEjemplo),
       ),

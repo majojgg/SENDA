@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/formato.dart';
+import '../../core/idioma.dart';
 import '../../core/tema.dart';
 import '../../core/widgets.dart';
 import '../../models/oferta.dart';
@@ -58,7 +60,7 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _mensajeError = e.mensaje;
+        _mensajeError = e.mensaje(context.t);
         _estado = _Estado.error;
       });
     }
@@ -86,8 +88,8 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
         SnackBar(
           content: Text(
             actualizada.guardada
-                ? '${actualizada.institucion} quedó en tus opciones'
-                : '${actualizada.institucion} salió de tus opciones',
+                ? context.t.quedoEnOpciones(actualizada.institucion)
+                : context.t.salioDeOpciones(actualizada.institucion),
           ),
         ),
       );
@@ -107,8 +109,8 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
-                titulo: '¿Dónde estudiar?',
-                subtitulo: 'Pantalla 1 de Steven · desde Catacocha',
+                titulo: context.t.dondeEstudiarTitulo,
+                subtitulo: context.t.dondeEstudiarSubtitulo,
                 accion: MenuModoDemo(api: _api, alCambiar: _cargar),
               ),
             ),
@@ -119,7 +121,11 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
               // de filtros (340) y las tarjetas lado a lado; por debajo, los filtros van arriba.
               child: LayoutBuilder(
                 builder: (context, medidas) {
-                  final panel = PanelFiltros(filtro: _filtro, alCambiar: _cambiarFiltro);
+                  final panel = PanelFiltros(
+                    filtro: _filtro,
+                    carreras: _servicio.carrerasFiltro,
+                    alCambiar: _cambiarFiltro,
+                  );
                   final resultados = <Widget>[
                     ...switch (_estado) {
                       _Estado.cargando => [
@@ -130,8 +136,8 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
                         EstadoMensaje(
                           icono: Icons.wifi_off_rounded,
                           titulo: _mensajeError,
-                          detalle: 'No pudimos traer las ofertas. Revisa tu internet y vuelve a intentarlo.',
-                          etiquetaBoton: 'Reintentar',
+                          detalle: context.t.errorOfertas,
+                          etiquetaBoton: context.t.reintentar,
                           onBoton: _cargar,
                         ),
                       ],
@@ -139,9 +145,9 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
                         EstadoMensaje(
                           icono: Icons.search_off_rounded,
                           colorIcono: context.colores.primary,
-                          titulo: 'No hay ofertas con ese presupuesto',
-                          detalle: 'Sube el presupuesto o quita algún filtro para ver más opciones.',
-                          etiquetaBoton: 'Quitar filtros',
+                          titulo: context.t.sinOfertasTitulo,
+                          detalle: context.t.sinOfertasDetalle,
+                          etiquetaBoton: context.t.quitarFiltros,
                           onBoton: () => _cambiarFiltro(const FiltroOfertas()),
                         ),
                       ],
@@ -149,7 +155,7 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10, left: 4),
                           child: Text(
-                            '${_ofertas.length} ${_ofertas.length == 1 ? 'opción' : 'opciones'}',
+                            context.t.nOpciones(_ofertas.length),
                             style: SendaTexto.titulo(size: 18),
                           ),
                         ),
@@ -161,8 +167,7 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           child: Text(
-                            'Solo colegiatura: no incluye transporte, vivienda ni materiales. '
-                            'Datos consultados en nov-2026; confírmalos en cada institución.',
+                            context.t.avisoColegiatura(mesConsulta(_ofertas.first.fechaConsulta, context.idioma)),
                             textAlign: TextAlign.center,
                             style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
                           ),

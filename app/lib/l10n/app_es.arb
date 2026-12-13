@@ -1,0 +1,320 @@
+{
+  "@@locale": "es",
+  "appTitulo": "Senda",
+  "marca": "SENDA",
+  "volver": "Volver",
+  "reintentar": "Reintentar",
+  "consultar": "Consultar",
+  "semestres": "{count, plural, =1{1 semestre} other{{count} semestres}}",
+  "@semestres": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semestresRotulo": "{count, plural, =1{semestre} other{semestres}}",
+  "@semestresRotulo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revisaInternet": "{error}. Revisa tu internet y vuelve a intentarlo.",
+  "@revisaInternet": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noPuedoConectarme": "Ahora no puedo conectarme",
+  "modoDemoTooltip": "Modo de demostración",
+  "modoDemoTitulo": "Modo de demostración de la API",
+  "modoNormal": "Con datos",
+  "modoLento": "Carga lenta (4 s)",
+  "modoError": "Error de conexión",
+  "modoVacio": "Sin datos (vacío)",
+  "errorSinConexion": "Sin conexión",
+  "errorTiempo": "La conexión tardó demasiado",
+  "errorFormato": "La respuesta del servidor no se entendió",
+  "errorServidor": "El servidor respondió con el código {codigo}",
+  "@errorServidor": {
+    "placeholders": {
+      "codigo": {
+        "type": "int"
+      }
+    }
+  },
+  "errorNoEncontrado": "No encontrado",
+  "navInicio": "Inicio",
+  "portadaLema": "Encuentra tu camino. Brote te acompaña en cada paso.",
+  "portadaSubtitulo": "Proyecto integrador · Fase I · dos pantallas por integrante",
+  "portadaNota": "Datos de ejemplo servidos por una API simulada. Usa el ícono del frasco en cada pantalla para ver los estados de carga, error y vacío.",
+  "misDosPantallas": "{nombre}: mis 2 pantallas",
+  "@misDosPantallas": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "menuTitulo": "{nombre} · mis 2 pantallas",
+  "@menuTitulo": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "pantallaNDe2": "PANTALLA {numero} DE 2",
+  "@pantallaNDe2": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "menuNota": "En cada pantalla, el ícono del frasco cambia el modo de la API: con datos, carga lenta, error de conexión y sin datos. Así grabas los cuatro estados.",
+  "rolMaria": "Líder de la app",
+  "rolAurora": "Líder de IA y datos",
+  "rolSteven": "Líder de backend y seguridad",
+  "misCarrerasTitulo": "Mis carreras",
+  "misCarrerasDetalle": "Radar RIASEC y top 3 con afinidad",
+  "fichaTitulo": "Ficha de carrera",
+  "fichaDetalle": "Por qué para ti, qué se estudia y dónde",
+  "sesionTutorTitulo": "Sesión con el tutor",
+  "sesionTutorDetalle": "Chat con Brote",
+  "miniRetosTitulo": "Mini retos",
+  "miniRetosDetalle": "Situaciones de un día de trabajo",
+  "dondeEstudiarTitulo": "¿Dónde estudiar?",
+  "dondeEstudiarDetalle": "Instituciones con filtros, costo y distancia",
+  "detalleTitulo": "Detalle de institución",
+  "detalleDetalle": "Costo total y viaje en bus",
+  "riasecR": "Realista",
+  "riasecI": "Investigador",
+  "riasecA": "Artístico",
+  "riasecS": "Social",
+  "riasecE": "Emprendedor",
+  "riasecC": "Convencional",
+  "adjetivoR": "realista",
+  "adjetivoI": "investigador",
+  "adjetivoA": "artístico",
+  "adjetivoS": "social",
+  "adjetivoE": "emprendedor",
+  "adjetivoC": "convencional",
+  "misCarrerasEncabezado": "Carreras que van contigo",
+  "misCarrerasSubtitulo": "Pantalla 1 de María · Mis carreras",
+  "preliminar": "Preliminar",
+  "misCarrerasCargando": "Brote está buscando tus carreras…",
+  "misCarrerasError": "No pude cargar tus carreras",
+  "misCarrerasVacioTitulo": "Completa tu primera sesión",
+  "misCarrerasVacioDetalle": "Cuando termines una sesión con Brote, aquí verás tu perfil y tus primeras carreras.",
+  "tuTop3": "Tu top 3",
+  "misCarrerasAviso": "Senda orienta, no decide: la elección final es tuya. Los datos de esta pantalla son un ejemplo del prototipo.",
+  "eresMas": "Eres más ",
+  "sesionesDeTotal": "{completadas} de {total} sesiones",
+  "@sesionesDeTotal": {
+    "placeholders": {
+      "completadas": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "perfilSeCompleta": "Tu perfil RIASEC se completa con cada sesión.",
+  "fichaSubtitulo": "Pantalla 2 de María · Ficha de carrera",
+  "fichaCargando": "Brote está abriendo la ficha…",
+  "fichaError": "No pude abrir la ficha",
+  "fichaVacioTitulo": "Esta ficha todavía no está disponible",
+  "fichaVacioDetalle": "Estamos preparando la información de esta carrera. Mientras tanto, mira las otras del top 3.",
+  "fichaEtiqueta": "FICHA DE CARRERA",
+  "afinidad": "afinidad",
+  "perfilIdeal": "perfil ideal",
+  "porDefinir": "Por definir",
+  "broteDicePorQue": "Brote dice: por qué para ti",
+  "queSeEstudia": "Qué se estudia",
+  "dondeSeEstudiaLoja": "Dónde se estudia en Loja",
+  "fichaAviso": "Senda orienta, no decide. Datos de ejemplo del prototipo; confirma la oferta en cada institución.",
+  "sesionTutorEncabezado": "Sesión con Brote",
+  "sesionTutorSubtitulo": "Pantalla 1 de Aurora · Sesión con el tutor",
+  "sesionNDeTotal": "SESIÓN {sesion} DE {total}",
+  "@sesionNDeTotal": {
+    "placeholders": {
+      "sesion": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "avisoIA": "Brote es una IA. A la IA solo llega texto anónimo.",
+  "estoyListo": "¡Estoy listo!",
+  "escribeRespuesta": "Escribe tu respuesta…",
+  "enviar": "Enviar",
+  "broteEscribiendo": "Brote está escribiendo…",
+  "chatError": "Ahora no puedo conectarme ({error}). Tu mensaje no se perdió.",
+  "@chatError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "miniRetosSubtitulo": "Pantalla 2 de Aurora · Mini retos de profesiones",
+  "retosCargando": "Brote está preparando tus retos…",
+  "retosEnviando": "Brote está sumando tus respuestas…",
+  "retosErrorEnviar": "{error}. Tus respuestas no se perdieron; reintenta para enviarlas.",
+  "@retosErrorEnviar": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "retosVacioTitulo": "Hoy no hay retos nuevos",
+  "retosVacioDetalle": "Vuelve mañana: Brote te prepara situaciones nuevas cada día.",
+  "retoNDeTotal": "RETO {numero} DE {total}",
+  "@retoNDeTotal": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hoyElegisteMas": "Hoy elegiste más como ",
+  "repetirRetos": "Repetir los retos",
+  "dondeEstudiarSubtitulo": "Pantalla 1 de Steven · desde Catacocha",
+  "quedoEnOpciones": "{institucion} quedó en tus opciones",
+  "@quedoEnOpciones": {
+    "placeholders": {
+      "institucion": {
+        "type": "String"
+      }
+    }
+  },
+  "salioDeOpciones": "{institucion} salió de tus opciones",
+  "@salioDeOpciones": {
+    "placeholders": {
+      "institucion": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOfertas": "No pudimos traer las ofertas. Revisa tu internet y vuelve a intentarlo.",
+  "sinOfertasTitulo": "No hay ofertas con ese presupuesto",
+  "sinOfertasDetalle": "Sube el presupuesto o quita algún filtro para ver más opciones.",
+  "quitarFiltros": "Quitar filtros",
+  "nOpciones": "{count, plural, =1{1 opción} other{{count} opciones}}",
+  "@nOpciones": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "avisoColegiatura": "Solo colegiatura: no incluye transporte, vivienda ni materiales. Datos consultados en {fecha}; confírmalos en cada institución.",
+  "@avisoColegiatura": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "detalleSubtitulo": "Pantalla 2 de Steven · costo total y bus",
+  "noSePudoGuardar": "No se pudo guardar: {error}",
+  "@noSePudoGuardar": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errorDetalle": "No pudimos traer el detalle. Revisa tu internet y vuelve a intentarlo.",
+  "ofertaNoDisponibleTitulo": "Esta oferta ya no está disponible",
+  "ofertaNoDisponibleDetalle": "Puede que la institución la haya retirado. Vuelve a la lista y elige otra opción.",
+  "guardando": "Guardando…",
+  "enMisOpcionesQuitar": "En mis opciones · quitar",
+  "guardarEnOpciones": "Guardar en mis opciones",
+  "enMisOpciones": "En mis opciones",
+  "busPorTrayecto": "USD {min} a {max} por trayecto",
+  "@busPorTrayecto": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "sinViaje": "Sin viaje",
+  "sinViajeMinuscula": "sin viaje",
+  "distanciaConsultar": "distancia: consultar",
+  "enBus": "{duracion} en bus",
+  "@enBus": {
+    "placeholders": {
+      "duracion": {
+        "type": "String"
+      }
+    }
+  },
+  "modalidadConsultar": "Modalidad: consultar",
+  "semestresConsultar": "Semestres: consultar",
+  "descuentoPaltas": "{porcentaje} % desc. Paltas",
+  "@descuentoPaltas": {
+    "placeholders": {
+      "porcentaje": {
+        "type": "int"
+      }
+    }
+  },
+  "cuantoCuesta": "Cuánto cuesta",
+  "porSemestre": "Por semestre",
+  "carreraCompleta": "Carrera completa (estimado)",
+  "soloColegiatura": "Solo colegiatura (costo × semestres): no incluye transporte, vivienda ni materiales.",
+  "comoLlegar": "Cómo llegar desde Catacocha",
+  "ciudad": "Ciudad",
+  "distancia": "Distancia",
+  "enCatacocha": "En Catacocha",
+  "tiempoBus": "Tiempo en bus",
+  "costoBus": "Costo del bus",
+  "fuenteConsultado": "Fuente: {fuente} · consultado en {fecha}. Confirma costos y cupos en la institución.",
+  "@fuenteConsultado": {
+    "placeholders": {
+      "fuente": {
+        "type": "String"
+      },
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "tipoPublica": "Pública",
+  "tipoParticular": "Particular",
+  "tipoInstituto": "Instituto",
+  "modalidadPresencial": "Presencial",
+  "modalidadEnLinea": "En línea",
+  "modalidadMixta": "Presencial y en línea",
+  "carrera": "Carrera",
+  "todasCarreras": "Todas las carreras",
+  "tipoInstitucion": "Tipo de institución",
+  "modalidad": "Modalidad",
+  "presupuestoSemestre": "Presupuesto por semestre",
+  "sinLimite": "Sin límite",
+  "hastaMonto": "Hasta {monto}",
+  "@hastaMonto": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  }
+}

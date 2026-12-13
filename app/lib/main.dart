@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'core/idioma.dart';
+import 'services/servicios.dart';
 import 'tema/tema_app.dart';
 import 'screens/inicio_demo_screen.dart';
 import 'screens/integrantes.dart';
@@ -31,11 +33,20 @@ class SendaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Senda',
+      onGenerateTitle: (context) => context.t.appTitulo,
       debugShowCheckedModeBanner: false,
       theme: temaClaro,
       darkTheme: temaOscuro,
       themeMode: ThemeMode.system,
+      // Delegados de la app, de Material, de Cupertino y de Widgets (vienen en la lista generada).
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // [es, en]: el español va primero y es el idioma por defecto (l10n.yaml).
+      supportedLocales: AppLocalizations.supportedLocales,
+      // El idioma activo también viaja a la API (cabecera Accept-Language).
+      builder: (context, child) {
+        ClienteApi.idioma = context.idioma;
+        return child!;
+      },
       home: Builder(builder: _inicio),
     );
   }

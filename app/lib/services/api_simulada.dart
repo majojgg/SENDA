@@ -6,15 +6,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 /// Modos de la API simulada, para mostrar los estados de cada pantalla.
-enum ModoApi {
-  normal('Con datos'),
-  lento('Carga lenta (4 s)'),
-  error('Error de conexión'),
-  vacio('Sin datos (vacío)');
-
-  const ModoApi(this.etiqueta);
-  final String etiqueta;
-}
+/// Su texto en el menú sale del ARB (modoNormal, modoLento, modoError, modoVacio).
+enum ModoApi { normal, lento, error, vacio }
 
 /// API simulada de Senda para la Fase I.
 ///
@@ -57,6 +50,8 @@ class ApiSimulada {
       throw http.ClientException('Sin conexión', peticion.url);
     }
 
+    // Idioma pedido por la app (Accept-Language). Con «en» se leen los JSON de assets/api/en/.
+    _idioma = (peticion.headers['accept-language'] ?? 'es').startsWith('en') ? 'en' : 'es';
     final ruta = peticion.url.path;
     if (peticion.method == 'GET' && ruta.startsWith('/perfil/')) {
       return _perfil(ruta.substring('/perfil/'.length), actual);
@@ -86,13 +81,17 @@ class ApiSimulada {
       return _retos(actual);
     }
     if (peticion.method == 'POST' && ruta == '/retos/resultado') {
-      return _resultadoRetos(peticion.body);
+      return _resultadoRetos(peticion.body, (await _leer('retos.json'))['mensaje_resultado'] as String);
     }
     return _json({'error': 'Ruta no encontrada'}, 404);
   }
 
-  Future<Map<String, dynamic>> _leer(String archivo) async =>
-      jsonDecode(await _bundle.loadString('assets/api/$archivo')) as Map<String, dynamic>;
+  String _idioma = 'es';
+
+  Future<Map<String, dynamic>> _leer(String archivo) async {
+    final ruta = _idioma == 'en' ? 'assets/api/en/$archivo' : 'assets/api/$archivo';
+    return jsonDecode(await _bundle.loadString(ruta)) as Map<String, dynamic>;
+  }
 
   Future<http.Response> _perfil(String codigo, ModoApi actual) async {
     if (actual == ModoApi.vacio) {
@@ -133,9 +132,11 @@ class ApiSimulada {
   }
 
   Future<http.Response> _ofertas(Map<String, String> consulta, ModoApi actual) async {
-    if (actual == ModoApi.vacio) return _json({'total': 0, 'ofertas': <dynamic>[]});
-
     final datos = await _leer('ofertas.json');
+    // Lista de carreras para el filtro, en el idioma pedido (antes estaba escrita en el widget).
+    final carrerasFiltro = datos['carreras_filtro'] as List<dynamic>;
+    if (actual == ModoApi.vacio) return _json({'total': 0, 'ofertas': <dynamic>[], 'carreras_filtro': carrerasFiltro});
+
     var ofertas = (datos['ofertas'] as List<dynamic>).cast<Map<String, dynamic>>();
 
     final carrera = consulta['carrera'];
@@ -164,7 +165,7 @@ class ApiSimulada {
       o['guardada'] = _guardadas.contains(o['id_oferta']);
     }
 
-    return _json({'total': ofertas.length, 'ofertas': ofertas});
+    return _json({'total': ofertas.length, 'ofertas': ofertas, 'carreras_filtro': carrerasFiltro});
   }
 
   Future<http.Response> _oferta(String id, ModoApi actual) async {
@@ -190,7 +191,7 @@ class ApiSimulada {
   }
 
   /// Suma las letras elegidas y devuelve el tipo que más se repitió.
-  http.Response _resultadoRetos(String cuerpo) {
+  http.Response _resultadoRetos(String cuerpo, String mensaje) {
     const orden = ['R', 'I', 'A', 'S', 'E', 'C'];
     final letras = ((jsonDecode(cuerpo) as Map<String, dynamic>)['respuestas'] as List<dynamic>).cast<String>();
     final conteo = {for (final l in orden) l: letras.where((x) => x == l).length};
@@ -198,8 +199,7 @@ class ApiSimulada {
     return _json({
       'conteo': conteo,
       'dominante': dominante,
-      'mensaje': 'Tus elecciones de hoy se inclinan hacia un tipo. Es una pista para conversar con Brote, '
-          'no una decisión: tu perfil se arma con las cinco sesiones.',
+      'mensaje': mensaje,
     });
   }
 

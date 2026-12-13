@@ -271,5 +271,18 @@
       "bus_costo_usd_min": 8,
       "bus_costo_usd_max": 21
     }
+  ],
+  "carreras_filtro": [
+    "Psicología Clínica",
+    "Marketing",
+    "Ingeniería en Sistemas de Información",
+    "Derecho",
+    "Contabilidad",
+    "Agroecología",
+    "Mecánica Automotriz",
+    "Procesamiento de Alimentos",
+    "Educación Básica",
+    "Promoción Social Comunitaria",
+    "Gestión Cultural"
   ]
 }

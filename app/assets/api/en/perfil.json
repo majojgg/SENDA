@@ -1,0 +1,38 @@
+{
+  "codigo": "EST-0231",
+  "sesiones_completadas": 3,
+  "total_sesiones": 5,
+  "preliminar": true,
+  "perfil_dominante": "I",
+  "puntajes": {
+    "R": 24,
+    "I": 59,
+    "A": 49,
+    "S": 53,
+    "E": 30,
+    "C": 19
+  },
+  "top3": [
+    {
+      "id_carrera": "arquitectura",
+      "nombre": "Architecture",
+      "semestres": 10,
+      "afinidad": 89,
+      "explicacion": "You combine the artistic and the investigative: you like to create things that look good and work. You mentioned your scale models and your idea of a greener Loja."
+    },
+    {
+      "id_carrera": "psicologia",
+      "nombre": "Psychology",
+      "semestres": 9,
+      "afinidad": 81,
+      "explicacion": "Your social side is one of the highest in your profile, and in session 3 you said your friends come to you for advice."
+    },
+    {
+      "id_carrera": "ing_ambiental",
+      "nombre": "Environmental Engineering",
+      "semestres": 10,
+      "afinidad": 76,
+      "explicacion": "It joins your investigative curiosity with something you care about: the environment. You picture yourself working outdoors and seeing the impact of what you do."
+    }
+  ]
+}

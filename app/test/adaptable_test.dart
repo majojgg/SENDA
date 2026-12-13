@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:senda/core/idioma.dart';
 import 'package:senda/screens/aurora/mini_retos_screen.dart';
 import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
 import 'package:senda/screens/inicio_demo_screen.dart';
@@ -49,7 +50,8 @@ void main() {
     for (final MapEntry(key: orientacion, value: tamano) in tamanos.entries) {
       for (final oscuro in [false, true]) {
         for (final escala in [1.0, 2.0]) {
-          testWidgets('$nombre · $orientacion · ${oscuro ? 'oscuro' : 'claro'} · letra ${escala * 100} %', (tester) async {
+          for (final idioma in const [Locale('es'), Locale('en')]) {
+          testWidgets('$nombre · $orientacion · ${oscuro ? 'oscuro' : 'claro'} · letra ${escala * 100} % · ${idioma.languageCode}', (tester) async {
             tester.view.physicalSize = tamano;
             tester.view.devicePixelRatio = 1;
             tester.platformDispatcher.textScaleFactorTestValue = escala;
@@ -60,11 +62,19 @@ void main() {
               theme: temaClaro,
               darkTheme: temaOscuro,
               themeMode: oscuro ? ThemeMode.dark : ThemeMode.light,
+              locale: idioma,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              builder: (context, child) {
+                ClienteApi.idioma = context.idioma;
+                return child!;
+              },
               home: crear(api),
             ));
             await tester.pumpAndSettle();
             expect(tester.takeException(), isNull);
           });
+          }
         }
       }
     }

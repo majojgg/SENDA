@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/idioma.dart';
 import '../../core/tema.dart';
 import '../../core/widgets.dart';
 import '../../models/mensaje.dart';
@@ -70,7 +71,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _errorMensaje = e.mensaje;
+        _errorMensaje = e.mensaje(context.t);
         _cargandoHistorial = false;
       });
     }
@@ -102,7 +103,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _errorMensaje = e.mensaje;
+        _errorMensaje = e.mensaje(context.t);
         _textoPendiente = limpio;
         _tutorEscribiendo = false;
       });
@@ -135,7 +136,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
 
   List<String> get _opcionesActuales {
     if (_tutorEscribiendo || _hayError || _cargandoHistorial) return const [];
-    if (_vacio) return const ['¡Estoy listo!'];
+    if (_vacio) return [context.t.estoyListo];
     final ultimo = _mensajes.isEmpty ? null : _mensajes.last;
     return ultimo != null && ultimo.rol == RolChat.tutor ? ultimo.opciones : const [];
   }
@@ -160,8 +161,8 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
                 child: EncabezadoPantalla(
-                  titulo: 'Sesión con Brote',
-                  subtitulo: 'Pantalla 1 de Aurora · Sesión con el tutor',
+                  titulo: context.t.sesionTutorEncabezado,
+                  subtitulo: context.t.sesionTutorSubtitulo,
                   accion: MenuModoDemo(api: _api, alCambiar: _cargarHistorial),
                 ),
               ),
@@ -183,7 +184,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'SESIÓN ${sesion?.sesion ?? widget.sesion} DE ${sesion?.totalSesiones ?? 5}',
+                          context.t.sesionNDeTotal(sesion?.sesion ?? widget.sesion, sesion?.totalSesiones ?? 5),
                           style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.colores.primary),
                         ),
                         if (sesion != null)
@@ -209,7 +210,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Brote es una IA. A la IA solo llega texto anónimo.',
+                              context.t.avisoIA,
                               style: SendaTexto.cuerpo(
                                 size: 12,
                                 peso: 700,
@@ -302,7 +303,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
                   onSubmitted: _enviar,
                   style: SendaTexto.cuerpo(size: 15, color: context.colores.onSurface),
                   decoration: InputDecoration(
-                    hintText: 'Escribe tu respuesta…',
+                    hintText: context.t.escribeRespuesta,
                     filled: true,
                     fillColor: context.colores.surface,
                     contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -323,7 +324,7 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
               ),
               SizedBox(width: 8),
               IconButton.filled(
-                tooltip: 'Enviar',
+                tooltip: context.t.enviar,
                 onPressed: bloqueado ? null : () => _enviar(_controlador.text),
                 style: IconButton.styleFrom(
                   backgroundColor: context.colores.primary,
@@ -495,7 +496,7 @@ class _EscribiendoState extends State<_Escribiendo> with SingleTickerProviderSta
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
-                    'Brote está escribiendo…',
+                    context.t.broteEscribiendo,
                     style: SendaTexto.cuerpo(size: 13, peso: 700, color: context.colores.onSurfaceVariant),
                   ),
                 ),
@@ -533,14 +534,14 @@ class _BurbujaError extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Ahora no puedo conectarme ($mensaje). Tu mensaje no se perdió.',
+                  context.t.chatError(mensaje),
                   style: SendaTexto.cuerpo(size: 14, peso: 700, color: context.colores.onErrorContainer),
                 ),
                 const SizedBox(height: 10),
                 OutlinedButton.icon(
                   onPressed: alReintentar,
                   icon: const Icon(Icons.refresh_rounded, size: 18),
-                  label: const Text('Reintentar'),
+                  label: Text(context.t.reintentar),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: context.colores.error,
                     side: BorderSide(color: context.colores.error, width: 2),

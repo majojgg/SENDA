@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../core/formato.dart';
+import '../core/idioma.dart';
 import '../core/tema.dart';
 import '../core/widgets.dart';
 import '../models/oferta.dart';
@@ -15,16 +16,18 @@ class DetalleOfertaCuerpo extends StatelessWidget {
   final Oferta oferta;
   final Future<void> Function() alGuardar;
 
-  String get _bus {
+  String _bus(BuildContext context) {
     final min = oferta.busCostoMin;
     final max = oferta.busCostoMax;
-    if (min == null || max == null) return 'Consultar';
-    if (max == 0) return 'Sin viaje';
-    return 'USD ${min.toStringAsFixed(0)} a ${max.toStringAsFixed(0)} por trayecto';
+    if (min == null || max == null) return context.t.consultar;
+    if (max == 0) return context.t.sinViaje;
+    return context.t.busPorTrayecto(entero(min, context.idioma), entero(max, context.idioma));
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final idioma = context.idioma;
     final costo = oferta.costoSemestre;
     final total = oferta.costoEstimado;
     final distancia = oferta.distanciaKm;
@@ -49,20 +52,20 @@ class DetalleOfertaCuerpo extends StatelessWidget {
                 runSpacing: 6,
                 children: [
                   Etiqueta(
-                    oferta.modalidad ?? 'Modalidad: consultar',
+                    textoModalidad(t, oferta.modalidad),
                     fondo: context.colores.secondaryContainer,
                     color: context.colores.onSecondaryContainer,
                     icono: Icons.school_outlined,
                   ),
                   Etiqueta(
-                    oferta.duracionSemestres == null ? 'Semestres: consultar' : '${oferta.duracionSemestres} semestres',
+                    oferta.duracionSemestres == null ? t.semestresConsultar : t.semestres(oferta.duracionSemestres!),
                     fondo: context.colores.secondaryContainer,
                     color: context.colores.onSecondaryContainer,
                     icono: Icons.schedule_rounded,
                   ),
                   if (oferta.descuentoPaltas != null)
                     Etiqueta(
-                      '${oferta.descuentoPaltas} % desc. Paltas',
+                      t.descuentoPaltas(oferta.descuentoPaltas!),
                       fondo: context.acentos.fondo(Acento.amarillo),
                       color: context.acentos.texto(Acento.amarillo),
                       icono: Icons.local_offer_outlined,
@@ -79,22 +82,22 @@ class DetalleOfertaCuerpo extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Cuánto cuesta', style: SendaTexto.titulo(size: 18)),
+              Text(t.cuantoCuesta, style: SendaTexto.titulo(size: 18)),
               const SizedBox(height: 10),
               Row(
                 children: [
                   Expanded(
                     child: CifraCosto(
-                      titulo: 'Por semestre',
-                      valor: costo == null ? 'Consultar' : usd(costo),
+                      titulo: t.porSemestre,
+                      valor: costo == null ? t.consultar : usd(costo, idioma),
                       destacado: costo == 0,
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: CifraCosto(
-                      titulo: 'Carrera completa (estimado)',
-                      valor: total == null ? 'Consultar' : usd(total),
+                      titulo: t.carreraCompleta,
+                      valor: total == null ? t.consultar : usd(total, idioma),
                       destacado: total == 0,
                     ),
                   ),
@@ -102,7 +105,7 @@ class DetalleOfertaCuerpo extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Solo colegiatura (costo × semestres): no incluye transporte, vivienda ni materiales.',
+                t.soloColegiatura,
                 style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
               ),
             ],
@@ -113,20 +116,20 @@ class DetalleOfertaCuerpo extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Cómo llegar desde Catacocha', style: SendaTexto.titulo(size: 18)),
+              Text(t.comoLlegar, style: SendaTexto.titulo(size: 18)),
               const SizedBox(height: 10),
-              FilaDato(icono: Icons.place_outlined, titulo: 'Ciudad', valor: oferta.ciudad),
+              FilaDato(icono: Icons.place_outlined, titulo: t.ciudad, valor: oferta.ciudad),
               FilaDato(
                 icono: Icons.route_outlined,
-                titulo: 'Distancia',
-                valor: distancia == null ? 'Consultar' : (distancia == 0 ? 'En Catacocha' : kilometros(distancia)),
+                titulo: t.distancia,
+                valor: distancia == null ? t.consultar : (distancia == 0 ? t.enCatacocha : kilometros(distancia, idioma)),
               ),
               FilaDato(
                 icono: Icons.directions_bus_outlined,
-                titulo: 'Tiempo en bus',
-                valor: tiempo == null ? 'Consultar' : (tiempo == 0 ? 'Sin viaje' : duracionBus(tiempo)),
+                titulo: t.tiempoBus,
+                valor: tiempo == null ? t.consultar : (tiempo == 0 ? t.sinViaje : duracionBus(tiempo)),
               ),
-              FilaDato(icono: Icons.payments_outlined, titulo: 'Costo del bus', valor: _bus),
+              FilaDato(icono: Icons.payments_outlined, titulo: t.costoBus, valor: _bus(context)),
             ],
           ),
         ),
@@ -154,7 +157,7 @@ class DetalleOfertaCuerpo extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
-            'Fuente: ${oferta.fuente} · consultado en ${oferta.fechaConsulta}. Confirma costos y cupos en la institución.',
+            t.fuenteConsultado(oferta.fuente, mesConsulta(oferta.fechaConsulta, idioma)),
             textAlign: TextAlign.center,
             style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
           ),

@@ -1,0 +1,86 @@
+{
+  "sesion": 5,
+  "retos": [
+    {
+      "id": "R1",
+      "enunciado": "What would you rather do on a free Saturday?",
+      "opciones": [
+        {
+          "texto": "Build or fix something",
+          "letra": "R"
+        },
+        {
+          "texto": "Paint, design or make music",
+          "letra": "A"
+        },
+        {
+          "texto": "Read or research a topic that intrigues me",
+          "letra": "I"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "enunciado": "In a group project, which role comes most naturally to you?",
+      "opciones": [
+        {
+          "texto": "Look for data and check that everything makes sense",
+          "letra": "I"
+        },
+        {
+          "texto": "Encourage the group and help whoever falls behind",
+          "letra": "S"
+        },
+        {
+          "texto": "Organize tasks and dates",
+          "letra": "C"
+        },
+        {
+          "texto": "Propose the idea and convince the others",
+          "letra": "E"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "enunciado": "Your community wants to improve a park. What would you do first?",
+      "opciones": [
+        {
+          "texto": "Build the benches and the playground with my hands",
+          "letra": "R"
+        },
+        {
+          "texto": "Draw what the park would look like",
+          "letra": "A"
+        },
+        {
+          "texto": "Talk to the neighbors to find out what they need",
+          "letra": "S"
+        },
+        {
+          "texto": "Get support and a budget",
+          "letra": "E"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "enunciado": "You are asked to check the accounts of a school event. How do you do it?",
+      "opciones": [
+        {
+          "texto": "I make a table and check every figure",
+          "letra": "C"
+        },
+        {
+          "texto": "I look for why the numbers do not add up",
+          "letra": "I"
+        },
+        {
+          "texto": "I ask for help and split the review among several people",
+          "letra": "S"
+        }
+      ]
+    }
+  ],
+  "mensaje_resultado": "Your choices today lean toward one type. It is a clue to talk about with Brote, not a decision: your profile is built from all five sessions."
+}

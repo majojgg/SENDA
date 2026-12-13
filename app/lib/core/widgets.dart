@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/api_simulada.dart';
+import 'idioma.dart';
 import 'tema.dart';
 import '../tema/tema_app.dart';
 
@@ -165,7 +166,7 @@ class MenuModoDemo extends StatelessWidget {
     return ValueListenableBuilder<ModoApi>(
       valueListenable: api.modo,
       builder: (context, actual, _) => PopupMenuButton<ModoApi>(
-        tooltip: 'Modo de demostración',
+        tooltip: context.t.modoDemoTooltip,
         icon: Icon(Icons.science_outlined, color: context.colores.onSecondaryContainer),
         initialValue: actual,
         onSelected: (modo) {
@@ -173,21 +174,28 @@ class MenuModoDemo extends StatelessWidget {
           alCambiar();
         },
         itemBuilder: (_) => [
-          const PopupMenuItem<ModoApi>(
+          PopupMenuItem<ModoApi>(
             enabled: false,
-            child: Text('Modo de demostración de la API'),
+            child: Text(context.t.modoDemoTitulo),
           ),
           for (final modo in ModoApi.values)
             CheckedPopupMenuItem<ModoApi>(
               value: modo,
               checked: modo == actual,
-              child: Text(modo.etiqueta),
+              child: Text(_etiqueta(context.t, modo)),
             ),
         ],
       ),
     );
   }
 }
+
+String _etiqueta(AppLocalizations t, ModoApi modo) => switch (modo) {
+      ModoApi.normal => t.modoNormal,
+      ModoApi.lento => t.modoLento,
+      ModoApi.error => t.modoError,
+      ModoApi.vacio => t.modoVacio,
+    };
 
 /// Encabezado de pantalla: botón atrás (si hay a dónde volver), título y menú de demo.
 class EncabezadoPantalla extends StatelessWidget {
@@ -207,7 +215,7 @@ class EncabezadoPantalla extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 4),
             child: IconButton(
-              tooltip: 'Volver',
+              tooltip: context.t.volver,
               onPressed: () => Navigator.of(context).maybePop(),
               icon: Icon(Icons.arrow_back_rounded, color: context.colores.onSecondaryContainer),
             ),

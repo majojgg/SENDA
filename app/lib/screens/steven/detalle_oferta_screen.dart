@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/idioma.dart';
 import '../../core/widgets.dart';
 import '../../models/oferta.dart';
 import '../../services/api_simulada.dart';
@@ -53,7 +54,7 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _mensajeError = e.mensaje;
+        _mensajeError = e.mensaje(context.t);
         _estado = _Estado.error;
       });
     }
@@ -71,14 +72,14 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
           SnackBar(
             content: Text(
               oferta.guardada
-                  ? '${oferta.institucion} quedó en tus opciones'
-                  : '${oferta.institucion} salió de tus opciones',
+                  ? context.t.quedoEnOpciones(oferta.institucion)
+                  : context.t.salioDeOpciones(oferta.institucion),
             ),
           ),
         );
     } on ApiException catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('No se pudo guardar: ${e.mensaje}')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t.noSePudoGuardar(e.mensaje(context.t)))));
     }
   }
 
@@ -98,8 +99,8 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
                 child: EncabezadoPantalla(
-                  titulo: 'Detalle de institución',
-                  subtitulo: 'Pantalla 2 de Steven · costo total y bus',
+                  titulo: context.t.detalleTitulo,
+                  subtitulo: context.t.detalleSubtitulo,
                   accion: MenuModoDemo(api: _api, alCambiar: _cargar),
                 ),
               ),
@@ -110,15 +111,15 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
                   _Estado.error => EstadoMensaje(
                     icono: Icons.wifi_off_rounded,
                     titulo: _mensajeError,
-                    detalle: 'No pudimos traer el detalle. Revisa tu internet y vuelve a intentarlo.',
-                    etiquetaBoton: 'Reintentar',
+                    detalle: context.t.errorDetalle,
+                    etiquetaBoton: context.t.reintentar,
                     onBoton: _cargar,
                   ),
                   _Estado.vacio => EstadoMensaje(
                     icono: Icons.search_off_rounded,
                     colorIcono: context.colores.primary,
-                    titulo: 'Esta oferta ya no está disponible',
-                    detalle: 'Puede que la institución la haya retirado. Vuelve a la lista y elige otra opción.',
+                    titulo: context.t.ofertaNoDisponibleTitulo,
+                    detalle: context.t.ofertaNoDisponibleDetalle,
                   ),
                   _Estado.datos => RefreshIndicator(
                     onRefresh: _cargar,

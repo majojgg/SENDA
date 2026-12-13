@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../core/formato.dart';
+import '../core/idioma.dart';
 import '../core/tema.dart';
 import '../core/widgets.dart';
 import '../models/oferta.dart';
@@ -21,15 +22,17 @@ class TarjetaOferta extends StatelessWidget {
     final total = oferta.costoEstimado;
     final distancia = oferta.distanciaKm;
     final bus = oferta.tiempoBusMin;
+    final t = context.t;
+    final idioma = context.idioma;
 
     final lugar = StringBuffer(oferta.ciudad);
     if (distancia == null) {
-      lugar.write(' · distancia: consultar');
+      lugar.write(' · ${t.distanciaConsultar}');
     } else if (distancia == 0) {
-      lugar.write(' · sin viaje');
+      lugar.write(' · ${t.sinViajeMinuscula}');
     } else {
-      lugar.write(' · ${kilometros(distancia)}');
-      if (bus != null) lugar.write(' · ${duracionBus(bus)} en bus');
+      lugar.write(' · ${kilometros(distancia, idioma)}');
+      if (bus != null) lugar.write(' · ${t.enBus(duracionBus(bus))}');
     }
 
     return TarjetaSenda(
@@ -66,28 +69,28 @@ class TarjetaOferta extends StatelessWidget {
             runSpacing: 6,
             children: [
               Etiqueta(
-                oferta.modalidad ?? 'Modalidad: consultar',
+                textoModalidad(t, oferta.modalidad),
                 fondo: context.colores.secondaryContainer,
                 color: context.colores.onSecondaryContainer,
                 icono: Icons.school_outlined,
               ),
               if (oferta.duracionSemestres != null)
                 Etiqueta(
-                  '${oferta.duracionSemestres} semestres',
+                  t.semestres(oferta.duracionSemestres!),
                   fondo: context.colores.secondaryContainer,
                   color: context.colores.onSecondaryContainer,
                   icono: Icons.schedule_rounded,
                 ),
               if (oferta.descuentoPaltas != null)
                 Etiqueta(
-                  '${oferta.descuentoPaltas} % desc. Paltas',
+                  t.descuentoPaltas(oferta.descuentoPaltas!),
                   fondo: context.acentos.fondo(Acento.amarillo),
                   color: context.acentos.texto(Acento.amarillo),
                   icono: Icons.local_offer_outlined,
                 ),
               if (oferta.guardada)
                 Etiqueta(
-                  'En mis opciones',
+                  t.enMisOpciones,
                   fondo: context.colores.primaryContainer,
                   color: context.colores.primary,
                   icono: Icons.bookmark_rounded,
@@ -99,16 +102,16 @@ class TarjetaOferta extends StatelessWidget {
             children: [
               Expanded(
                 child: CifraCosto(
-                  titulo: 'Por semestre',
-                  valor: costo == null ? 'Consultar' : usd(costo),
+                  titulo: t.porSemestre,
+                  valor: costo == null ? t.consultar : usd(costo, idioma),
                   destacado: costo == 0,
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: CifraCosto(
-                  titulo: 'Carrera completa (estimado)',
-                  valor: total == null ? 'Consultar' : usd(total),
+                  titulo: t.carreraCompleta,
+                  valor: total == null ? t.consultar : usd(total, idioma),
                   destacado: total == 0,
                 ),
               ),

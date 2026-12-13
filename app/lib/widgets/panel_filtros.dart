@@ -1,34 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../core/formato.dart';
+import '../core/idioma.dart';
 import '../core/tema.dart';
 import '../core/widgets.dart';
 import '../models/oferta.dart';
+import 'oferta_comun.dart';
 import '../tema/tema_app.dart';
 
 const presupuestoMaximo = 2000.0;
 
-/// Carreras que se pueden filtrar (coinciden con el campo `carrera` de D4).
-const _carreras = <String>[
-  'Psicología Clínica',
-  'Marketing',
-  'Ingeniería en Sistemas de Información',
-  'Derecho',
-  'Contabilidad',
-  'Agroecología',
-  'Mecánica Automotriz',
-  'Procesamiento de Alimentos',
-  'Educación Básica',
-  'Promoción Social Comunitaria',
-  'Gestión Cultural',
-];
-
 /// Panel con los filtros de «¿Dónde estudiar?». Sin estado: el filtro vive en la
 /// pantalla (lo necesita para pedir la lista) y cada cambio se avisa con [alCambiar].
 class PanelFiltros extends StatelessWidget {
-  const PanelFiltros({super.key, required this.filtro, required this.alCambiar});
+  const PanelFiltros({super.key, required this.filtro, required this.carreras, required this.alCambiar});
 
   final FiltroOfertas filtro;
+
+  /// Carreras del filtro; llegan de la API en el idioma activo (GET /ofertas → carreras_filtro).
+  final List<String> carreras;
   final ValueChanged<FiltroOfertas> alCambiar;
 
   @override
@@ -38,7 +28,7 @@ class PanelFiltros extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Carrera', style: rotulo),
+          Text(context.t.carrera, style: rotulo),
           const SizedBox(height: 6),
           DropdownButtonFormField<String?>(
             initialValue: filtro.carrera,
@@ -58,8 +48,8 @@ class PanelFiltros extends StatelessWidget {
             ),
             style: SendaTexto.cuerpo(size: 15, peso: 700, color: context.colores.onSurface),
             items: [
-              const DropdownMenuItem<String?>(value: null, child: Text('Todas las carreras')),
-              for (final c in _carreras) DropdownMenuItem<String?>(value: c, child: Text(c)),
+              DropdownMenuItem<String?>(value: null, child: Text(context.t.todasCarreras)),
+              for (final c in carreras) DropdownMenuItem<String?>(value: c, child: Text(c)),
             ],
             onChanged: (valor) => alCambiar(filtro.copiar(carrera: valor)),
           ),
@@ -68,16 +58,16 @@ class PanelFiltros extends StatelessWidget {
             valor: filtro.presupuesto,
             alSoltar: (v) => alCambiar(filtro.copiar(presupuesto: v)),
           ),
-          Text('Tipo de institución', style: rotulo),
+          Text(context.t.tipoInstitucion, style: rotulo),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
             runSpacing: 4,
             children: [
-              for (final (texto, valor) in const [
-                ('Pública', 'publica'),
-                ('Particular', 'particular'),
-                ('Instituto', 'instituto'),
+              for (final (texto, valor) in [
+                (context.t.tipoPublica, 'publica'),
+                (context.t.tipoParticular, 'particular'),
+                (context.t.tipoInstituto, 'instituto'),
               ])
                 ChipFiltro(
                   texto: texto,
@@ -87,7 +77,7 @@ class PanelFiltros extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text('Modalidad', style: rotulo),
+          Text(context.t.modalidad, style: rotulo),
           const SizedBox(height: 6),
           Wrap(
             spacing: 8,
@@ -95,7 +85,7 @@ class PanelFiltros extends StatelessWidget {
             children: [
               for (final valor in const ['Presencial', 'En línea'])
                 ChipFiltro(
-                  texto: valor,
+                  texto: textoModalidad(context.t, valor),
                   activo: filtro.modalidad == valor,
                   alTocar: () => alCambiar(filtro.copiar(modalidad: filtro.modalidad == valor ? null : valor)),
                 ),
@@ -142,12 +132,12 @@ class _SliderPresupuestoState extends State<SliderPresupuesto> {
           children: [
             Flexible(
               child: Text(
-                'Presupuesto por semestre',
+                context.t.presupuestoSemestre,
                 style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.colores.onSurfaceVariant),
               ),
             ),
             Text(
-              sinLimite ? 'Sin límite' : 'Hasta ${usd(_valor)}',
+              sinLimite ? context.t.sinLimite : context.t.hastaMonto(usd(_valor, context.idioma)),
               style: SendaTexto.cuerpo(size: 14, peso: 800, color: context.colores.primary),
             ),
           ],
@@ -157,7 +147,7 @@ class _SliderPresupuestoState extends State<SliderPresupuesto> {
           min: 0,
           max: presupuestoMaximo,
           divisions: 20,
-          label: sinLimite ? 'Sin límite' : usd(_valor),
+          label: sinLimite ? context.t.sinLimite : usd(_valor, context.idioma),
           onChanged: (v) => setState(() => _valor = v),
           onChangeEnd: (v) => widget.alSoltar(v >= presupuestoMaximo ? null : v),
         ),

@@ -1,0 +1,32 @@
+{
+  "arquitectura": {
+    "id_carrera": "arquitectura",
+    "nombre": "Architecture",
+    "afinidad": 89,
+    "semestres": 10,
+    "perfil_ideal": "AIS",
+    "por_que": "You combine the artistic and the investigative: you like to create things that look good and work. You mentioned your scale models and your idea of a greener Loja.",
+    "que_se_estudia": [
+      "Architectural and urban design",
+      "Structures and construction",
+      "Digital representation and scale models",
+      "History of architecture"
+    ],
+    "donde_estudiar": [
+      "UIDE · Loja campus"
+    ]
+  },
+  "psicologia": {
+    "id_carrera": "psicologia",
+    "nombre": "Psychology",
+    "afinidad": 81,
+    "semestres": 9,
+    "perfil_ideal": null,
+    "por_que": "Your social side is one of the highest in your profile, and in session 3 you said your friends come to you for advice.",
+    "que_se_estudia": [],
+    "donde_estudiar": [
+      "Universidad Nacional de Loja (UNL) · Clinical Psychology · public",
+      "UIDE · Loja · Clinical Psychology"
+    ]
+  }
+}

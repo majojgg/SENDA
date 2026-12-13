@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/idioma.dart';
 import '../core/tema.dart';
 import '../core/widgets.dart';
 import '../tema/tema_app.dart';
@@ -13,13 +14,23 @@ class EtiquetaTipoOferta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (texto, fondo, color) = switch (tipo) {
-      'publica' => ('Pública', context.acentos.fondo(Acento.verde), context.acentos.texto(Acento.verde)),
-      'particular' => ('Particular', context.acentos.fondo(Acento.lila), context.acentos.texto(Acento.lila)),
-      _ => ('Instituto', context.acentos.fondo(Acento.celeste), context.acentos.texto(Acento.celeste)),
+      'publica' => (context.t.tipoPublica, context.acentos.fondo(Acento.verde), context.acentos.texto(Acento.verde)),
+      'particular' => (context.t.tipoParticular, context.acentos.fondo(Acento.lila), context.acentos.texto(Acento.lila)),
+      _ => (context.t.tipoInstituto, context.acentos.fondo(Acento.celeste), context.acentos.texto(Acento.celeste)),
     };
     return Etiqueta(texto, fondo: fondo, color: color);
   }
 }
+
+/// Texto de la modalidad en el idioma activo. La API usa los valores «Presencial»,
+/// «En línea» y «Presencial y en línea» como códigos (también en el filtro).
+String textoModalidad(AppLocalizations t, String? valor) => switch (valor) {
+      null => t.modalidadConsultar,
+      'Presencial' => t.modalidadPresencial,
+      'En línea' => t.modalidadEnLinea,
+      'Presencial y en línea' => t.modalidadMixta,
+      _ => valor,
+    };
 
 /// Cuadro con un costo (por semestre o carrera completa). Estaba duplicado en las dos pantallas.
 class CifraCosto extends StatelessWidget {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/idioma.dart';
 import '../../core/riasec.dart';
 import '../../core/tema.dart';
 import '../../core/widgets.dart';
@@ -58,7 +59,7 @@ class _FichaCarreraScreenState extends State<FichaCarreraScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _mensajeError = e.mensaje;
+        _mensajeError = e.mensaje(context.t);
         _estado = _Estado.error;
       });
     }
@@ -73,8 +74,8 @@ class _FichaCarreraScreenState extends State<FichaCarreraScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
-                titulo: 'Ficha de carrera',
-                subtitulo: 'Pantalla 2 de María · Ficha de carrera',
+                titulo: context.t.fichaTitulo,
+                subtitulo: context.t.fichaSubtitulo,
                 accion: MenuModoDemo(api: _api, alCambiar: _cargar),
               ),
             ),
@@ -89,29 +90,29 @@ class _FichaCarreraScreenState extends State<FichaCarreraScreen> {
   Widget _cuerpo() {
     switch (_estado) {
       case _Estado.cargando:
-        return const Center(
+        return Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircularProgressIndicator(),
-              SizedBox(height: 16),
-              Text('Brote está abriendo la ficha…'),
+              const CircularProgressIndicator(),
+              const SizedBox(height: 16),
+              Text(context.t.fichaCargando),
             ],
           ),
         );
       case _Estado.error:
         return EstadoMensaje(
           icono: Icons.wifi_off_rounded,
-          titulo: 'No pude abrir la ficha',
-          detalle: '$_mensajeError. Revisa tu internet y vuelve a intentarlo.',
-          etiquetaBoton: 'Reintentar',
+          titulo: context.t.fichaError,
+          detalle: context.t.revisaInternet(_mensajeError),
+          etiquetaBoton: context.t.reintentar,
           onBoton: _cargar,
         );
       case _Estado.vacio:
-        return const EstadoMensaje(
+        return EstadoMensaje(
           mostrarBrote: true,
-          titulo: 'Esta ficha todavía no está disponible',
-          detalle: 'Estamos preparando la información de esta carrera. Mientras tanto, mira las otras del top 3.',
+          titulo: context.t.fichaVacioTitulo,
+          detalle: context.t.fichaVacioDetalle,
         );
       case _Estado.datos:
         return RefreshIndicator(onRefresh: _cargar, child: _Ficha(ficha: _ficha!));
@@ -136,7 +137,7 @@ class _Ficha extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'FICHA DE CARRERA',
+                context.t.fichaEtiqueta,
                 style: SendaTexto.cuerpo(size: 12, peso: 900, color: context.acentos.texto(Acento.lila)),
               ),
               const SizedBox(height: 4),
@@ -144,14 +145,14 @@ class _Ficha extends StatelessWidget {
               const SizedBox(height: 14),
               Row(
                 children: [
-                  Expanded(child: _Dato(valor: '${ficha.afinidad}%', titulo: 'afinidad')),
+                  Expanded(child: _Dato(valor: '${ficha.afinidad}%', titulo: context.t.afinidad)),
                   const SizedBox(width: 8),
-                  Expanded(child: _Dato(valor: '${ficha.semestres}', titulo: 'semestres')),
+                  Expanded(child: _Dato(valor: '${ficha.semestres}', titulo: context.t.semestresRotulo(ficha.semestres))),
                   const SizedBox(width: 8),
                   Expanded(
                     child: _Dato(
-                      valor: ficha.perfilIdeal == null ? 'Por definir' : ficha.perfilIdeal!.split('').join('·'),
-                      titulo: 'perfil ideal',
+                      valor: ficha.perfilIdeal == null ? context.t.porDefinir : ficha.perfilIdeal!.split('').join('·'),
+                      titulo: context.t.perfilIdeal,
                       chico: ficha.perfilIdeal == null,
                     ),
                   ),
@@ -174,7 +175,7 @@ class _Ficha extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Brote dice: por qué para ti',
+                      context.t.broteDicePorQue,
                       style: SendaTexto.cuerpo(size: 14, peso: 900, color: context.acentos.texto(Acento.amarillo)),
                     ),
                     const SizedBox(height: 4),
@@ -191,7 +192,7 @@ class _Ficha extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Qué se estudia', style: SendaTexto.titulo(size: 18)),
+                Text(context.t.queSeEstudia, style: SendaTexto.titulo(size: 18)),
                 const SizedBox(height: 10),
                 for (final tema in ficha.queSeEstudia)
                   Padding(
@@ -218,10 +219,10 @@ class _Ficha extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Dónde se estudia en Loja', style: SendaTexto.titulo(size: 18)),
+              Text(context.t.dondeSeEstudiaLoja, style: SendaTexto.titulo(size: 18)),
               const SizedBox(height: 10),
               if (ficha.dondeEstudiar.isEmpty)
-                Text('Consultar', style: SendaTexto.cuerpo(size: 15, color: context.colores.onSurfaceVariant))
+                Text(context.t.consultar, style: SendaTexto.cuerpo(size: 15, color: context.colores.onSurfaceVariant))
               else
                 for (final lugar in ficha.dondeEstudiar)
                   Padding(
@@ -249,7 +250,7 @@ class _Ficha extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
-            'Senda orienta, no decide. Datos de ejemplo del prototipo; confirma la oferta en cada institución.',
+            context.t.fichaAviso,
             textAlign: TextAlign.center,
             style: SendaTexto.cuerpo(size: 12, color: context.colores.onSurfaceVariant),
           ),

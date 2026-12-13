@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/idioma.dart';
 import '../core/tema.dart';
 import '../tema/tema_app.dart';
 
@@ -41,7 +42,7 @@ class _BotonGuardarState extends State<BotonGuardar> {
             ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2.5))
             : Icon(guardada ? Icons.bookmark_rounded : Icons.bookmark_add_outlined),
         label: Text(
-          _enviando ? 'Guardando…' : (guardada ? 'En mis opciones · quitar' : 'Guardar en mis opciones'),
+          _enviando ? context.t.guardando : (guardada ? context.t.enMisOpcionesQuitar : context.t.guardarEnOpciones),
           style: SendaTexto.cuerpo(size: 15, peso: 800, color: guardada ? context.colores.primary : context.colores.onPrimary),
         ),
       ),
