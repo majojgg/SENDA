@@ -1,0 +1,10 @@
+lib/core/widgets.dart:206:        if (Navigator.of(context).canPop())
+lib/core/widgets.dart:211:              onPressed: () => Navigator.of(context).maybePop(),
+lib/screens/steven/donde_estudiar_screen.dart:52:    final actualizada = await Navigator.of(context).push<Oferta>(
+lib/screens/steven/donde_estudiar_screen.dart:53:      MaterialPageRoute(
+lib/screens/steven/detalle_oferta_screen.dart:92:        if (!didPop) Navigator.of(context).pop(_oferta);
+lib/screens/menu_integrante_screen.dart:21:            if (Navigator.of(context).canPop())
+lib/screens/menu_integrante_screen.dart:26:                  onPressed: () => Navigator.of(context).maybePop(),
+lib/screens/menu_integrante_screen.dart:73:      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: pantalla.construir)),
+lib/screens/maria/mis_carreras_screen.dart:289:      onTap: () => Navigator.of(context).push(
+lib/screens/maria/mis_carreras_screen.dart:290:        MaterialPageRoute<void>(builder: (_) => FichaCarreraScreen(idCarrera: carrera.id)),

@@ -89,7 +89,7 @@ class TarjetaOferta extends StatelessWidget {
                 Etiqueta(
                   'En mis opciones',
                   fondo: context.colores.primaryContainer,
-                  color: context.colores.primary,
+                  color: context.colores.onPrimaryContainer,
                   icono: Icons.bookmark_rounded,
                 ),
             ],

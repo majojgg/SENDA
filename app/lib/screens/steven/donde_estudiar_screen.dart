@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/tema.dart';
 import '../../core/widgets.dart';
@@ -8,78 +9,56 @@ import '../../services/servicios.dart';
 import '../../widgets/panel_filtros.dart';
 import '../../widgets/tarjeta_oferta.dart';
 import 'detalle_oferta_screen.dart';
+import 'donde_estudiar_view_model.dart';
 import '../../tema/tema_app.dart';
-
-enum _Estado { cargando, error, vacio, datos }
 
 /// Pantalla «¿Dónde estudiar?».
 /// Consume GET /ofertas?carrera=…&presupuesto=…&tipo=…&modalidad=…
 ///
-/// Su State guarda solo lo que comparten varios hijos: el filtro (lo usan el panel
-/// y la petición), la lista y el estado de carga. El slider y las tarjetas viven
-/// en widgets propios de lib/widgets/.
-class DondeEstudiarScreen extends StatefulWidget {
+/// La vista solo dibuja: el filtro, la lista y el estado de carga viven en
+/// [DondeEstudiarViewModel], que se entrega con Provider.
+class DondeEstudiarScreen extends StatelessWidget {
   const DondeEstudiarScreen({super.key, this.servicio, this.api});
 
   final OfertasService? servicio;
   final ApiSimulada? api;
 
   @override
-  State<DondeEstudiarScreen> createState() => _DondeEstudiarScreenState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => DondeEstudiarViewModel(servicio ?? OfertasService())..cargar(),
+      child: _Vista(api: api ?? ApiSimulada.instancia),
+    );
+  }
 }
 
-class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
-  late final OfertasService _servicio = widget.servicio ?? OfertasService();
-  late final ApiSimulada _api = widget.api ?? ApiSimulada.instancia;
-
-  _Estado _estado = _Estado.cargando;
-  List<Oferta> _ofertas = const [];
-  String _mensajeError = '';
-  FiltroOfertas _filtro = const FiltroOfertas();
-
-  /// Evita abrir dos detalles con un doble toque.
-  bool _abriendoDetalle = false;
+class _Vista extends StatefulWidget {
+  const _Vista({required this.api});
+  final ApiSimulada api;
 
   @override
-  void initState() {
-    super.initState();
-    _cargar();
-  }
+  State<_Vista> createState() => _VistaState();
+}
 
-  Future<void> _cargar() async {
-    setState(() => _estado = _Estado.cargando);
-    try {
-      final ofertas = await _servicio.listar(_filtro);
-      if (!mounted) return;
-      setState(() {
-        _ofertas = ofertas;
-        _estado = ofertas.isEmpty ? _Estado.vacio : _Estado.datos;
-      });
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _mensajeError = e.mensaje;
-        _estado = _Estado.error;
-      });
-    }
-  }
+class _VistaState extends State<_Vista> {
+  /// Evita abrir dos detalles con un doble toque.
+  bool _abriendoDetalle = false;
 
   /// Abre el detalle pasando la oferta y espera la oferta actualizada (o null).
   Future<void> _abrirDetalle(Oferta oferta) async {
     if (_abriendoDetalle) return;
     _abriendoDetalle = true;
+    final vm = context.read<DondeEstudiarViewModel>();
     final actualizada = await Navigator.of(context).push<Oferta>(
       MaterialPageRoute(
-        builder: (_) => DetalleOfertaScreen(oferta: oferta, servicio: _servicio, api: _api),
+        builder: (_) => DetalleOfertaScreen(oferta: oferta, servicio: vm.servicio, api: widget.api),
       ),
     );
     _abriendoDetalle = false;
     if (!mounted) return; // mounted del State = context.mounted de su context
     // null: volvió sin cambios (o con el gesto antes de cambiar algo).
     if (actualizada == null || actualizada.guardada == oferta.guardada) return;
-    setState(() {
-      _ofertas = [for (final o in _ofertas) o.id == actualizada.id ? actualizada : o];
-    });
+    vm.reemplazar(actualizada);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -93,13 +72,10 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
       );
   }
 
-  void _cambiarFiltro(FiltroOfertas nuevo) {
-    _filtro = nuevo;
-    _cargar();
-  }
-
   @override
   Widget build(BuildContext context) {
+    // watch en build para redibujar; read dentro de los callbacks.
+    final vm = context.watch<DondeEstudiarViewModel>();
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -109,7 +85,7 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
               child: EncabezadoPantalla(
                 titulo: '¿Dónde estudiar?',
                 subtitulo: 'Pantalla 1 de Steven · desde Catacocha',
-                accion: MenuModoDemo(api: _api, alCambiar: _cargar),
+                accion: MenuModoDemo(api: widget.api, alCambiar: () => context.read<DondeEstudiarViewModel>().cargar()),
               ),
             ),
             Expanded(
@@ -119,41 +95,44 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
               // de filtros (340) y las tarjetas lado a lado; por debajo, los filtros van arriba.
               child: LayoutBuilder(
                 builder: (context, medidas) {
-                  final panel = PanelFiltros(filtro: _filtro, alCambiar: _cambiarFiltro);
+                  final panel = PanelFiltros(
+                    filtro: vm.filtro,
+                    alCambiar: (f) => context.read<DondeEstudiarViewModel>().cambiarFiltro(f),
+                  );
                   final resultados = <Widget>[
-                    ...switch (_estado) {
-                      _Estado.cargando => [
+                    ...switch (vm.estado) {
+                      EstadoLista.cargando => [
                         for (var i = 0; i < 3; i++)
                           const Padding(padding: EdgeInsets.only(bottom: 14), child: EsqueletoTarjetaOferta()),
                       ],
-                      _Estado.error => [
+                      EstadoLista.error => [
                         EstadoMensaje(
                           icono: Icons.wifi_off_rounded,
-                          titulo: _mensajeError,
+                          titulo: vm.mensajeError,
                           detalle: 'No pudimos traer las ofertas. Revisa tu internet y vuelve a intentarlo.',
                           etiquetaBoton: 'Reintentar',
-                          onBoton: _cargar,
+                          onBoton: () => context.read<DondeEstudiarViewModel>().cargar(),
                         ),
                       ],
-                      _Estado.vacio => [
+                      EstadoLista.vacio => [
                         EstadoMensaje(
                           icono: Icons.search_off_rounded,
                           colorIcono: context.colores.primary,
                           titulo: 'No hay ofertas con ese presupuesto',
                           detalle: 'Sube el presupuesto o quita algún filtro para ver más opciones.',
                           etiquetaBoton: 'Quitar filtros',
-                          onBoton: () => _cambiarFiltro(const FiltroOfertas()),
+                          onBoton: () => context.read<DondeEstudiarViewModel>().cambiarFiltro(const FiltroOfertas()),
                         ),
                       ],
-                      _Estado.datos => [
+                      EstadoLista.datos => [
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10, left: 4),
                           child: Text(
-                            '${_ofertas.length} ${_ofertas.length == 1 ? 'opción' : 'opciones'}',
+                            '${vm.ofertas.length} ${vm.ofertas.length == 1 ? 'opción' : 'opciones'}',
                             style: SendaTexto.titulo(size: 18),
                           ),
                         ),
-                        for (final o in _ofertas)
+                        for (final o in vm.ofertas)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 14),
                             child: TarjetaOferta(oferta: o, alTocar: () => _abrirDetalle(o)),

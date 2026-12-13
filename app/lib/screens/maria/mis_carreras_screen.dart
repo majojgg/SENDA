@@ -174,18 +174,20 @@ class _TarjetaRadar extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          // Wrap y no Row: con letra grande la etiqueta baja a otra línea y no aplasta el título.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    text: 'Eres más ',
-                    children: [
-                      TextSpan(text: dominante.adjetivo, style: TextStyle(color: context.acentos.texto(dominante.acento))),
-                    ],
-                  ),
-                  style: SendaTexto.titulo(size: 24),
+              Text.rich(
+                TextSpan(
+                  text: 'Eres más ',
+                  children: [
+                    TextSpan(text: dominante.adjetivo, style: TextStyle(color: context.acentos.texto(dominante.acento))),
+                  ],
                 ),
+                style: SendaTexto.titulo(size: 24),
               ),
               Etiqueta(
                 '${perfil.sesionesCompletadas} de ${perfil.totalSesiones} sesiones',

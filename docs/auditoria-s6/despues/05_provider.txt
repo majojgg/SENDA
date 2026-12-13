@@ -1,0 +1,6 @@
+lib/screens/steven/donde_estudiar_screen.dart:51:    final vm = context.read<DondeEstudiarViewModel>();
+lib/screens/steven/donde_estudiar_screen.dart:78:    final vm = context.watch<DondeEstudiarViewModel>();
+lib/screens/steven/donde_estudiar_screen.dart:88:                accion: MenuModoDemo(api: widget.api, alCambiar: () => context.read<DondeEstudiarViewModel>().cargar()),
+lib/screens/steven/donde_estudiar_screen.dart:100:                    alCambiar: (f) => context.read<DondeEstudiarViewModel>().cambiarFiltro(f),
+lib/screens/steven/donde_estudiar_screen.dart:114:                          onBoton: () => context.read<DondeEstudiarViewModel>().cargar(),
+lib/screens/steven/donde_estudiar_screen.dart:124:                          onBoton: () => context.read<DondeEstudiarViewModel>().cambiarFiltro(const FiltroOfertas()),

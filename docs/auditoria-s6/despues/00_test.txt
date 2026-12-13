@@ -1,0 +1,119 @@
+00:00 +0: loading /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/donde_estudiar_view_model_test.dart
+00:00 +0: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: (setUpAll)
+00:00 +0: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: Inicio en horizontal
+00:00 +1: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: Inicio en horizontal
+00:00 +2: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: Inicio en horizontal
+00:00 +3: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: Inicio en horizontal
+00:00 +4: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: Inicio en horizontal
+00:00 +5: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: Inicio en horizontal
+00:00 +6: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: Inicio en horizontal
+00:00 +7: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/letra_maxima_test.dart: Inicio en horizontal
+00:00 +8: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mis carreras (María) con datos muestra top 3 y radar
+00:00 +9: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mis carreras (María) con datos muestra top 3 y radar
+00:00 +10: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mis carreras (María) con datos muestra top 3 y radar
+00:00 +11: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mis carreras (María) con datos muestra top 3 y radar
+00:00 +12: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Inicio · vertical · claro · letra 100.0 %
+00:00 +13: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mis carreras (María) error muestra Reintentar y se recupera
+00:00 +14: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Inicio · vertical · claro · letra 200.0 %
+00:00 +15: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mis carreras (María) vacío pide completar la primera sesión
+00:00 +16: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Inicio · vertical · oscuro · letra 100.0 %
+00:00 +17: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Sesión con el tutor (Aurora) con datos: historial y respuesta del tutor
+00:00 +18: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Sesión con el tutor (Aurora) con datos: historial y respuesta del tutor
+00:00 +19: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Sesión con el tutor (Aurora) con datos: historial y respuesta del tutor
+00:00 +20: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Inicio · horizontal · claro · letra 200.0 %
+00:00 +21: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Sesión con el tutor (Aurora) error: burbuja con Reintentar que conserva el mensaje
+00:00 +22: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Sesión con el tutor (Aurora) error: burbuja con Reintentar que conserva el mensaje
+00:00 +23: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Sesión con el tutor (Aurora) error: burbuja con Reintentar que conserva el mensaje
+00:01 +24: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Inicio · tableta · claro · letra 100.0 %
+00:01 +25: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Sesión con el tutor (Aurora) vacío: saludo inicial
+00:01 +26: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Inicio · tableta · claro · letra 200.0 %
+00:01 +27: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: ¿Dónde estudiar? (Steven) con datos: 15 ofertas ordenadas, UTPL Catacocha primero
+00:01 +28: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: ¿Dónde estudiar? (Steven) con datos: 15 ofertas ordenadas, UTPL Catacocha primero
+00:01 +29: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: ¿Dónde estudiar? (Steven) con datos: 15 ofertas ordenadas, UTPL Catacocha primero
+00:01 +30: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · vertical · claro · letra 100.0 %
+00:01 +31: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: ¿Dónde estudiar? (Steven) error: Sin conexión
+00:01 +32: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · vertical · claro · letra 200.0 %
+00:01 +33: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: ¿Dónde estudiar? (Steven) vacío: sin ofertas con ese presupuesto
+00:01 +34: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: ¿Dónde estudiar? (Steven) vacío: sin ofertas con ese presupuesto
+00:01 +35: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · vertical · oscuro · letra 200.0 %
+00:01 +36: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Ficha de carrera (María, pantalla 2) con datos: afinidad, perfil ideal y qué se estudia
+00:01 +37: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Ficha de carrera (María, pantalla 2) con datos: afinidad, perfil ideal y qué se estudia
+00:01 +38: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · horizontal · claro · letra 200.0 %
+00:01 +39: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · horizontal · claro · letra 200.0 %
+00:01 +40: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Ficha de carrera (María, pantalla 2) vacío: ficha no disponible (404)
+00:01 +41: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · horizontal · oscuro · letra 100.0 %
+00:01 +42: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mini retos (Aurora, pantalla 2) con datos: responde los 4 retos y ve el resultado
+00:01 +43: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mini retos (Aurora, pantalla 2) con datos: responde los 4 retos y ve el resultado
+00:01 +44: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mini retos (Aurora, pantalla 2) con datos: responde los 4 retos y ve el resultado
+00:01 +45: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · tableta · claro · letra 200.0 %
+00:01 +46: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mini retos (Aurora, pantalla 2) error: Reintentar
+00:01 +47: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · tableta · oscuro · letra 100.0 %
+00:01 +48: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Mini retos (Aurora, pantalla 2) vacío: hoy no hay retos
+00:01 +49: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mis carreras · tableta · oscuro · letra 200.0 %
+00:01 +50: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Detalle de institución (Steven, pantalla 2) con datos: costo total y bus
+00:01 +51: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Ficha de carrera · vertical · claro · letra 100.0 %
+00:01 +52: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Detalle de institución (Steven, pantalla 2) error: Sin conexión
+00:01 +53: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Ficha de carrera · vertical · claro · letra 200.0 %
+00:01 +54: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Detalle de institución (Steven, pantalla 2) vacío: oferta no disponible (404)
+00:01 +55: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Ficha de carrera · vertical · oscuro · letra 100.0 %
+00:01 +56: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +57: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +58: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +59: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +60: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +61: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +62: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +63: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +64: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +65: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/pantallas_test.dart: Navegación lista → detalle (Steven, GPE S4) doble toque abre un solo detalle; guardar vuelve a la lista con SnackBar
+00:01 +66: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · vertical · claro · letra 100.0 %
+00:01 +67: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · vertical · claro · letra 100.0 %
+00:01 +68: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · vertical · claro · letra 200.0 %
+00:01 +69: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · vertical · oscuro · letra 100.0 %
+00:01 +70: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · vertical · oscuro · letra 200.0 %
+00:01 +71: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · horizontal · claro · letra 100.0 %
+00:01 +72: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · horizontal · claro · letra 200.0 %
+00:01 +73: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · horizontal · oscuro · letra 100.0 %
+00:01 +74: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · horizontal · oscuro · letra 200.0 %
+00:01 +75: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · tableta · claro · letra 100.0 %
+00:02 +76: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · tableta · claro · letra 200.0 %
+00:02 +77: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · tableta · oscuro · letra 100.0 %
+00:02 +78: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Sesión con el tutor · tableta · oscuro · letra 200.0 %
+00:02 +79: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · vertical · claro · letra 100.0 %
+00:02 +80: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · vertical · claro · letra 200.0 %
+00:02 +81: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · vertical · oscuro · letra 100.0 %
+00:02 +82: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · vertical · oscuro · letra 200.0 %
+00:02 +83: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · horizontal · claro · letra 100.0 %
+00:02 +84: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · horizontal · claro · letra 200.0 %
+00:02 +85: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · horizontal · oscuro · letra 100.0 %
+00:02 +86: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · horizontal · oscuro · letra 200.0 %
+00:02 +87: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · tableta · claro · letra 100.0 %
+00:02 +88: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · tableta · claro · letra 200.0 %
+00:02 +89: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · tableta · oscuro · letra 100.0 %
+00:02 +90: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Mini retos · tableta · oscuro · letra 200.0 %
+00:02 +91: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · vertical · claro · letra 100.0 %
+00:02 +92: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · vertical · claro · letra 200.0 %
+00:02 +93: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · vertical · oscuro · letra 100.0 %
+00:02 +94: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · vertical · oscuro · letra 200.0 %
+00:02 +95: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · horizontal · claro · letra 100.0 %
+00:02 +96: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · horizontal · claro · letra 200.0 %
+00:02 +97: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · horizontal · oscuro · letra 100.0 %
+00:02 +98: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · horizontal · oscuro · letra 200.0 %
+00:02 +99: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · tableta · claro · letra 100.0 %
+00:02 +100: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · tableta · claro · letra 200.0 %
+00:02 +101: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · tableta · oscuro · letra 100.0 %
+00:02 +102: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: ¿Dónde estudiar? · tableta · oscuro · letra 200.0 %
+00:02 +103: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · vertical · claro · letra 100.0 %
+00:02 +104: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · vertical · claro · letra 200.0 %
+00:02 +105: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · vertical · oscuro · letra 100.0 %
+00:02 +106: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · vertical · oscuro · letra 200.0 %
+00:02 +107: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · horizontal · claro · letra 100.0 %
+00:02 +108: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · horizontal · claro · letra 200.0 %
+00:02 +109: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · horizontal · oscuro · letra 100.0 %
+00:02 +110: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · horizontal · oscuro · letra 200.0 %
+00:02 +111: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · tableta · claro · letra 100.0 %
+00:02 +112: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · tableta · claro · letra 200.0 %
+00:02 +113: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · tableta · oscuro · letra 100.0 %
+00:02 +114: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: Detalle de institución · tableta · oscuro · letra 200.0 %
+00:02 +115: /Users/chininin/Documents/UIDE/5to Ciclo/SENDA/app/test/adaptable_test.dart: (tearDownAll)
+00:02 +115: All tests passed!

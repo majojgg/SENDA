@@ -41,7 +41,7 @@ class CifraCosto extends StatelessWidget {
         children: [
           Text(titulo, style: SendaTexto.cuerpo(size: 11, peso: 800, color: context.colores.onSurfaceVariant)),
           const SizedBox(height: 2),
-          Text(valor, style: SendaTexto.titulo(size: 17, color: destacado ? context.colores.primary : context.colores.onSurface)),
+          Text(valor, style: SendaTexto.titulo(size: 17, color: destacado ? context.colores.onPrimaryContainer : context.colores.onSurface)),
         ],
       ),
     );

@@ -155,7 +155,9 @@ class _SesionTutorScreenState extends State<SesionTutorScreen> {
         // encabezado se desplaza junto con los mensajes para que el chat no quede en cero.
         child: LayoutBuilder(
           builder: (context, medidas) {
-            final corto = medidas.maxHeight < 560;
+            // El encabezado crece con la letra del sistema, así que el umbral crece igual.
+            final escala = MediaQuery.textScalerOf(context).scale(14) / 14;
+            final corto = medidas.maxHeight < 560 * escala;
             final encabezado = <Widget>[
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
@@ -542,7 +544,7 @@ class _BurbujaError extends StatelessWidget {
                   icon: const Icon(Icons.refresh_rounded, size: 18),
                   label: const Text('Reintentar'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: context.colores.error,
+                    foregroundColor: context.colores.onErrorContainer,
                     side: BorderSide(color: context.colores.error, width: 2),
                   ),
                 ),
