@@ -6,12 +6,14 @@ import 'tema/tema_app.dart';
 import 'screens/inicio_demo_screen.dart';
 import 'screens/integrantes.dart';
 import 'screens/menu_integrante_screen.dart';
+import 'screens/muestra_tipografica_screen.dart';
 
 /// Para abrir directamente lo tuyo, sin pasar por la portada:
 ///   flutter run --dart-define=PANTALLA=maria     menú «María: mis 2 pantallas»
 ///   flutter run --dart-define=PANTALLA=maria1    solo Mis carreras
 ///   flutter run --dart-define=PANTALLA=maria2    solo Ficha de carrera
 ///   (igual con aurora1/aurora2 y steven1/steven2)
+///   flutter run --dart-define=PANTALLA=tipografia  muestra tipográfica (GPE S7)
 /// Sin la variable se abre la portada con los tres integrantes.
 const _pantalla = String.fromEnvironment('PANTALLA');
 
@@ -21,6 +23,7 @@ class SendaApp extends StatelessWidget {
   const SendaApp({super.key});
 
   Widget _inicio(BuildContext context) {
+    if (_pantalla == 'tipografia') return const MuestraTipograficaScreen();
     for (final integrante in integrantes) {
       if (_pantalla == integrante.clave) return MenuIntegranteScreen(integrante: integrante);
       for (var i = 0; i < integrante.pantallas.length; i++) {
@@ -32,22 +35,28 @@ class SendaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      onGenerateTitle: (context) => context.t.appTitulo,
-      debugShowCheckedModeBanner: false,
-      theme: temaClaro,
-      darkTheme: temaOscuro,
-      themeMode: ThemeMode.system,
-      // Delegados de la app, de Material, de Cupertino y de Widgets (vienen en la lista generada).
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      // [es, en]: el español va primero y es el idioma por defecto (l10n.yaml).
-      supportedLocales: AppLocalizations.supportedLocales,
-      // El idioma activo también viaja a la API (cabecera Accept-Language).
-      builder: (context, child) {
-        ClienteApi.idioma = context.idioma;
-        return child!;
-      },
-      home: Builder(builder: _inicio),
+    // El menú de idioma cambia idiomaElegido; aquí se aplica con `locale:`.
+    // null = idioma del teléfono (Flutter usa el del sistema o el idioma por app).
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: idiomaElegido,
+      builder: (context, idioma, _) => MaterialApp(
+        onGenerateTitle: (context) => context.t.appTitulo,
+        debugShowCheckedModeBanner: false,
+        theme: temaClaro,
+        darkTheme: temaOscuro,
+        themeMode: ThemeMode.system,
+        locale: idioma,
+        // Delegados de la app, de Material, de Cupertino y de Widgets (vienen en la lista generada).
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        // [es, en]: el español va primero y es el idioma por defecto (l10n.yaml).
+        supportedLocales: AppLocalizations.supportedLocales,
+        // El idioma activo también viaja a la API (cabecera Accept-Language).
+        builder: (context, child) {
+          ClienteApi.idioma = context.idioma;
+          return child!;
+        },
+        home: Builder(builder: _inicio),
+      ),
     );
   }
 }

@@ -12,6 +12,7 @@ import 'package:senda/screens/inicio_demo_screen.dart';
 import 'package:senda/screens/integrantes.dart';
 import 'package:senda/screens/maria/ficha_carrera_screen.dart';
 import 'package:senda/screens/maria/mis_carreras_screen.dart';
+import 'package:senda/screens/muestra_tipografica_screen.dart';
 import 'package:senda/screens/steven/detalle_oferta_screen.dart';
 import 'package:senda/screens/steven/donde_estudiar_screen.dart';
 import 'package:senda/services/api_simulada.dart';
@@ -26,8 +27,16 @@ class _Disco extends CachingAssetBundle {
 }
 
 Future<void> _fuentes() async {
-  for (final (f, r) in [('Fredoka', 'assets/fonts/Fredoka.ttf'), ('NunitoSans', 'assets/fonts/NunitoSans.ttf')]) {
-    await (FontLoader(f)..addFont(Future.value(ByteData.sublistView(Uint8List.fromList(File(r).readAsBytesSync()))))).load();
+  for (final familia in ['Fredoka', 'NunitoSans']) {
+    // Un archivo estático por peso (assets/fonts/Familia-Peso.ttf), como en pubspec.yaml.
+    final cargador = FontLoader(familia);
+    final archivos = Directory('assets/fonts').listSync().whereType<File>().where(
+          (f) => f.uri.pathSegments.last.startsWith('$familia-') && f.path.endsWith('.ttf'),
+        );
+    for (final archivo in archivos) {
+      cargador.addFont(Future.value(ByteData.sublistView(Uint8List.fromList(archivo.readAsBytesSync()))));
+    }
+    await cargador.load();
   }
 }
 
@@ -43,6 +52,7 @@ void main() {
     '¿Dónde estudiar?': (a) => DondeEstudiarScreen(api: a, servicio: OfertasService(ClienteApi(cliente: a.cliente))),
     'Detalle de institución': (a) =>
         DetalleOfertaScreen(oferta: ofertaEjemplo, api: a, servicio: OfertasService(ClienteApi(cliente: a.cliente))),
+    'Muestra tipográfica': (_) => const MuestraTipograficaScreen(),
   };
   const tamanos = {'vertical': Size(411, 914), 'horizontal': Size(914, 411), 'tableta': Size(1280, 800)};
 

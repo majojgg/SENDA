@@ -30,7 +30,12 @@ class DondeEstudiarScreen extends StatefulWidget {
   State<DondeEstudiarScreen> createState() => _DondeEstudiarScreenState();
 }
 
-class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
+class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> with RecargarAlCambiarIdioma {
+  // La carrera del filtro es un nombre en el idioma anterior (viene de la API), así
+  // que al cambiar de idioma se quita solo ese filtro y se vuelve a pedir la lista.
+  @override
+  void alCambiarIdioma() => _filtro.carrera == null ? _cargar() : _cambiarFiltro(_filtro.copiar(carrera: null));
+
   late final OfertasService _servicio = widget.servicio ?? OfertasService();
   late final ApiSimulada _api = widget.api ?? ApiSimulada.instancia;
 
@@ -142,6 +147,11 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> {
                         ),
                       ],
                       _Estado.vacio => [
+                        // El contador también aparece con 0 («Ninguna opción»): así el plural se ve con 0, 1 y varias.
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10, left: 4),
+                          child: Text(context.t.nOpciones(0), style: SendaTexto.titulo(size: 18)),
+                        ),
                         EstadoMensaje(
                           icono: Icons.search_off_rounded,
                           colorIcono: context.colores.primary,

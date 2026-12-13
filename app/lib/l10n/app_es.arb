@@ -1,12 +1,27 @@
 {
-  "@@locale": "es",
   "appTitulo": "Senda",
+  "@appTitulo": {
+    "description": "Nombre de la app en el selector de tareas del teléfono (onGenerateTitle)."
+  },
   "marca": "SENDA",
+  "@marca": {
+    "description": "Logotipo en texto de la portada, en mayúsculas. Es un nombre propio: no se traduce."
+  },
   "volver": "Volver",
+  "@volver": {
+    "description": "Tooltip del botón atrás del encabezado de cada pantalla."
+  },
   "reintentar": "Reintentar",
+  "@reintentar": {
+    "description": "Botón para volver a pedir los datos después de un error."
+  },
   "consultar": "Consultar",
+  "@consultar": {
+    "description": "Se muestra cuando un dato (costo, duración) no está publicado y hay que consultarlo en la institución."
+  },
   "semestres": "{count, plural, =1{1 semestre} other{{count} semestres}}",
   "@semestres": {
+    "description": "Duración de una carrera. Plural: 1 semestre / varios semestres.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -15,6 +30,7 @@
   },
   "semestresRotulo": "{count, plural, =1{semestre} other{semestres}}",
   "@semestresRotulo": {
+    "description": "Rótulo bajo el número de semestres en la tarjeta de la ficha (el número va aparte).",
     "placeholders": {
       "count": {
         "type": "int"
@@ -23,6 +39,7 @@
   },
   "revisaInternet": "{error}. Revisa tu internet y vuelve a intentarlo.",
   "@revisaInternet": {
+    "description": "Detalle de un error de conexión. {error} es el motivo ya traducido (por ejemplo, «Sin conexión»).",
     "placeholders": {
       "error": {
         "type": "String"
@@ -30,17 +47,48 @@
     }
   },
   "noPuedoConectarme": "Ahora no puedo conectarme",
+  "@noPuedoConectarme": {
+    "description": "Título del mensaje de error cuando Brote no puede conectarse."
+  },
   "modoDemoTooltip": "Modo de demostración",
+  "@modoDemoTooltip": {
+    "description": "Tooltip del ícono del frasco, que cambia el modo de la API simulada."
+  },
   "modoDemoTitulo": "Modo de demostración de la API",
+  "@modoDemoTitulo": {
+    "description": "Encabezado del menú del frasco (modos de la API simulada)."
+  },
   "modoNormal": "Con datos",
+  "@modoNormal": {
+    "description": "Modo de la API simulada: responde con los datos de ejemplo."
+  },
   "modoLento": "Carga lenta (4 s)",
+  "@modoLento": {
+    "description": "Modo de la API simulada: responde después de 4 segundos, para ver el estado de carga."
+  },
   "modoError": "Error de conexión",
+  "@modoError": {
+    "description": "Modo de la API simulada: simula un error de conexión."
+  },
   "modoVacio": "Sin datos (vacío)",
+  "@modoVacio": {
+    "description": "Modo de la API simulada: responde sin datos, para ver el estado vacío."
+  },
   "errorSinConexion": "Sin conexión",
+  "@errorSinConexion": {
+    "description": "Motivo de error: el teléfono no tiene conexión."
+  },
   "errorTiempo": "La conexión tardó demasiado",
+  "@errorTiempo": {
+    "description": "Motivo de error: el servidor tardó más del tiempo límite."
+  },
   "errorFormato": "La respuesta del servidor no se entendió",
+  "@errorFormato": {
+    "description": "Motivo de error: la respuesta del servidor no tenía el formato esperado."
+  },
   "errorServidor": "El servidor respondió con el código {codigo}",
   "@errorServidor": {
+    "description": "Motivo de error: el servidor respondió con un código HTTP de error.",
     "placeholders": {
       "codigo": {
         "type": "int"
@@ -48,12 +96,28 @@
     }
   },
   "errorNoEncontrado": "No encontrado",
+  "@errorNoEncontrado": {
+    "description": "Motivo de error: el recurso pedido no existe (HTTP 404)."
+  },
   "navInicio": "Inicio",
+  "@navInicio": {
+    "description": "Destino «Inicio» de la barra de navegación inferior."
+  },
   "portadaLema": "Encuentra tu camino. Brote te acompaña en cada paso.",
+  "@portadaLema": {
+    "description": "Lema de Senda bajo el logotipo, en la portada."
+  },
   "portadaSubtitulo": "Proyecto integrador · Fase I · dos pantallas por integrante",
+  "@portadaSubtitulo": {
+    "description": "Subtítulo de la portada que explica que es la Fase I del proyecto integrador."
+  },
   "portadaNota": "Datos de ejemplo servidos por una API simulada. Usa el ícono del frasco en cada pantalla para ver los estados de carga, error y vacío.",
+  "@portadaNota": {
+    "description": "Nota al pie de la portada sobre la API simulada y el ícono del frasco."
+  },
   "misDosPantallas": "{nombre}: mis 2 pantallas",
   "@misDosPantallas": {
+    "description": "Tarjeta de la portada para entrar a las pantallas de un integrante. {nombre} es su nombre.",
     "placeholders": {
       "nombre": {
         "type": "String"
@@ -62,6 +126,7 @@
   },
   "menuTitulo": "{nombre} · mis 2 pantallas",
   "@menuTitulo": {
+    "description": "Título del menú de un integrante. {nombre} es su nombre.",
     "placeholders": {
       "nombre": {
         "type": "String"
@@ -70,6 +135,7 @@
   },
   "pantallaNDe2": "PANTALLA {numero} DE 2",
   "@pantallaNDe2": {
+    "description": "Rótulo en mayúsculas sobre cada pantalla del menú de un integrante.",
     "placeholders": {
       "numero": {
         "type": "int"
@@ -77,45 +143,160 @@
     }
   },
   "menuNota": "En cada pantalla, el ícono del frasco cambia el modo de la API: con datos, carga lenta, error de conexión y sin datos. Así grabas los cuatro estados.",
+  "@menuNota": {
+    "description": "Nota al pie del menú de un integrante sobre el ícono del frasco."
+  },
   "rolMaria": "Líder de la app",
+  "@rolMaria": {
+    "description": "Rol de María Guanca en el equipo."
+  },
   "rolAurora": "Líder de IA y datos",
+  "@rolAurora": {
+    "description": "Rol de Aurora Zhuma en el equipo."
+  },
   "rolSteven": "Líder de backend y seguridad",
+  "@rolSteven": {
+    "description": "Rol de Steven Chininin en el equipo."
+  },
   "misCarrerasTitulo": "Mis carreras",
+  "@misCarrerasTitulo": {
+    "description": "Nombre de la pantalla «Mis carreras» en los menús."
+  },
   "misCarrerasDetalle": "Radar RIASEC y top 3 con afinidad",
+  "@misCarrerasDetalle": {
+    "description": "Descripción corta de «Mis carreras» en el menú de María."
+  },
   "fichaTitulo": "Ficha de carrera",
+  "@fichaTitulo": {
+    "description": "Nombre de la pantalla «Ficha de carrera» en los menús."
+  },
   "fichaDetalle": "Por qué para ti, qué se estudia y dónde",
+  "@fichaDetalle": {
+    "description": "Descripción corta de la ficha de carrera en el menú de María."
+  },
   "sesionTutorTitulo": "Sesión con el tutor",
+  "@sesionTutorTitulo": {
+    "description": "Nombre de la pantalla «Sesión con el tutor» en los menús."
+  },
   "sesionTutorDetalle": "Chat con Brote",
+  "@sesionTutorDetalle": {
+    "description": "Descripción corta de la sesión con el tutor en el menú de Aurora."
+  },
   "miniRetosTitulo": "Mini retos",
+  "@miniRetosTitulo": {
+    "description": "Nombre de la pantalla «Mini retos» en los menús."
+  },
   "miniRetosDetalle": "Situaciones de un día de trabajo",
+  "@miniRetosDetalle": {
+    "description": "Descripción corta de los mini retos en el menú de Aurora."
+  },
   "dondeEstudiarTitulo": "¿Dónde estudiar?",
+  "@dondeEstudiarTitulo": {
+    "description": "Nombre de la pantalla «¿Dónde estudiar?» en los menús."
+  },
   "dondeEstudiarDetalle": "Instituciones con filtros, costo y distancia",
+  "@dondeEstudiarDetalle": {
+    "description": "Descripción corta de «¿Dónde estudiar?» en el menú de Steven."
+  },
   "detalleTitulo": "Detalle de institución",
+  "@detalleTitulo": {
+    "description": "Nombre de la pantalla «Detalle de institución» en los menús."
+  },
   "detalleDetalle": "Costo total y viaje en bus",
+  "@detalleDetalle": {
+    "description": "Descripción corta del detalle de institución en el menú de Steven."
+  },
   "riasecR": "Realista",
+  "@riasecR": {
+    "description": "Nombre del tipo R del modelo RIASEC de Holland (Realistic)."
+  },
   "riasecI": "Investigador",
+  "@riasecI": {
+    "description": "Nombre del tipo I del modelo RIASEC de Holland (Investigative)."
+  },
   "riasecA": "Artístico",
+  "@riasecA": {
+    "description": "Nombre del tipo A del modelo RIASEC de Holland (Artistic)."
+  },
   "riasecS": "Social",
+  "@riasecS": {
+    "description": "Nombre del tipo S del modelo RIASEC de Holland (Social)."
+  },
   "riasecE": "Emprendedor",
+  "@riasecE": {
+    "description": "Nombre del tipo E del modelo RIASEC de Holland (Enterprising)."
+  },
   "riasecC": "Convencional",
+  "@riasecC": {
+    "description": "Nombre del tipo C del modelo RIASEC de Holland (Conventional)."
+  },
   "adjetivoR": "realista",
+  "@adjetivoR": {
+    "description": "Tipo R en minúscula, para completar la frase «Eres más …»."
+  },
   "adjetivoI": "investigador",
+  "@adjetivoI": {
+    "description": "Tipo I en minúscula, para completar la frase «Eres más …»."
+  },
   "adjetivoA": "artístico",
+  "@adjetivoA": {
+    "description": "Tipo A en minúscula, para completar la frase «Eres más …»."
+  },
   "adjetivoS": "social",
+  "@adjetivoS": {
+    "description": "Tipo S en minúscula, para completar la frase «Eres más …»."
+  },
   "adjetivoE": "emprendedor",
+  "@adjetivoE": {
+    "description": "Tipo E en minúscula, para completar la frase «Eres más …»."
+  },
   "adjetivoC": "convencional",
+  "@adjetivoC": {
+    "description": "Tipo C en minúscula, para completar la frase «Eres más …»."
+  },
   "misCarrerasEncabezado": "Carreras que van contigo",
+  "@misCarrerasEncabezado": {
+    "description": "Título de la pantalla «Mis carreras»."
+  },
   "misCarrerasSubtitulo": "Pantalla 1 de María · Mis carreras",
+  "@misCarrerasSubtitulo": {
+    "description": "Subtítulo de «Mis carreras»: de qué integrante es la pantalla."
+  },
   "preliminar": "Preliminar",
+  "@preliminar": {
+    "description": "Etiqueta que indica que el resultado todavía puede cambiar con más sesiones."
+  },
   "misCarrerasCargando": "Brote está buscando tus carreras…",
+  "@misCarrerasCargando": {
+    "description": "Mensaje mientras se cargan las carreras recomendadas."
+  },
   "misCarrerasError": "No pude cargar tus carreras",
+  "@misCarrerasError": {
+    "description": "Título del error cuando no se pudieron cargar las carreras."
+  },
   "misCarrerasVacioTitulo": "Completa tu primera sesión",
+  "@misCarrerasVacioTitulo": {
+    "description": "Título del estado vacío de «Mis carreras» (todavía no hay sesiones)."
+  },
   "misCarrerasVacioDetalle": "Cuando termines una sesión con Brote, aquí verás tu perfil y tus primeras carreras.",
+  "@misCarrerasVacioDetalle": {
+    "description": "Detalle del estado vacío de «Mis carreras»."
+  },
   "tuTop3": "Tu top 3",
+  "@tuTop3": {
+    "description": "Título de la lista de las 3 carreras con mayor afinidad."
+  },
   "misCarrerasAviso": "Senda orienta, no decide: la elección final es tuya. Los datos de esta pantalla son un ejemplo del prototipo.",
+  "@misCarrerasAviso": {
+    "description": "Aviso al pie de «Mis carreras»: Senda orienta y no decide; los datos son de ejemplo."
+  },
   "eresMas": "Eres más ",
+  "@eresMas": {
+    "description": "Inicio de la frase del perfil dominante; va seguida de un adjetivo RIASEC. Conservar el espacio final."
+  },
   "sesionesDeTotal": "{completadas} de {total} sesiones",
   "@sesionesDeTotal": {
+    "description": "Progreso de las sesiones con Brote, por ejemplo «3 de 5 sesiones».",
     "placeholders": {
       "completadas": {
         "type": "int"
@@ -126,23 +307,72 @@
     }
   },
   "perfilSeCompleta": "Tu perfil RIASEC se completa con cada sesión.",
+  "@perfilSeCompleta": {
+    "description": "Nota bajo el radar: el perfil se completa con cada sesión."
+  },
   "fichaSubtitulo": "Pantalla 2 de María · Ficha de carrera",
+  "@fichaSubtitulo": {
+    "description": "Subtítulo de la ficha de carrera: de qué integrante es la pantalla."
+  },
   "fichaCargando": "Brote está abriendo la ficha…",
+  "@fichaCargando": {
+    "description": "Mensaje mientras se carga la ficha de la carrera."
+  },
   "fichaError": "No pude abrir la ficha",
+  "@fichaError": {
+    "description": "Título del error cuando no se pudo abrir la ficha."
+  },
   "fichaVacioTitulo": "Esta ficha todavía no está disponible",
+  "@fichaVacioTitulo": {
+    "description": "Título del estado vacío de la ficha de carrera."
+  },
   "fichaVacioDetalle": "Estamos preparando la información de esta carrera. Mientras tanto, mira las otras del top 3.",
+  "@fichaVacioDetalle": {
+    "description": "Detalle del estado vacío de la ficha de carrera."
+  },
   "fichaEtiqueta": "FICHA DE CARRERA",
+  "@fichaEtiqueta": {
+    "description": "Rótulo en mayúsculas sobre el nombre de la carrera en su ficha."
+  },
   "afinidad": "afinidad",
+  "@afinidad": {
+    "description": "Rótulo bajo el porcentaje de afinidad de una carrera."
+  },
   "perfilIdeal": "perfil ideal",
+  "@perfilIdeal": {
+    "description": "Rótulo bajo las letras RIASEC del perfil ideal de la carrera."
+  },
   "porDefinir": "Por definir",
+  "@porDefinir": {
+    "description": "Valor que se muestra cuando la carrera todavía no tiene perfil ideal."
+  },
   "broteDicePorQue": "Brote dice: por qué para ti",
+  "@broteDicePorQue": {
+    "description": "Título de la explicación de Brote de por qué la carrera va con el estudiante."
+  },
   "queSeEstudia": "Qué se estudia",
+  "@queSeEstudia": {
+    "description": "Título de la sección de materias de la carrera."
+  },
   "dondeSeEstudiaLoja": "Dónde se estudia en Loja",
+  "@dondeSeEstudiaLoja": {
+    "description": "Título de la sección de instituciones de Loja que ofrecen la carrera."
+  },
   "fichaAviso": "Senda orienta, no decide. Datos de ejemplo del prototipo; confirma la oferta en cada institución.",
+  "@fichaAviso": {
+    "description": "Aviso al pie de la ficha: datos de ejemplo; confirmar la oferta en cada institución."
+  },
   "sesionTutorEncabezado": "Sesión con Brote",
+  "@sesionTutorEncabezado": {
+    "description": "Título de la pantalla de chat con Brote."
+  },
   "sesionTutorSubtitulo": "Pantalla 1 de Aurora · Sesión con el tutor",
+  "@sesionTutorSubtitulo": {
+    "description": "Subtítulo del chat con Brote: de qué integrante es la pantalla."
+  },
   "sesionNDeTotal": "SESIÓN {sesion} DE {total}",
   "@sesionNDeTotal": {
+    "description": "Rótulo en mayúsculas con la sesión actual, por ejemplo «SESIÓN 4 DE 5».",
     "placeholders": {
       "sesion": {
         "type": "int"
@@ -153,12 +383,28 @@
     }
   },
   "avisoIA": "Brote es una IA. A la IA solo llega texto anónimo.",
+  "@avisoIA": {
+    "description": "Aviso obligatorio de que el estudiante habla con una IA y de que solo llega texto anónimo."
+  },
   "estoyListo": "¡Estoy listo!",
+  "@estoyListo": {
+    "description": "Respuesta rápida para empezar la sesión con Brote."
+  },
   "escribeRespuesta": "Escribe tu respuesta…",
+  "@escribeRespuesta": {
+    "description": "Texto de ayuda dentro del campo donde el estudiante escribe su respuesta."
+  },
   "enviar": "Enviar",
+  "@enviar": {
+    "description": "Tooltip y etiqueta de accesibilidad del botón de enviar mensaje."
+  },
   "broteEscribiendo": "Brote está escribiendo…",
+  "@broteEscribiendo": {
+    "description": "Indicador mientras Brote prepara su respuesta."
+  },
   "chatError": "Ahora no puedo conectarme ({error}). Tu mensaje no se perdió.",
   "@chatError": {
+    "description": "Error al enviar un mensaje a Brote. {error} es el motivo ya traducido.",
     "placeholders": {
       "error": {
         "type": "String"
@@ -166,10 +412,20 @@
     }
   },
   "miniRetosSubtitulo": "Pantalla 2 de Aurora · Mini retos de profesiones",
+  "@miniRetosSubtitulo": {
+    "description": "Subtítulo de los mini retos: de qué integrante es la pantalla."
+  },
   "retosCargando": "Brote está preparando tus retos…",
+  "@retosCargando": {
+    "description": "Mensaje mientras se cargan los mini retos."
+  },
   "retosEnviando": "Brote está sumando tus respuestas…",
+  "@retosEnviando": {
+    "description": "Mensaje mientras se envían las respuestas de los mini retos."
+  },
   "retosErrorEnviar": "{error}. Tus respuestas no se perdieron; reintenta para enviarlas.",
   "@retosErrorEnviar": {
+    "description": "Error al enviar las respuestas de los retos. {error} es el motivo ya traducido.",
     "placeholders": {
       "error": {
         "type": "String"
@@ -177,9 +433,16 @@
     }
   },
   "retosVacioTitulo": "Hoy no hay retos nuevos",
+  "@retosVacioTitulo": {
+    "description": "Título del estado vacío de los mini retos."
+  },
   "retosVacioDetalle": "Vuelve mañana: Brote te prepara situaciones nuevas cada día.",
+  "@retosVacioDetalle": {
+    "description": "Detalle del estado vacío de los mini retos."
+  },
   "retoNDeTotal": "RETO {numero} DE {total}",
   "@retoNDeTotal": {
+    "description": "Rótulo en mayúsculas con el reto actual, por ejemplo «RETO 2 DE 5».",
     "placeholders": {
       "numero": {
         "type": "int"
@@ -190,10 +453,20 @@
     }
   },
   "hoyElegisteMas": "Hoy elegiste más como ",
+  "@hoyElegisteMas": {
+    "description": "Inicio de la frase del resultado de los retos; va seguida de un tipo RIASEC. Conservar el espacio final."
+  },
   "repetirRetos": "Repetir los retos",
+  "@repetirRetos": {
+    "description": "Botón para volver a empezar los mini retos."
+  },
   "dondeEstudiarSubtitulo": "Pantalla 1 de Steven · desde Catacocha",
+  "@dondeEstudiarSubtitulo": {
+    "description": "Subtítulo de «¿Dónde estudiar?»: de qué integrante es la pantalla y desde dónde se mide la distancia."
+  },
   "quedoEnOpciones": "{institucion} quedó en tus opciones",
   "@quedoEnOpciones": {
+    "description": "SnackBar al guardar una institución. {institucion} es su nombre (no se traduce).",
     "placeholders": {
       "institucion": {
         "type": "String"
@@ -202,6 +475,7 @@
   },
   "salioDeOpciones": "{institucion} salió de tus opciones",
   "@salioDeOpciones": {
+    "description": "SnackBar al quitar una institución de las opciones. {institucion} es su nombre.",
     "placeholders": {
       "institucion": {
         "type": "String"
@@ -209,11 +483,24 @@
     }
   },
   "errorOfertas": "No pudimos traer las ofertas. Revisa tu internet y vuelve a intentarlo.",
+  "@errorOfertas": {
+    "description": "Detalle del error cuando no se pudieron traer las ofertas."
+  },
   "sinOfertasTitulo": "No hay ofertas con ese presupuesto",
+  "@sinOfertasTitulo": {
+    "description": "Título del estado vacío cuando ninguna oferta cumple los filtros."
+  },
   "sinOfertasDetalle": "Sube el presupuesto o quita algún filtro para ver más opciones.",
+  "@sinOfertasDetalle": {
+    "description": "Detalle del estado vacío de las ofertas: cómo ver más opciones."
+  },
   "quitarFiltros": "Quitar filtros",
-  "nOpciones": "{count, plural, =1{1 opción} other{{count} opciones}}",
+  "@quitarFiltros": {
+    "description": "Botón para volver a los filtros por defecto."
+  },
+  "nOpciones": "{count, plural, =0{Ninguna opción} =1{1 opción} other{{count} opciones}}",
   "@nOpciones": {
+    "description": "Cantidad de ofertas que cumplen los filtros. Plural con 0, 1 y varias.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -222,6 +509,7 @@
   },
   "avisoColegiatura": "Solo colegiatura: no incluye transporte, vivienda ni materiales. Datos consultados en {fecha}; confírmalos en cada institución.",
   "@avisoColegiatura": {
+    "description": "Aviso al pie de la lista de ofertas. {fecha} es el mes de consulta con formato del idioma.",
     "placeholders": {
       "fecha": {
         "type": "String"
@@ -229,8 +517,12 @@
     }
   },
   "detalleSubtitulo": "Pantalla 2 de Steven · costo total y bus",
+  "@detalleSubtitulo": {
+    "description": "Subtítulo del detalle de institución: de qué integrante es la pantalla."
+  },
   "noSePudoGuardar": "No se pudo guardar: {error}",
   "@noSePudoGuardar": {
+    "description": "SnackBar cuando falla guardar la oferta. {error} es el motivo ya traducido.",
     "placeholders": {
       "error": {
         "type": "String"
@@ -238,14 +530,36 @@
     }
   },
   "errorDetalle": "No pudimos traer el detalle. Revisa tu internet y vuelve a intentarlo.",
+  "@errorDetalle": {
+    "description": "Detalle del error cuando no se pudo traer el detalle de la institución."
+  },
   "ofertaNoDisponibleTitulo": "Esta oferta ya no está disponible",
+  "@ofertaNoDisponibleTitulo": {
+    "description": "Título cuando la oferta ya no existe en la API."
+  },
   "ofertaNoDisponibleDetalle": "Puede que la institución la haya retirado. Vuelve a la lista y elige otra opción.",
+  "@ofertaNoDisponibleDetalle": {
+    "description": "Detalle cuando la oferta ya no existe: qué puede hacer el estudiante."
+  },
   "guardando": "Guardando…",
+  "@guardando": {
+    "description": "Texto del botón mientras se guarda la oferta."
+  },
   "enMisOpcionesQuitar": "En mis opciones · quitar",
+  "@enMisOpcionesQuitar": {
+    "description": "Texto del botón cuando la oferta ya está guardada; al tocarlo se quita."
+  },
   "guardarEnOpciones": "Guardar en mis opciones",
+  "@guardarEnOpciones": {
+    "description": "Texto del botón para guardar la oferta en «mis opciones»."
+  },
   "enMisOpciones": "En mis opciones",
+  "@enMisOpciones": {
+    "description": "Etiqueta de la tarjeta de una oferta guardada."
+  },
   "busPorTrayecto": "USD {min} a {max} por trayecto",
   "@busPorTrayecto": {
+    "description": "Rango del costo del bus. {min} y {max} son montos con formato del idioma.",
     "placeholders": {
       "min": {
         "type": "String"
@@ -256,10 +570,20 @@
     }
   },
   "sinViaje": "Sin viaje",
+  "@sinViaje": {
+    "description": "Se muestra cuando la institución está en Catacocha y no hace falta viajar."
+  },
   "sinViajeMinuscula": "sin viaje",
+  "@sinViajeMinuscula": {
+    "description": "Igual que «Sin viaje», en minúscula, para ir dentro de una frase."
+  },
   "distanciaConsultar": "distancia: consultar",
+  "@distanciaConsultar": {
+    "description": "Se muestra cuando no se conoce la distancia desde Catacocha."
+  },
   "enBus": "{duracion} en bus",
   "@enBus": {
+    "description": "Duración del viaje en bus. {duracion} ya viene con su unidad (h, min).",
     "placeholders": {
       "duracion": {
         "type": "String"
@@ -267,9 +591,16 @@
     }
   },
   "modalidadConsultar": "Modalidad: consultar",
+  "@modalidadConsultar": {
+    "description": "Se muestra cuando la institución no publica la modalidad."
+  },
   "semestresConsultar": "Semestres: consultar",
+  "@semestresConsultar": {
+    "description": "Se muestra cuando la institución no publica la duración."
+  },
   "descuentoPaltas": "{porcentaje} % desc. Paltas",
   "@descuentoPaltas": {
+    "description": "Etiqueta del descuento para habitantes de Paltas. {porcentaje} es un número.",
     "placeholders": {
       "porcentaje": {
         "type": "int"
@@ -277,17 +608,48 @@
     }
   },
   "cuantoCuesta": "Cuánto cuesta",
+  "@cuantoCuesta": {
+    "description": "Título de la sección de costos del detalle."
+  },
   "porSemestre": "Por semestre",
+  "@porSemestre": {
+    "description": "Rótulo del costo por semestre."
+  },
   "carreraCompleta": "Carrera completa (estimado)",
+  "@carreraCompleta": {
+    "description": "Rótulo del costo estimado de toda la carrera."
+  },
   "soloColegiatura": "Solo colegiatura (costo × semestres): no incluye transporte, vivienda ni materiales.",
+  "@soloColegiatura": {
+    "description": "Aclaración de qué incluye el costo estimado de la carrera."
+  },
   "comoLlegar": "Cómo llegar desde Catacocha",
+  "@comoLlegar": {
+    "description": "Título de la sección de viaje desde Catacocha."
+  },
   "ciudad": "Ciudad",
+  "@ciudad": {
+    "description": "Rótulo de la ciudad de la institución."
+  },
   "distancia": "Distancia",
+  "@distancia": {
+    "description": "Rótulo de la distancia desde Catacocha."
+  },
   "enCatacocha": "En Catacocha",
+  "@enCatacocha": {
+    "description": "Valor de la ciudad cuando la institución está en Catacocha."
+  },
   "tiempoBus": "Tiempo en bus",
+  "@tiempoBus": {
+    "description": "Rótulo del tiempo de viaje en bus."
+  },
   "costoBus": "Costo del bus",
+  "@costoBus": {
+    "description": "Rótulo del costo del pasaje de bus."
+  },
   "fuenteConsultado": "Fuente: {fuente} · consultado en {fecha}. Confirma costos y cupos en la institución.",
   "@fuenteConsultado": {
+    "description": "Fuente del dato y fecha de consulta. {fuente} es una URL y {fecha} un mes con formato.",
     "placeholders": {
       "fuente": {
         "type": "String"
@@ -298,23 +660,116 @@
     }
   },
   "tipoPublica": "Pública",
+  "@tipoPublica": {
+    "description": "Tipo de institución: pública."
+  },
   "tipoParticular": "Particular",
+  "@tipoParticular": {
+    "description": "Tipo de institución: particular."
+  },
   "tipoInstituto": "Instituto",
+  "@tipoInstituto": {
+    "description": "Tipo de institución: instituto tecnológico."
+  },
   "modalidadPresencial": "Presencial",
+  "@modalidadPresencial": {
+    "description": "Modalidad de estudio: presencial."
+  },
   "modalidadEnLinea": "En línea",
+  "@modalidadEnLinea": {
+    "description": "Modalidad de estudio: en línea."
+  },
   "modalidadMixta": "Presencial y en línea",
+  "@modalidadMixta": {
+    "description": "Modalidad de estudio: presencial y en línea."
+  },
   "carrera": "Carrera",
+  "@carrera": {
+    "description": "Rótulo del filtro de carrera."
+  },
   "todasCarreras": "Todas las carreras",
+  "@todasCarreras": {
+    "description": "Opción del filtro de carrera que muestra todas."
+  },
   "tipoInstitucion": "Tipo de institución",
+  "@tipoInstitucion": {
+    "description": "Rótulo del filtro de tipo de institución."
+  },
   "modalidad": "Modalidad",
+  "@modalidad": {
+    "description": "Rótulo del filtro de modalidad."
+  },
   "presupuestoSemestre": "Presupuesto por semestre",
+  "@presupuestoSemestre": {
+    "description": "Rótulo del slider de presupuesto por semestre."
+  },
   "sinLimite": "Sin límite",
+  "@sinLimite": {
+    "description": "Valor del slider de presupuesto cuando está al máximo (sin filtro)."
+  },
   "hastaMonto": "Hasta {monto}",
   "@hastaMonto": {
+    "description": "Valor del slider de presupuesto. {monto} es un monto con formato del idioma.",
     "placeholders": {
       "monto": {
         "type": "String"
       }
     }
+  },
+  "idiomaTooltip": "Cambiar idioma",
+  "@idiomaTooltip": {
+    "description": "Tooltip del menú de idioma (ícono de traducir) en cada pantalla."
+  },
+  "idiomaTelefono": "Idioma del teléfono",
+  "@idiomaTelefono": {
+    "description": "Opción del menú de idioma: seguir el idioma del teléfono."
+  },
+  "idiomaEspanol": "Español",
+  "@idiomaEspanol": {
+    "description": "Opción del menú de idioma. Va en español en todos los idiomas, como en los ajustes del teléfono."
+  },
+  "idiomaIngles": "English",
+  "@idiomaIngles": {
+    "description": "Opción del menú de idioma. Va en inglés en todos los idiomas, como en los ajustes del teléfono."
+  },
+  "muestraTooltip": "Muestra tipográfica",
+  "@muestraTooltip": {
+    "description": "Tooltip del botón de la portada que abre la muestra tipográfica."
+  },
+  "muestraTitulo": "Muestra tipográfica",
+  "@muestraTitulo": {
+    "description": "Título de la pantalla de muestra tipográfica."
+  },
+  "muestraSubtitulo": "La fuente del cliente, empaquetada en la app",
+  "@muestraSubtitulo": {
+    "description": "Subtítulo de la muestra tipográfica."
+  },
+  "muestraTitulos": "Títulos · Fredoka",
+  "@muestraTitulos": {
+    "description": "Título de la tarjeta de la fuente de títulos (Fredoka)."
+  },
+  "muestraCuerpo": "Texto · Nunito Sans",
+  "@muestraCuerpo": {
+    "description": "Título de la tarjeta de la fuente de texto (Nunito Sans)."
+  },
+  "muestraPeso": "{familia} · peso {peso}",
+  "@muestraPeso": {
+    "description": "Rótulo de cada línea de la muestra. {familia} es el nombre de la fuente y {peso} su peso (400 a 900).",
+    "placeholders": {
+      "familia": {
+        "type": "String"
+      },
+      "peso": {
+        "type": "int"
+      }
+    }
+  },
+  "muestraFrase": "¿Qué carrera va contigo? Brote te acompaña: ñandú, pingüino, acción.",
+  "@muestraFrase": {
+    "description": "Frase de ejemplo de la muestra tipográfica; incluye tildes, ñ y signos de apertura."
+  },
+  "muestraNota": "Cada peso es un archivo propio, declarado con su weight en pubspec.yaml: la negrita es real, no simulada. La familia sale del tema (fontFamily en ThemeData).",
+  "@muestraNota": {
+    "description": "Nota al pie de la muestra: por qué la negrita es real."
   }
 }

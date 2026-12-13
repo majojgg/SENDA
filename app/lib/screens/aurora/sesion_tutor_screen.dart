@@ -24,7 +24,10 @@ class SesionTutorScreen extends StatefulWidget {
   State<SesionTutorScreen> createState() => _SesionTutorScreenState();
 }
 
-class _SesionTutorScreenState extends State<SesionTutorScreen> {
+class _SesionTutorScreenState extends State<SesionTutorScreen> with RecargarAlCambiarIdioma {
+  @override
+  void alCambiarIdioma() => _cargarHistorial();
+
   late final ChatService _servicio = widget.servicio ?? ChatService();
   late final ApiSimulada _api = widget.api ?? ApiSimulada.instancia;
 

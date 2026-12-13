@@ -25,7 +25,10 @@ class DetalleOfertaScreen extends StatefulWidget {
   State<DetalleOfertaScreen> createState() => _DetalleOfertaScreenState();
 }
 
-class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> {
+class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> with RecargarAlCambiarIdioma {
+  @override
+  void alCambiarIdioma() => _cargar();
+
   late final OfertasService _servicio = widget.servicio ?? OfertasService();
   late final ApiSimulada _api = widget.api ?? ApiSimulada.instancia;
 

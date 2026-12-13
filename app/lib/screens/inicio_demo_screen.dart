@@ -5,6 +5,7 @@ import '../core/tema.dart';
 import '../core/widgets.dart';
 import 'integrantes.dart';
 import 'menu_integrante_screen.dart';
+import 'muestra_tipografica_screen.dart';
 import '../tema/tema_app.dart';
 
 /// Pantalla principal: portada y un destino por integrante.
@@ -111,6 +112,20 @@ class _Portada extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
             children: [
+              // Idioma de la app y muestra tipográfica de la fuente del cliente (GPE S7).
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  IconButton(
+                    tooltip: context.t.muestraTooltip,
+                    icon: Icon(Icons.text_fields_rounded, color: context.colores.onSecondaryContainer),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const MuestraTipograficaScreen()),
+                    ),
+                  ),
+                  const MenuIdioma(),
+                ],
+              ),
               const Center(child: BroteAvatar(tamano: 150)),
               const SizedBox(height: 16),
               Text(

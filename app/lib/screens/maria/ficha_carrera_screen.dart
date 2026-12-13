@@ -30,7 +30,10 @@ class FichaCarreraScreen extends StatefulWidget {
   State<FichaCarreraScreen> createState() => _FichaCarreraScreenState();
 }
 
-class _FichaCarreraScreenState extends State<FichaCarreraScreen> {
+class _FichaCarreraScreenState extends State<FichaCarreraScreen> with RecargarAlCambiarIdioma {
+  @override
+  void alCambiarIdioma() => _cargar();
+
   late final FichaService _servicio = widget.servicio ?? FichaService();
   late final ApiSimulada _api = widget.api ?? ApiSimulada.instancia;
 

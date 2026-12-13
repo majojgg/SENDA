@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import '../core/recursos.dart';
+
 /// Modos de la API simulada, para mostrar los estados de cada pantalla.
 /// Su texto en el menú sale del ARB (modoNormal, modoLento, modoError, modoVacio).
 enum ModoApi { normal, lento, error, vacio }
@@ -89,8 +91,7 @@ class ApiSimulada {
   String _idioma = 'es';
 
   Future<Map<String, dynamic>> _leer(String archivo) async {
-    final ruta = _idioma == 'en' ? 'assets/api/en/$archivo' : 'assets/api/$archivo';
-    return jsonDecode(await _bundle.loadString(ruta)) as Map<String, dynamic>;
+    return jsonDecode(await _bundle.loadString(DatosApi.ruta(archivo, _idioma))) as Map<String, dynamic>;
   }
 
   Future<http.Response> _perfil(String codigo, ModoApi actual) async {

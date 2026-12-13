@@ -36,12 +36,15 @@ ApiSimulada _api() => ApiSimulada(
 
 /// Carga las fuentes reales de la app; con la fuente de prueba (Ahem) los textos miden de más.
 Future<void> _cargarFuentes() async {
-  for (final (familia, ruta) in [
-    ('Fredoka', 'assets/fonts/Fredoka.ttf'),
-    ('NunitoSans', 'assets/fonts/NunitoSans.ttf'),
-  ]) {
-    final cargador = FontLoader(familia)
-      ..addFont(Future.value(ByteData.sublistView(Uint8List.fromList(File(ruta).readAsBytesSync()))));
+  for (final familia in ['Fredoka', 'NunitoSans']) {
+    // Un archivo estático por peso (assets/fonts/Familia-Peso.ttf), como en pubspec.yaml.
+    final cargador = FontLoader(familia);
+    final archivos = Directory('assets/fonts').listSync().whereType<File>().where(
+          (f) => f.uri.pathSegments.last.startsWith('$familia-') && f.path.endsWith('.ttf'),
+        );
+    for (final archivo in archivos) {
+      cargador.addFont(Future.value(ByteData.sublistView(Uint8List.fromList(archivo.readAsBytesSync()))));
+    }
     await cargador.load();
   }
 }

@@ -134,3 +134,19 @@ Hoy = medido en `b38ba13`. Después = proyección al aplicar este plan (todavía
 | (a) Logotipo | 6 (`brote.png` + 5 `ic_launcher.png`) | 1 (`brote.png` + `dart run flutter_launcher_icons`) |
 | (b) Tipografía | 3 (`pubspec.yaml`, `tema_app.dart`, `core/tema.dart`) | 2 (`pubspec.yaml`, `tema_app.dart`) |
 | (c) Botón «Reintentar» | 6 pantallas | 1 (`app_es.arb`) |
+
+## Estado después de la GPE S7 (13-dic-2026)
+
+| # | Ítem | Estado | Qué se hizo |
+|---|---|---|---|
+| 2 | Rutas de assets en una clase de constantes | ✅ Corregido | `lib/core/recursos.dart`: `Imagenes.brote`, `Imagenes.broteOscuro`, `Imagenes.broteSegun(context)` y `DatosApi.ruta()`. Ninguna pantalla escribe `'assets/…'` (lo comprueba `test/recursos_test.dart`). |
+| 3 | Variantes 2.0x/3.0x | ✅ Corregido | `brote.webp` y `brote_oscuro.webp` de 160 px (base), 320 px (`2.0x/`) y 480 px (`3.0x/`). Las 6 imágenes pesan 20,6 KB en total; antes `brote.png` pesaba 89 KB. La fuente de 512 px quedó en `disenio/brote.png` (no se empaqueta). |
+| 5 | Recursos con transparencia | ➖ Sigue sin aplicar | No hay imágenes con transparencia. Aparte, la GPE S7 pide el logotipo por modo: `BroteAvatar` elige la imagen con `Theme.of(context).brightness`. La versión oscura es Brote sobre un degradado de los verdes Bosque `#2F5D43` y Tinta `#1F4A33` de la paleta. |
+| 7 | Un archivo de fuente por peso, con `weight` | ✅ Corregido | Fredoka 600 y Nunito Sans 400, 500, 600, 700, 800 y 900, estáticos y solo con caracteres latinos (fontTools). Pasan de 713 KB a 220 KB. Licencia SIL OFL 1.1 en `assets/fonts/OFL-*.txt`. Ya no se usa `fontVariations`. |
+| 8 | Fuente aplicada desde el tema | 🟡 Parcial | `fontFamily: Fuentes.cuerpo` en el constructor de `ThemeData`. `SendaTexto` sigue fijando la familia en cada estilo, pero desde las constantes de `Fuentes` (`tema_app.dart`). |
+| 9–11 | Textos, plurales y delegados | ✅ Corregido | 160 claves, cada una con su descripción en `app_es.arb`. `nOpciones` tiene plural con 0, 1 y varias. |
+| 12 | Ícono propio | ✅ Corregido | `flutter_launcher_icons` con `disenio/brote.png` (`dart run flutter_launcher_icons`). |
+
+Además (reto): menú de idioma en cada pantalla con un `ValueNotifier` (`idiomaElegido`) y la opción «Idioma del teléfono»; `res/xml/locales_config.xml` para el idioma por app de Android 13+; y la pantalla **Muestra tipográfica** (botón Tt de la portada o `--dart-define=PANTALLA=tipografia`).
+
+Pruebas: `flutter test test/pantallas_test.dart test/adaptable_test.dart test/recursos_test.dart` → 231 aprobadas. `flutter analyze` → 0 errores y 0 advertencias.

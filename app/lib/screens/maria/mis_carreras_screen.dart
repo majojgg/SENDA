@@ -31,7 +31,10 @@ class MisCarrerasScreen extends StatefulWidget {
   State<MisCarrerasScreen> createState() => _MisCarrerasScreenState();
 }
 
-class _MisCarrerasScreenState extends State<MisCarrerasScreen> {
+class _MisCarrerasScreenState extends State<MisCarrerasScreen> with RecargarAlCambiarIdioma {
+  @override
+  void alCambiarIdioma() => _cargar();
+
   late final PerfilService _servicio = widget.servicio ?? PerfilService();
   late final ApiSimulada _api = widget.api ?? ApiSimulada.instancia;
 

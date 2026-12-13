@@ -8,6 +8,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:senda/core/idioma.dart';
+import 'package:senda/core/recursos.dart';
 import 'package:senda/tema/tema_app.dart';
 import 'package:senda/screens/aurora/mini_retos_screen.dart';
 import 'package:senda/screens/aurora/sesion_tutor_screen.dart';
@@ -28,9 +30,15 @@ class _BundleDeDisco extends CachingAssetBundle {
 }
 
 Future<void> _cargarFuentes() async {
-  for (final (familia, ruta) in [('Fredoka', 'assets/fonts/Fredoka.ttf'), ('NunitoSans', 'assets/fonts/NunitoSans.ttf')]) {
-    final cargador = FontLoader(familia)
-      ..addFont(Future.value(ByteData.sublistView(Uint8List.fromList(File(ruta).readAsBytesSync()))));
+  for (final familia in ['Fredoka', 'NunitoSans']) {
+    // Un archivo estático por peso (assets/fonts/Familia-Peso.ttf), como en pubspec.yaml.
+    final cargador = FontLoader(familia);
+    final archivos = Directory('assets/fonts').listSync().whereType<File>().where(
+          (f) => f.uri.pathSegments.last.startsWith('$familia-') && f.path.endsWith('.ttf'),
+        );
+    for (final archivo in archivos) {
+      cargador.addFont(Future.value(ByteData.sublistView(Uint8List.fromList(archivo.readAsBytesSync()))));
+    }
     await cargador.load();
   }
 
@@ -82,8 +90,15 @@ void main() {
           bundle: _BundleDeDisco(),
         )..modo.value = estado.value;
 
-        await tester.pumpWidget(MaterialApp(theme: temaClaro, debugShowCheckedModeBanner: false, home: pantalla.value(api)));
-        await tester.runAsync(() => precacheImage(const AssetImage('assets/images/brote.png'), tester.element(find.byType(Scaffold))));
+        await tester.pumpWidget(MaterialApp(
+          theme: temaClaro,
+          debugShowCheckedModeBanner: false,
+          locale: const Locale('es'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: pantalla.value(api),
+        ));
+        await tester.runAsync(() => precacheImage(const AssetImage(Imagenes.brote), tester.element(find.byType(Scaffold))));
 
         if (estado.key == 'carga') {
           await tester.pump(const Duration(milliseconds: 150));

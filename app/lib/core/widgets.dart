@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/api_simulada.dart';
 import 'idioma.dart';
+import 'recursos.dart';
 import 'tema.dart';
 import '../tema/tema_app.dart';
 
@@ -40,6 +41,9 @@ class TarjetaSenda extends StatelessWidget {
 }
 
 /// Brote, la mascota, dentro de un círculo verde.
+///
+/// La imagen cambia con el modo: en oscuro se usa la versión sobre fondo verde
+/// bosque (Imagenes.broteSegun lee Theme.of(context).brightness).
 class BroteAvatar extends StatelessWidget {
   const BroteAvatar({super.key, this.tamano = 40});
   final double tamano;
@@ -54,7 +58,12 @@ class BroteAvatar extends StatelessWidget {
         border: Border.all(color: context.colores.secondary, width: 2),
       ),
       child: ClipOval(
-        child: Image.asset('assets/images/brote.png', fit: BoxFit.cover),
+        child: Image.asset(
+          Imagenes.broteSegun(context),
+          fit: BoxFit.cover,
+          // Brote es decorativo: el texto que lo acompaña ya dice quién habla.
+          excludeFromSemantics: true,
+        ),
       ),
     );
   }
@@ -197,6 +206,41 @@ String _etiqueta(AppLocalizations t, ModoApi modo) => switch (modo) {
       ModoApi.vacio => t.modoVacio,
     };
 
+/// Menú para elegir el idioma de la app: el del teléfono, español o inglés.
+///
+/// Cambia [idiomaElegido]; el MaterialApp lo escucha y aplica el locale en vivo.
+/// Los nombres de los idiomas van en su propio idioma («Español», «English»), como
+/// en los ajustes del teléfono, para que cualquiera encuentre el suyo.
+class MenuIdioma extends StatelessWidget {
+  const MenuIdioma({super.key});
+
+  static const _opciones = [null, Locale('es'), Locale('en')];
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: idiomaElegido,
+      builder: (context, actual, _) => PopupMenuButton<int>(
+        tooltip: context.t.idiomaTooltip,
+        icon: Icon(Icons.translate_rounded, color: context.colores.onSecondaryContainer),
+        onSelected: (i) => idiomaElegido.value = _opciones[i],
+        itemBuilder: (_) => [
+          for (var i = 0; i < _opciones.length; i++)
+            CheckedPopupMenuItem<int>(
+              value: i,
+              checked: _opciones[i] == actual,
+              child: Text(switch (_opciones[i]?.languageCode) {
+                null => context.t.idiomaTelefono,
+                'es' => context.t.idiomaEspanol,
+                _ => context.t.idiomaIngles,
+              }),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Encabezado de pantalla: botón atrás (si hay a dónde volver), título y menú de demo.
 class EncabezadoPantalla extends StatelessWidget {
   const EncabezadoPantalla({super.key, required this.titulo, this.subtitulo, this.accion, this.arriba});
@@ -237,6 +281,7 @@ class EncabezadoPantalla extends StatelessWidget {
             ],
           ),
         ),
+        const MenuIdioma(),
         ?accion,
       ],
     );

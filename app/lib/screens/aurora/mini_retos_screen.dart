@@ -30,7 +30,10 @@ class MiniRetosScreen extends StatefulWidget {
   State<MiniRetosScreen> createState() => _MiniRetosScreenState();
 }
 
-class _MiniRetosScreenState extends State<MiniRetosScreen> {
+class _MiniRetosScreenState extends State<MiniRetosScreen> with RecargarAlCambiarIdioma {
+  @override
+  void alCambiarIdioma() => _cargar();
+
   late final RetosService _servicio = widget.servicio ?? RetosService();
   late final ApiSimulada _api = widget.api ?? ApiSimulada.instancia;
 

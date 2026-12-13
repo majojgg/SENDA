@@ -7,6 +7,18 @@ import 'package:flutter/material.dart';
 /// función [_construirTema]; solo cambia el brillo.
 const colorCliente = Color(0xFF3F7A24);
 
+/// Familias de la fuente del cliente, tal como se declaran en pubspec.yaml (fonts:).
+/// Cambiar la tipografía de toda la app es cambiar pubspec.yaml y estas dos líneas.
+class Fuentes {
+  Fuentes._();
+
+  /// Títulos y botones: Fredoka, redondeada (peso 600).
+  static const titulos = 'Fredoka';
+
+  /// Todo el resto del texto: Nunito Sans (pesos 400 a 900).
+  static const cuerpo = 'NunitoSans';
+}
+
 final temaClaro = _construirTema(Brightness.light);
 final temaOscuro = _construirTema(Brightness.dark);
 
@@ -32,20 +44,23 @@ ThemeData _construirTema(Brightness brillo) {
       : ColorScheme.fromSeed(seedColor: colorCliente, brightness: Brightness.dark);
 
   // Títulos en Fredoka y el resto en Nunito Sans (assets/fonts, licencia OFL).
-  final base = ThemeData(brightness: brillo).textTheme.apply(
-        fontFamily: 'NunitoSans',
+  // Como cada peso tiene su propio archivo con weight en pubspec.yaml, basta con
+  // fontWeight: Flutter elige el archivo de ese peso (ya no hace falta fontVariations).
+  final base = ThemeData(brightness: brillo, fontFamily: Fuentes.cuerpo).textTheme.apply(
+        fontFamily: Fuentes.cuerpo,
         bodyColor: esquema.onSurface,
         displayColor: esquema.onSurface,
       );
   TextStyle? fredoka(TextStyle? e) =>
-      e?.copyWith(fontFamily: 'Fredoka', fontWeight: FontWeight.w600, fontVariations: const [FontVariation('wght', 600)]);
+      e?.copyWith(fontFamily: Fuentes.titulos, fontWeight: FontWeight.w600);
 
   return ThemeData(
     useMaterial3: true,
     brightness: brillo,
     colorScheme: esquema,
     scaffoldBackgroundColor: esquema.surface,
-    fontFamily: 'NunitoSans',
+    // La fuente del cliente se aplica aquí, en el constructor del tema, para toda la app.
+    fontFamily: Fuentes.cuerpo,
     textTheme: base.copyWith(
       displaySmall: fredoka(base.displaySmall),
       headlineMedium: fredoka(base.headlineMedium),
@@ -58,7 +73,7 @@ ThemeData _construirTema(Brightness brillo) {
       style: FilledButton.styleFrom(
         minimumSize: const Size(0, 48),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        textStyle: const TextStyle(fontFamily: 'Fredoka', fontSize: 16, fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(fontFamily: Fuentes.titulos, fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
     sliderTheme: SliderThemeData(inactiveTrackColor: esquema.outlineVariant),

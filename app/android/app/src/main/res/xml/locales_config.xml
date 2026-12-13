@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idiomas de Senda para el «idioma de la app» de Android 13+ (Ajustes > Apps > Senda > Idioma).
+     Deben ser los mismos de supportedLocales (lib/l10n/app_es.arb y app_en.arb), con el español primero. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="es"/>
+    <locale android:name="en"/>
+</locale-config>

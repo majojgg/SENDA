@@ -105,7 +105,7 @@
   "sinOfertasTitulo": "No offers within that budget",
   "sinOfertasDetalle": "Raise the budget or remove a filter to see more options.",
   "quitarFiltros": "Clear filters",
-  "nOpciones": "{count, plural, =1{1 option} other{{count} options}}",
+  "nOpciones": "{count, plural, =0{No options} =1{1 option} other{{count} options}}",
   "avisoColegiatura": "Tuition only: transport, housing and materials are not included. Data checked in {fecha}; confirm it with each institution.",
   "detalleSubtitulo": "Steven's screen 2 · total cost and bus",
   "noSePudoGuardar": "Could not save: {error}",
@@ -147,5 +147,27 @@
   "modalidad": "Mode of study",
   "presupuestoSemestre": "Budget per semester",
   "sinLimite": "No limit",
-  "hastaMonto": "Up to {monto}"
+  "hastaMonto": "Up to {monto}",
+  "idiomaTooltip": "Change language",
+  "idiomaTelefono": "Phone language",
+  "idiomaEspanol": "Español",
+  "idiomaIngles": "English",
+  "muestraTooltip": "Type specimen",
+  "muestraTitulo": "Type specimen",
+  "muestraSubtitulo": "The client's font, bundled with the app",
+  "muestraTitulos": "Headings · Fredoka",
+  "muestraCuerpo": "Body text · Nunito Sans",
+  "muestraPeso": "{familia} · weight {peso}",
+  "muestraFrase": "Which degree suits you? Brote is with you: jaguar, quiz, café.",
+  "muestraNota": "Each weight is its own file, declared with its weight in pubspec.yaml: bold is real, not synthesized. The family comes from the theme (fontFamily in ThemeData).",
+  "@muestraPeso": {
+    "placeholders": {
+      "familia": {
+        "type": "String"
+      },
+      "peso": {
+        "type": "int"
+      }
+    }
+  }
 }

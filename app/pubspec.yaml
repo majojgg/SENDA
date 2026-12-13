@@ -52,6 +52,14 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  # Genera el ícono de la app (mipmap-*/ic_launcher.png) desde Brote: dart run flutter_launcher_icons
+  flutter_launcher_icons: ^0.14.4
+
+# Ícono de la app (ítem 12 de la GTA S7). La imagen fuente no se empaqueta como asset.
+flutter_launcher_icons:
+  image_path: disenio/brote.png
+  android: true
+  ios: false
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -67,20 +75,38 @@ flutter:
   # Genera AppLocalizations desde lib/l10n/*.arb (configuración en l10n.yaml).
   generate: true
 
+  # Cada carpeta que usa la app. Las variantes de densidad (2.0x/ y 3.0x/) no se
+  # declaran aparte: Flutter las encuentra solas junto a la imagen base y elige la
+  # que corresponde al devicePixelRatio del teléfono. Las rutas se piden desde
+  # lib/core/recursos.dart (clase Imagenes), nunca escritas en una pantalla.
   assets:
     - assets/images/
     - assets/api/
     - assets/api/en/
 
-  # Fuentes del prototipo (Google Fonts, licencia OFL), incluidas en la app
-  # para que se vean igual sin internet.
+  # Fuentes del cliente (Google Fonts, licencia SIL OFL 1.1: assets/fonts/OFL-*.txt),
+  # empaquetadas para que se vean igual sin internet. Un archivo estático por cada
+  # peso que usa el tema, con su weight, para que la negrita sea real y no simulada.
+  # Los archivos solo traen los caracteres del español y el inglés (latín).
   fonts:
     - family: Fredoka
       fonts:
-        - asset: assets/fonts/Fredoka.ttf
+        - asset: assets/fonts/Fredoka-SemiBold.ttf
+          weight: 600
     - family: NunitoSans
       fonts:
-        - asset: assets/fonts/NunitoSans.ttf
+        - asset: assets/fonts/NunitoSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NunitoSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NunitoSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NunitoSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/NunitoSans-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/NunitoSans-Black.ttf
+          weight: 900
 
   # To add assets to your application, add an assets section, like this:
   # assets:
