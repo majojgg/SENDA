@@ -784,5 +784,20 @@
   "muestraNota": "Cada peso es un archivo propio, declarado con su weight en pubspec.yaml: la negrita es real, no simulada. La familia sale del tema (fontFamily en ThemeData).",
   "@muestraNota": {
     "description": "Nota al pie de la muestra: por qué la negrita es real."
+  },
+  "carrerasFavoritas": "{count, plural, =0{Aún no marcas carreras favoritas} =1{1 carrera favorita} other{{count} carreras favoritas}}",
+  "@carrerasFavoritas": {
+    "description": "Mis carreras: cuántas carreras marcó el estudiante como favoritas. Plural: 0, 1 y varias.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "marcarFavorita": "Marcar {carrera} como favorita",
+  "@marcarFavorita": {
+    "description": "Tooltip del botón que marca una carrera como favorita.",
+    "placeholders": {"carrera": {"type": "String"}}
+  },
+  "quitarFavorita": "Quitar {carrera} de favoritas",
+  "@quitarFavorita": {
+    "description": "Tooltip del botón que quita una carrera de favoritas.",
+    "placeholders": {"carrera": {"type": "String"}}
   }
 }

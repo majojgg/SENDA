@@ -171,5 +171,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "carrerasFavoritas": "{count, plural, =0{No favorite careers yet} =1{1 favorite career} other{{count} favorite careers}}",
+  "marcarFavorita": "Add {carrera} to favorites",
+  "quitarFavorita": "Remove {carrera} from favorites"
 }

@@ -42,6 +42,16 @@ class _MisCarrerasScreenState extends State<MisCarrerasScreen> with RecargarAlCa
   PerfilRiasec? _perfil;
   String _mensajeError = '';
 
+  /// Ids de las carreras marcadas como favoritas. Vive aquí, y no en la lista,
+  /// para que no se pierda cuando la pantalla vuelve a cargar al cambiar de idioma.
+  final Set<String> _favoritas = {};
+
+  void _alternarFavorita(String id) {
+    setState(() {
+      if (!_favoritas.remove(id)) _favoritas.add(id);
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -127,15 +137,21 @@ class _MisCarrerasScreenState extends State<MisCarrerasScreen> with RecargarAlCa
       case _Estado.datos:
         return RefreshIndicator(
           onRefresh: _cargar,
-          child: _Datos(perfil: _perfil!),
+          child: _Datos(
+            perfil: _perfil!,
+            favoritas: _favoritas,
+            alAlternar: _alternarFavorita,
+          ),
         );
     }
   }
 }
 
 class _Datos extends StatelessWidget {
-  const _Datos({required this.perfil});
+  const _Datos({required this.perfil, required this.favoritas, required this.alAlternar});
   final PerfilRiasec perfil;
+  final Set<String> favoritas;
+  final ValueChanged<String> alAlternar;
 
   @override
   Widget build(BuildContext context) {
@@ -147,9 +163,20 @@ class _Datos extends StatelessWidget {
         _TarjetaRadar(perfil: perfil, dominante: dominante),
         const SizedBox(height: 16),
         Text(context.t.tuTop3, style: SendaTexto.titulo(context, size: 20)),
+        const SizedBox(height: 4),
+        // Plural ICU del ARB: 0, 1 y varias.
+        Text(
+          context.t.carrerasFavoritas(perfil.top3.where((c) => favoritas.contains(c.id)).length),
+          style: SendaTexto.cuerpo(size: 13, color: context.colores.onSurfaceVariant),
+        ),
         const SizedBox(height: 10),
         for (var i = 0; i < perfil.top3.length; i++) ...[
-          _TarjetaCarrera(posicion: i + 1, carrera: perfil.top3[i]),
+          _TarjetaCarrera(
+            posicion: i + 1,
+            carrera: perfil.top3[i],
+            favorita: favoritas.contains(perfil.top3[i].id),
+            alAlternar: () => alAlternar(perfil.top3[i].id),
+          ),
           const SizedBox(height: 14),
         ],
         Padding(
@@ -280,9 +307,16 @@ class _Radar extends StatelessWidget {
 }
 
 class _TarjetaCarrera extends StatelessWidget {
-  const _TarjetaCarrera({required this.posicion, required this.carrera});
+  const _TarjetaCarrera({
+    required this.posicion,
+    required this.carrera,
+    required this.favorita,
+    required this.alAlternar,
+  });
   final int posicion;
   final CarreraRecomendada carrera;
+  final bool favorita;
+  final VoidCallback alAlternar;
 
   @override
   Widget build(BuildContext context) {
@@ -344,6 +378,19 @@ class _TarjetaCarrera extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(child: Text(carrera.explicacion, style: SendaTexto.cuerpo(size: 14, peso: 600))),
               ],
+            ),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: IconButton(
+              tooltip: favorita
+                  ? context.t.quitarFavorita(carrera.nombre)
+                  : context.t.marcarFavorita(carrera.nombre),
+              onPressed: alAlternar,
+              icon: Icon(
+                favorita ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                color: context.colores.primary,
+              ),
             ),
           ),
         ],
