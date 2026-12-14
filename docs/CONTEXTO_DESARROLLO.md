@@ -116,7 +116,7 @@ adb shell settings put system accelerometer_rotation 0 && adb shell settings put
 
 - **Cada integrante defiende su pantalla** en GPE S6 (cambiar modo, girar, subir la letra, explicar una línea de su
   código). Conviene abrir tu pantalla en oscuro, en horizontal y con letra al máximo antes de la clase.
-- La carpeta `app/ios/` y el cambio en `analysis_options.yaml` **no están en el repositorio** (son de pruebas locales en
-  iPhone); no los subas por accidente.
+- La carpeta `app/ios/` **ya está en el repositorio** (desde el 14-dic-2026), sin equipo de firma: cada persona elige el
+  suyo en Xcode. No subas ese cambio de `project.pbxproj`.
 - Los PDF y el video de las entregas no se suben al repositorio.
 - Contraste: se calculó con la fórmula WCAG; si el docente lo pide con Accessibility Scanner, hay que medirlo en un teléfono.

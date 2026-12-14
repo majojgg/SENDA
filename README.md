@@ -82,6 +82,22 @@ La lista sale de `.vscode/launch.json`.
 Con `maria`, `aurora` o `steven` (sin número) se abre el menú de las pantallas de esa persona; `maria2`, `aurora2` y
 `steven2` abren la segunda pantalla de apoyo.
 
+## Cómo correr el proyecto en un iPhone
+
+Se necesita una Mac con Xcode. En el iPhone: Ajustes → Privacidad y seguridad → **Modo de desarrollador**.
+
+1. Clona el repositorio, entra a `SENDA/app` y corre `flutter pub get`.
+2. Abre `ios/Runner.xcworkspace` en Xcode → Runner → **Signing & Capabilities** → elige tu **Team** (tu cuenta de Apple).
+   Si Xcode dice que el identificador `ec.edu.uide.senda` no está disponible, cámbialo (por ejemplo, `ec.edu.uide.senda.tunombre`).
+3. Conecta el iPhone por cable y corre:
+
+```bash
+flutter run --release
+```
+
+No subas al repositorio el cambio de `project.pbxproj` con tu equipo. Con una cuenta de Apple gratuita la app deja de abrir a
+los 7 días y hay que instalarla otra vez.
+
 ## Las pantallas
 
 Cada integrante tiene su carpeta en `app/lib/screens/` con su pantalla y una guía `LEEME.md`
