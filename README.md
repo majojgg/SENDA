@@ -9,13 +9,35 @@ Proyecto integrador del quinto nivel · UIDE Sede Loja · Grupo 4 · Cliente pil
 
 | Carpeta | Contenido |
 |---|---|
-| `app/` | App Flutter (Android). Fase I: pantallas con API simulada |
+| `app/` | App Flutter (Android): la app de Senda (`lib/app/`) y las pantallas de la Fase I con API simulada |
 | `backend/` | Cloud Functions en Python, reglas de Firestore y prompts del tutor (**Fase II: todavía vacío**) |
 | `modelo/` | Cuaderno de Colab (KDD), modelos `.pkl` y perfiles de carreras en JSON (se va llenando) |
 | `docs/` | Informe de la Fase I, figuras, capturas, vista previa de pantallas, generador del informe y la presentación (`docs/presentacion/index.html`, con su `guion.md`) |
 
 Para ponerte al día con los cambios de las semanas 4 a 6 (navegación, refactor, tema y diseño adaptable) lee
 [`docs/CONTEXTO_DESARROLLO.md`](docs/CONTEXTO_DESARROLLO.md).
+
+## La app
+
+Al abrirla: bienvenida → registro (con autorización del representante para menores) → **Senda** (saludo, reto rápido y camino
+de cinco sesiones), **Brote** (sesión guiada), **Perfil** (radar RIASEC) y **Carreras** (top 3, ficha y «¿Dónde estudiar?»).
+Sigue las pantallas del prototipo.
+
+| Qué es real hoy | Qué falta (necesita servidor) |
+|---|---|
+| Cuenta en el teléfono (la contraseña se guarda con PBKDF2, nunca en claro) | Firebase Authentication y consentimiento firmado del representante |
+| Perfil, top 3 y explicaciones calculados con las respuestas del estudiante; el avance se conserva | Random Forest y Firestore |
+| Modo guiado sin IA | Tutor con Claude desde Cloud Functions |
+| Aviso de apoyo (DECE y 911) ante frases de riesgo en el texto libre | Alerta al orientador y panel del DECE |
+| Ofertas del dataset D4 y opciones guardadas | Actualización del catálogo sin publicar una versión nueva |
+
+**Pendiente de validar antes de usarlo con estudiantes:** el cuestionario (`app/assets/datos/sesiones.json`, no es un test
+psicométrico validado), el código Holland de cada carrera (`carreras.json`, provisional) y la lista de frases de riesgo
+(`riesgo.json`). El catálogo solo tiene las 11 carreras con oferta registrada en D4.
+
+**Cálculo.** Puntaje por tipo = lo elegido ÷ lo máximo que se podía elegir × 100. Afinidad = similitud de coseno entre el
+perfil y el código de la carrera, ambos centrados en su media, llevada a 0–100. El presupuesto y la modalidad de la sesión 5
+ponen primero las carreras al alcance.
 
 ## Requisitos
 
@@ -39,14 +61,15 @@ git clone https://github.com/majojgg/SENDA.git
 cd SENDA/app
 flutter pub get
 flutter devices          # el teléfono debe aparecer en la lista
-flutter run              # abre la portada con los tres integrantes
+flutter run              # abre la app de Senda
 ```
 
 Si ya lo tienes clonado, antes de empezar: `git pull`. Si hay varios dispositivos, agrega `-d <id>` (el id sale en `flutter devices`).
 
-Para ir directo a tu pantalla, sin pasar por la portada:
+Las pantallas de la Fase I (para las defensas) siguen disponibles:
 
 ```bash
+flutter run --dart-define=PANTALLA=demo      # portada con los tres integrantes
 flutter run --dart-define=PANTALLA=maria1    # María · Mis carreras
 flutter run --dart-define=PANTALLA=aurora1   # Aurora · Sesión con el tutor
 flutter run --dart-define=PANTALLA=steven1   # Steven · ¿Dónde estudiar?

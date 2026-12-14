@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'app/app_real.dart';
+import 'app/datos/almacen.dart';
+import 'app/datos/catalogo.dart';
+import 'app/estado.dart';
 import 'core/idioma.dart';
 import 'services/servicios.dart';
 import 'tema/tema_app.dart';
@@ -8,16 +12,29 @@ import 'screens/integrantes.dart';
 import 'screens/menu_integrante_screen.dart';
 import 'screens/muestra_tipografica_screen.dart';
 
-/// Para abrir directamente lo tuyo, sin pasar por la portada:
+/// Sin variables se abre la app de Senda (bienvenida, cuenta, sesiones y carreras).
+/// Las pantallas de la Fase I, con la API simulada, siguen disponibles para las defensas:
+///   flutter run --dart-define=PANTALLA=demo      portada con los tres integrantes
 ///   flutter run --dart-define=PANTALLA=maria     menú «María: mis 2 pantallas»
 ///   flutter run --dart-define=PANTALLA=maria1    solo Mis carreras
 ///   flutter run --dart-define=PANTALLA=maria2    solo Ficha de carrera
 ///   (igual con aurora1/aurora2 y steven1/steven2)
 ///   flutter run --dart-define=PANTALLA=tipografia  muestra tipográfica (GPE S7)
-/// Sin la variable se abre la portada con los tres integrantes.
 const _pantalla = String.fromEnvironment('PANTALLA');
 
-void main() => runApp(const SendaApp());
+Future<void> main() async {
+  if (_pantalla.isNotEmpty) return runApp(const SendaApp());
+
+  WidgetsFlutterBinding.ensureInitialized();
+  final datos = await Almacen.abrir();
+  final catalogo = await Catalogo.cargar();
+  if (datos.idioma != null) idiomaElegido.value = Locale(datos.idioma!);
+  idiomaElegido.addListener(() {
+    datos.idioma = idiomaElegido.value?.languageCode;
+    datos.guardar();
+  });
+  runApp(AppReal(estado: EstadoSenda(catalogo: catalogo, datos: datos)));
+}
 
 class SendaApp extends StatelessWidget {
   const SendaApp({super.key});

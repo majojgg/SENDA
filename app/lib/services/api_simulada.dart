@@ -23,7 +23,17 @@ class ApiSimulada {
     this.retardo = const Duration(milliseconds: 1200),
     this.retardoLento = const Duration(seconds: 4),
     AssetBundle? bundle,
-  }) : _bundle = bundle ?? rootBundle;
+    this.demo = true,
+    Set<String>? guardadas,
+    this.alGuardar,
+  })  : _bundle = bundle ?? rootBundle,
+        _guardadas = guardadas ?? {};
+
+  /// false en la app real: se ocultan el menú del frasco y los modos de demostración.
+  final bool demo;
+
+  /// La app real guarda en el teléfono las ofertas marcadas.
+  final VoidCallback? alGuardar;
 
   /// Instancia compartida por las tres pantallas de la demo.
   static final ApiSimulada instancia = ApiSimulada();
@@ -40,7 +50,7 @@ class ApiSimulada {
   int _siguientePregunta = 0;
 
   /// Ofertas que el estudiante guardó (en Fase II vivirán en Firestore).
-  final Set<String> _guardadas = {};
+  final Set<String> _guardadas;
 
   late final http.Client cliente = MockClient(_manejar);
 
@@ -71,6 +81,7 @@ class ApiSimulada {
       final id = ruta.substring('/ofertas/'.length, ruta.length - '/guardada'.length);
       final guardada = (jsonDecode(peticion.body) as Map<String, dynamic>)['guardada'] == true;
       guardada ? _guardadas.add(id) : _guardadas.remove(id);
+      alGuardar?.call();
       return _oferta(id, ModoApi.normal);
     }
     if (peticion.method == 'GET' && ruta.startsWith('/ofertas/')) {

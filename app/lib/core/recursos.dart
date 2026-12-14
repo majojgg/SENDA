@@ -33,3 +33,12 @@ class DatosApi {
   static String ruta(String archivo, String idioma) =>
       idioma == 'en' ? '$carpetaIngles$archivo' : '$carpeta$archivo';
 }
+
+/// Contenido fijo de la app: cuestionario, catálogo de carreras y frases de riesgo.
+class DatosSenda {
+  DatosSenda._();
+
+  static const sesiones = 'assets/datos/sesiones.json';
+  static const carreras = 'assets/datos/carreras.json';
+  static const riesgo = 'assets/datos/riesgo.json';
+}

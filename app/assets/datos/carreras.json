@@ -1,0 +1,269 @@
+{
+ "nota": "Carreras con oferta en D4. El código Holland (RIASEC) es provisional, asignado por el equipo: pendiente de validar con O*NET y el DECE. Los temas de estudio son referenciales.",
+ "carreras": [
+  {
+   "id": "psicologia",
+   "nombre": {
+    "es": "Psicología Clínica",
+    "en": "Clinical Psychology"
+   },
+   "codigo": "SIA",
+   "semestres": 8,
+   "oferta": "Psicología Clínica",
+   "temas": {
+    "es": [
+     "Procesos psicológicos",
+     "Evaluación psicológica",
+     "Intervención y terapia",
+     "Ética profesional"
+    ],
+    "en": [
+     "Psychological processes",
+     "Psychological assessment",
+     "Intervention and therapy",
+     "Professional ethics"
+    ]
+   }
+  },
+  {
+   "id": "marketing",
+   "nombre": {
+    "es": "Marketing",
+    "en": "Marketing"
+   },
+   "codigo": "EAC",
+   "semestres": 8,
+   "oferta": "Marketing",
+   "temas": {
+    "es": [
+     "Comportamiento del consumidor",
+     "Publicidad y marca",
+     "Investigación de mercados",
+     "Marketing digital"
+    ],
+    "en": [
+     "Consumer behaviour",
+     "Advertising and branding",
+     "Market research",
+     "Digital marketing"
+    ]
+   }
+  },
+  {
+   "id": "sistemas",
+   "nombre": {
+    "es": "Ingeniería en Sistemas de Información",
+    "en": "Information Systems Engineering"
+   },
+   "codigo": "ICR",
+   "semestres": 8,
+   "oferta": "Ingeniería en Sistemas de Información",
+   "temas": {
+    "es": [
+     "Programación",
+     "Bases de datos",
+     "Redes y seguridad",
+     "Gestión de proyectos"
+    ],
+    "en": [
+     "Programming",
+     "Databases",
+     "Networks and security",
+     "Project management"
+    ]
+   }
+  },
+  {
+   "id": "derecho",
+   "nombre": {
+    "es": "Derecho",
+    "en": "Law"
+   },
+   "codigo": "ESI",
+   "semestres": 8,
+   "oferta": "Derecho",
+   "temas": {
+    "es": [
+     "Derecho constitucional",
+     "Derecho civil y penal",
+     "Argumentación",
+     "Práctica procesal"
+    ],
+    "en": [
+     "Constitutional law",
+     "Civil and criminal law",
+     "Argumentation",
+     "Court practice"
+    ]
+   }
+  },
+  {
+   "id": "contabilidad",
+   "nombre": {
+    "es": "Contabilidad",
+    "en": "Accounting"
+   },
+   "codigo": "CEI",
+   "semestres": null,
+   "oferta": "Contabilidad",
+   "temas": {
+    "es": [
+     "Contabilidad general",
+     "Costos",
+     "Tributación",
+     "Auditoría"
+    ],
+    "en": [
+     "General accounting",
+     "Cost accounting",
+     "Taxation",
+     "Auditing"
+    ]
+   }
+  },
+  {
+   "id": "agroecologia",
+   "nombre": {
+    "es": "Agroecología",
+    "en": "Agroecology"
+   },
+   "codigo": "RIS",
+   "semestres": null,
+   "oferta": "Agroecología",
+   "temas": {
+    "es": [
+     "Suelos y agua",
+     "Cultivos sostenibles",
+     "Manejo de plagas",
+     "Producción comunitaria"
+    ],
+    "en": [
+     "Soil and water",
+     "Sustainable crops",
+     "Pest management",
+     "Community production"
+    ]
+   }
+  },
+  {
+   "id": "mecanica",
+   "nombre": {
+    "es": "Mecánica Automotriz",
+    "en": "Automotive Mechanics"
+   },
+   "codigo": "RCI",
+   "semestres": null,
+   "oferta": "Mecánica Automotriz",
+   "temas": {
+    "es": [
+     "Motores",
+     "Sistemas eléctricos",
+     "Diagnóstico",
+     "Seguridad en el taller"
+    ],
+    "en": [
+     "Engines",
+     "Electrical systems",
+     "Diagnostics",
+     "Workshop safety"
+    ]
+   }
+  },
+  {
+   "id": "alimentos",
+   "nombre": {
+    "es": "Procesamiento de Alimentos",
+    "en": "Food Processing"
+   },
+   "codigo": "RIC",
+   "semestres": 5,
+   "oferta": "Procesamiento de Alimentos",
+   "temas": {
+    "es": [
+     "Química de alimentos",
+     "Higiene e inocuidad",
+     "Procesos de producción",
+     "Control de calidad"
+    ],
+    "en": [
+     "Food chemistry",
+     "Hygiene and safety",
+     "Production processes",
+     "Quality control"
+    ]
+   }
+  },
+  {
+   "id": "educacion",
+   "nombre": {
+    "es": "Educación Básica",
+    "en": "Basic Education"
+   },
+   "codigo": "SAC",
+   "semestres": null,
+   "oferta": "Educación Básica",
+   "temas": {
+    "es": [
+     "Pedagogía",
+     "Desarrollo infantil",
+     "Didáctica de las materias",
+     "Prácticas en el aula"
+    ],
+    "en": [
+     "Teaching methods",
+     "Child development",
+     "Subject teaching",
+     "Classroom practice"
+    ]
+   }
+  },
+  {
+   "id": "promocion",
+   "nombre": {
+    "es": "Promoción Social Comunitaria",
+    "en": "Community Social Development"
+   },
+   "codigo": "SEA",
+   "semestres": null,
+   "oferta": "Promoción Social Comunitaria",
+   "temas": {
+    "es": [
+     "Trabajo con comunidades",
+     "Proyectos sociales",
+     "Participación ciudadana",
+     "Comunicación"
+    ],
+    "en": [
+     "Community work",
+     "Social projects",
+     "Civic participation",
+     "Communication"
+    ]
+   }
+  },
+  {
+   "id": "cultural",
+   "nombre": {
+    "es": "Gestión Cultural",
+    "en": "Cultural Management"
+   },
+   "codigo": "AES",
+   "semestres": null,
+   "oferta": "Gestión Cultural",
+   "temas": {
+    "es": [
+     "Patrimonio",
+     "Producción de eventos",
+     "Proyectos culturales",
+     "Difusión"
+    ],
+    "en": [
+     "Heritage",
+     "Event production",
+     "Cultural projects",
+     "Outreach"
+    ]
+   }
+  }
+ ]
+}

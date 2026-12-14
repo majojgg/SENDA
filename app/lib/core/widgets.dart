@@ -55,7 +55,7 @@ class BroteAvatar extends StatelessWidget {
       height: tamano,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: context.colores.secondary, width: 2),
+        border: Border.all(color: context.colores.primaryContainer, width: 2),
       ),
       child: ClipOval(
         child: Image.asset(
@@ -172,6 +172,7 @@ class MenuModoDemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!api.demo) return const SizedBox.shrink();
     return ValueListenableBuilder<ModoApi>(
       valueListenable: api.modo,
       builder: (context, actual, _) => PopupMenuButton<ModoApi>(

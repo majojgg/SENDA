@@ -115,7 +115,7 @@ class _DondeEstudiarScreenState extends State<DondeEstudiarScreen> with Recargar
               padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
               child: EncabezadoPantalla(
                 titulo: context.t.dondeEstudiarTitulo,
-                subtitulo: context.t.dondeEstudiarSubtitulo,
+                subtitulo: _api.demo ? context.t.dondeEstudiarSubtitulo : context.t.appDesdeCatacocha,
                 accion: MenuModoDemo(api: _api, alCambiar: _cargar),
               ),
             ),

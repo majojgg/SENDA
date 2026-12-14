@@ -34,7 +34,7 @@ ThemeData _construirTema(Brightness brillo) {
           onPrimaryContainer: const Color(0xFF1F4A33),
           secondaryContainer: const Color(0xFFEEF5E4),
           onSecondaryContainer: const Color(0xFF2F5D43),
-          surface: const Color(0xFFFBF8EF),
+          surface: const Color(0xFFF7FBF1),
           surfaceContainerLow: const Color(0xFFFFFFFF),
           onSurface: const Color(0xFF1F4A33),
           onSurfaceVariant: const Color(0xFF4F6B59),

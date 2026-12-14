@@ -1,0 +1,1222 @@
+{
+ "nota": "Cuestionario de orientación elaborado por el equipo para el modo guiado (sin IA). No es un test psicométrico validado: pendiente de revisión con el DECE.",
+ "sesiones": [
+  {
+   "sesion": 1,
+   "titulo": {
+    "es": "Tus gustos",
+    "en": "What you enjoy"
+   },
+   "saludo": {
+    "es": "¡Hola! Soy Brote. Empecemos por lo que disfrutas. No hay respuestas correctas, solo las tuyas.",
+    "en": "Hi! I'm Brote. Let's start with what you enjoy. There are no right answers, only yours."
+   },
+   "preguntas": [
+    {
+     "id": "s1p1",
+     "texto": {
+      "es": "Tienes una tarde libre. ¿Qué haces?",
+      "en": "You have a free afternoon. What do you do?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Arreglo o armo algo",
+        "en": "I fix or build something"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Investigo un tema que me intriga",
+        "en": "I look into something that intrigues me"
+       },
+       "pesos": {
+        "I": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Dibujo, escribo o hago música",
+        "en": "I draw, write or make music"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Paso tiempo ayudando a alguien",
+        "en": "I spend time helping someone"
+       },
+       "pesos": {
+        "S": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1p2",
+     "texto": {
+      "es": "En una feria del colegio, ¿de qué te encargas?",
+      "en": "At a school fair, what do you take on?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Vender y convencer a la gente",
+        "en": "Selling and persuading people"
+       },
+       "pesos": {
+        "E": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Llevar las cuentas y el orden",
+        "en": "Keeping the accounts and order"
+       },
+       "pesos": {
+        "C": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Montar el puesto",
+        "en": "Setting up the stand"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Diseñar el cartel",
+        "en": "Designing the poster"
+       },
+       "pesos": {
+        "A": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1p3",
+     "texto": {
+      "es": "¿Qué video verías hasta el final?",
+      "en": "Which video would you watch to the end?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Cómo funciona el cerebro",
+        "en": "How the brain works"
+       },
+       "pesos": {
+        "I": 2,
+        "S": 1
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Cómo alguien creó su negocio",
+        "en": "How someone built a business"
+       },
+       "pesos": {
+        "E": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Cómo se repara un motor",
+        "en": "How to repair an engine"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Cómo organizar bien tu dinero",
+        "en": "How to organise your money"
+       },
+       "pesos": {
+        "C": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1p4",
+     "texto": {
+      "es": "Un amigo tiene un problema. ¿Qué sueles hacer?",
+      "en": "A friend has a problem. What do you usually do?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Lo escucho y lo acompaño",
+        "en": "I listen and keep them company"
+       },
+       "pesos": {
+        "S": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Busco la causa del problema",
+        "en": "I look for the cause"
+       },
+       "pesos": {
+        "I": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Armo un plan paso a paso",
+        "en": "I draw up a step-by-step plan"
+       },
+       "pesos": {
+        "C": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Lo animo a dar el paso",
+        "en": "I push them to take the step"
+       },
+       "pesos": {
+        "E": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1p5",
+     "texto": {
+      "es": "¿Qué te gustaría que dijeran de ti?",
+      "en": "What would you like people to say about you?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Que soy creativo",
+        "en": "That I'm creative"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Que soy hábil con las manos",
+        "en": "That I'm good with my hands"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Que sé liderar",
+        "en": "That I can lead"
+       },
+       "pesos": {
+        "E": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Que se puede contar conmigo",
+        "en": "That they can count on me"
+       },
+       "pesos": {
+        "S": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s1p6",
+     "texto": {
+      "es": "¿Qué tarea harías sin que te la pidan?",
+      "en": "Which task would you do without being asked?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Ordenar archivos o apuntes",
+        "en": "Sorting files or notes"
+       },
+       "pesos": {
+        "C": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Resolver un acertijo difícil",
+        "en": "Solving a hard puzzle"
+       },
+       "pesos": {
+        "I": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Decorar un espacio",
+        "en": "Decorating a space"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Cuidar plantas o animales",
+        "en": "Looking after plants or animals"
+       },
+       "pesos": {
+        "R": 2,
+        "S": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sesion": 2,
+   "titulo": {
+    "es": "Materias y habilidades",
+    "en": "Subjects and skills"
+   },
+   "saludo": {
+    "es": "Hoy hablamos de lo que aprendes en clase y de lo que se te da bien.",
+    "en": "Today we talk about your classes and what you are good at."
+   },
+   "preguntas": [
+    {
+     "id": "s2p1",
+     "texto": {
+      "es": "¿Qué materia disfrutas más?",
+      "en": "Which subject do you enjoy most?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Matemática o Física",
+        "en": "Maths or Physics"
+       },
+       "pesos": {
+        "I": 2,
+        "C": 1
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Lengua, Literatura o Arte",
+        "en": "Language, Literature or Art"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Estudios Sociales o Cívica",
+        "en": "Social Studies or Civics"
+       },
+       "pesos": {
+        "S": 1,
+        "E": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Biología o Química",
+        "en": "Biology or Chemistry"
+       },
+       "pesos": {
+        "I": 2,
+        "R": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2p2",
+     "texto": {
+      "es": "En un trabajo en grupo, ¿qué parte haces mejor?",
+      "en": "In group work, which part do you do best?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Exponer y defender la idea",
+        "en": "Presenting and defending the idea"
+       },
+       "pesos": {
+        "E": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Ordenar datos en tablas",
+        "en": "Putting data into tables"
+       },
+       "pesos": {
+        "C": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Hacer la maqueta o el experimento",
+        "en": "Making the model or experiment"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Integrar al que se queda atrás",
+        "en": "Including whoever falls behind"
+       },
+       "pesos": {
+        "S": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2p3",
+     "texto": {
+      "es": "¿Qué se te hace más fácil?",
+      "en": "What comes most easily to you?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Explicar algo con paciencia",
+        "en": "Explaining something patiently"
+       },
+       "pesos": {
+        "S": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Imaginar algo que no existe",
+        "en": "Imagining something new"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Usar herramientas",
+        "en": "Using tools"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Entender por qué pasa algo",
+        "en": "Understanding why something happens"
+       },
+       "pesos": {
+        "I": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2p4",
+     "texto": {
+      "es": "Si el colegio abre un club, ¿a cuál entras?",
+      "en": "If school opens a club, which do you join?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Ciencia y tecnología",
+        "en": "Science and technology"
+       },
+       "pesos": {
+        "I": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Emprendimiento",
+        "en": "Entrepreneurship"
+       },
+       "pesos": {
+        "E": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Teatro, danza o diseño",
+        "en": "Theatre, dance or design"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Huerto o taller",
+        "en": "Garden or workshop"
+       },
+       "pesos": {
+        "R": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2p5",
+     "texto": {
+      "es": "¿Qué haces cuando te dan instrucciones detalladas?",
+      "en": "What do you do with detailed instructions?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Las sigo con cuidado, me gusta el orden",
+        "en": "I follow them carefully, I like order"
+       },
+       "pesos": {
+        "C": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Busco otra forma de hacerlo",
+        "en": "I look for another way"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Pregunto el porqué",
+        "en": "I ask why"
+       },
+       "pesos": {
+        "I": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Reparto las tareas entre todos",
+        "en": "I share the tasks out"
+       },
+       "pesos": {
+        "E": 2,
+        "S": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sesion": 3,
+   "titulo": {
+    "es": "Tus metas",
+    "en": "Your goals"
+   },
+   "saludo": {
+    "es": "Hoy miramos hacia adelante: lo que te gustaría lograr.",
+    "en": "Today we look ahead: what you would like to achieve."
+   },
+   "preguntas": [
+    {
+     "id": "s3p1",
+     "texto": {
+      "es": "Dentro de diez años, ¿qué te haría sentir orgullo?",
+      "en": "In ten years, what would make you proud?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Tener mi propio negocio",
+        "en": "Running my own business"
+       },
+       "pesos": {
+        "E": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Haber ayudado a muchas personas",
+        "en": "Having helped many people"
+       },
+       "pesos": {
+        "S": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Haber creado una obra propia",
+        "en": "Having created work of my own"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Haber descubierto o resuelto algo",
+        "en": "Having discovered or solved something"
+       },
+       "pesos": {
+        "I": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3p2",
+     "texto": {
+      "es": "¿Qué problema de tu comunidad atenderías primero?",
+      "en": "Which community problem would you tackle first?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "El cuidado del campo y el agua",
+        "en": "Caring for farmland and water"
+       },
+       "pesos": {
+        "R": 2,
+        "I": 1
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "La educación de los niños",
+        "en": "Children's education"
+       },
+       "pesos": {
+        "S": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Que se conozca nuestra cultura",
+        "en": "Making our culture known"
+       },
+       "pesos": {
+        "A": 2,
+        "E": 1
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Que los negocios locales crezcan",
+        "en": "Helping local businesses grow"
+       },
+       "pesos": {
+        "E": 2,
+        "C": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3p3",
+     "texto": {
+      "es": "¿Cómo te imaginas tu lugar de trabajo?",
+      "en": "How do you picture your workplace?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Una oficina ordenada",
+        "en": "A tidy office"
+       },
+       "pesos": {
+        "C": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Un taller o el campo",
+        "en": "A workshop or the countryside"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Un laboratorio o frente a una computadora",
+        "en": "A lab or a computer"
+       },
+       "pesos": {
+        "I": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Un aula o un consultorio",
+        "en": "A classroom or a consulting room"
+       },
+       "pesos": {
+        "S": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3p4",
+     "texto": {
+      "es": "¿Qué logro te emociona más?",
+      "en": "Which achievement excites you most?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Convencer a otros de una buena idea",
+        "en": "Winning others over to a good idea"
+       },
+       "pesos": {
+        "E": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Que todo cuadre sin errores",
+        "en": "Everything adding up with no errors"
+       },
+       "pesos": {
+        "C": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Que algo que arreglé funcione",
+        "en": "Something I fixed working again"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Que alguien sienta algo con lo que hice",
+        "en": "Someone feeling something through my work"
+       },
+       "pesos": {
+        "A": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3p5",
+     "texto": {
+      "es": "¿Qué quisieras seguir aprendiendo toda la vida?",
+      "en": "What would you keep learning all your life?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Cómo pensamos y sentimos",
+        "en": "How we think and feel"
+       },
+       "pesos": {
+        "S": 1,
+        "I": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Tecnología",
+        "en": "Technology"
+       },
+       "pesos": {
+        "I": 2,
+        "R": 1
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Leyes y cómo se organiza la sociedad",
+        "en": "Law and how society is organised"
+       },
+       "pesos": {
+        "E": 2,
+        "S": 1
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Números y finanzas",
+        "en": "Numbers and finance"
+       },
+       "pesos": {
+        "C": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sesion": 4,
+   "titulo": {
+    "es": "Valores y estilo de vida",
+    "en": "Values and lifestyle"
+   },
+   "saludo": {
+    "es": "Hoy hablamos de tus valores y del estilo de vida que quieres.",
+    "en": "Today we talk about your values and the life you want."
+   },
+   "preguntas": [
+    {
+     "id": "s4p1",
+     "texto": {
+      "es": "Imagina un día normal de trabajo. ¿Lo pasas sobre todo con…?",
+      "en": "Picture a normal working day. You spend it mostly with…?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Personas",
+        "en": "People"
+       },
+       "pesos": {
+        "S": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Ideas",
+        "en": "Ideas"
+       },
+       "pesos": {
+        "I": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Algo que construyo con mis manos",
+        "en": "Something I build with my hands"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Documentos y datos",
+        "en": "Documents and data"
+       },
+       "pesos": {
+        "C": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4p2",
+     "texto": {
+      "es": "¿Qué te importa más al elegir trabajo?",
+      "en": "What matters most when choosing a job?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Ayudar a otros",
+        "en": "Helping others"
+       },
+       "pesos": {
+        "S": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Crear algo nuevo",
+        "en": "Creating something new"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Ganar bien",
+        "en": "Earning well"
+       },
+       "pesos": {
+        "E": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Tener estabilidad",
+        "en": "Having stability"
+       },
+       "pesos": {
+        "C": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4p3",
+     "texto": {
+      "es": "¿Qué ambiente prefieres?",
+      "en": "Which environment do you prefer?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Al aire libre",
+        "en": "Outdoors"
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Tranquilo para concentrarme",
+        "en": "Quiet, so I can focus"
+       },
+       "pesos": {
+        "I": 2,
+        "C": 1
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Libre, sin horarios rígidos",
+        "en": "Free, without rigid hours"
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Movido y con retos",
+        "en": "Busy and challenging"
+       },
+       "pesos": {
+        "E": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4p4",
+     "texto": {
+      "es": "Ante una decisión difícil, ¿en qué te apoyas?",
+      "en": "Facing a hard decision, what do you rely on?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "En datos y pruebas",
+        "en": "Data and evidence"
+       },
+       "pesos": {
+        "I": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "En cómo afecta a las personas",
+        "en": "How it affects people"
+       },
+       "pesos": {
+        "S": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "En las reglas y la experiencia",
+        "en": "Rules and experience"
+       },
+       "pesos": {
+        "C": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "En mi intuición y creatividad",
+        "en": "My intuition and creativity"
+       },
+       "pesos": {
+        "A": 2
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4p5",
+     "texto": {
+      "es": "¿Cuál de estas frases va más contigo?",
+      "en": "Which sentence sounds most like you?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "«Manos a la obra»",
+        "en": "\"Let's get to work\""
+       },
+       "pesos": {
+        "R": 2
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "«Yo organizo»",
+        "en": "\"I'll organise it\""
+       },
+       "pesos": {
+        "C": 1,
+        "E": 2
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "«¿Y si probamos algo distinto?»",
+        "en": "\"What if we try something different?\""
+       },
+       "pesos": {
+        "A": 2
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "«¿En qué te ayudo?»",
+        "en": "\"How can I help?\""
+       },
+       "pesos": {
+        "S": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sesion": 5,
+   "titulo": {
+    "es": "Tu realidad para estudiar",
+    "en": "Your study situation"
+   },
+   "saludo": {
+    "es": "Última sesión: hablemos de lo que hace posible estudiar. Sirve para ordenar las opciones, no para descartarte.",
+    "en": "Last session: let's talk about what makes studying possible. It helps order your options, not rule you out."
+   },
+   "preguntas": [
+    {
+     "id": "s5p1",
+     "texto": {
+      "es": "¿Cuánto podría pagar tu familia por semestre de colegiatura?",
+      "en": "How much could your family pay in tuition per semester?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Solo una institución pública",
+        "en": "Only a public institution"
+       },
+       "presupuesto": 0
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Hasta USD 600",
+        "en": "Up to USD 600"
+       },
+       "presupuesto": 600
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Hasta USD 2000",
+        "en": "Up to USD 2000"
+       },
+       "presupuesto": 2000
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Todavía no lo sé",
+        "en": "I don't know yet"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5p2",
+     "texto": {
+      "es": "¿Cómo podrías estudiar?",
+      "en": "How could you study?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Presencial, puedo viajar o mudarme",
+        "en": "In person, I can travel or move"
+       },
+       "modalidad": "presencial"
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Prefiero en línea, desde Catacocha",
+        "en": "Online from Catacocha"
+       },
+       "modalidad": "linea"
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Cualquiera de las dos",
+        "en": "Either one"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5p3",
+     "texto": {
+      "es": "¿Con quién conversarías sobre tu elección?",
+      "en": "Who would you talk to about your choice?"
+     },
+     "opciones": [
+      {
+       "id": "a",
+       "texto": {
+        "es": "Con mi familia",
+        "en": "My family"
+       }
+      },
+      {
+       "id": "b",
+       "texto": {
+        "es": "Con el DECE de mi colegio",
+        "en": "My school's counselling team"
+       }
+      },
+      {
+       "id": "c",
+       "texto": {
+        "es": "Con alguien que ya estudia o trabaja en eso",
+        "en": "Someone already studying or working in it"
+       }
+      },
+      {
+       "id": "d",
+       "texto": {
+        "es": "Todavía no lo sé",
+        "en": "I don't know yet"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

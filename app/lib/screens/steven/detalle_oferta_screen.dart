@@ -103,7 +103,7 @@ class _DetalleOfertaScreenState extends State<DetalleOfertaScreen> with Recargar
                 padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
                 child: EncabezadoPantalla(
                   titulo: context.t.detalleTitulo,
-                  subtitulo: context.t.detalleSubtitulo,
+                  subtitulo: widget.api?.demo == false ? context.t.appDesdeCatacocha : context.t.detalleSubtitulo,
                   accion: MenuModoDemo(api: _api, alCambiar: _cargar),
                 ),
               ),

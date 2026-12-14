@@ -788,16 +788,500 @@
   "carrerasFavoritas": "{count, plural, =0{Aún no marcas carreras favoritas} =1{1 carrera favorita} other{{count} carreras favoritas}}",
   "@carrerasFavoritas": {
     "description": "Mis carreras: cuántas carreras marcó el estudiante como favoritas. Plural: 0, 1 y varias.",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "marcarFavorita": "Marcar {carrera} como favorita",
   "@marcarFavorita": {
     "description": "Tooltip del botón que marca una carrera como favorita.",
-    "placeholders": {"carrera": {"type": "String"}}
+    "placeholders": {
+      "carrera": {
+        "type": "String"
+      }
+    }
   },
   "quitarFavorita": "Quitar {carrera} de favoritas",
   "@quitarFavorita": {
     "description": "Tooltip del botón que quita una carrera de favoritas.",
-    "placeholders": {"carrera": {"type": "String"}}
+    "placeholders": {
+      "carrera": {
+        "type": "String"
+      }
+    }
+  },
+  "appEmpezar": "¡Empezar mi senda!",
+  "@appEmpezar": {
+    "description": "Botón principal de la bienvenida."
+  },
+  "appYaTengoCuenta": "Ya tengo una cuenta",
+  "@appYaTengoCuenta": {
+    "description": "Botón para entrar con una cuenta creada en este teléfono."
+  },
+  "appTocaBrote": "Toca a Brote para saludar",
+  "@appTocaBrote": {
+    "description": "Pista bajo el lema."
+  },
+  "appSaludoBrote": "¡Hola! Qué bueno verte.",
+  "@appSaludoBrote": {
+    "description": "Respuesta de Brote al tocarlo."
+  },
+  "appCerrar": "Cerrar",
+  "@appCerrar": {
+    "description": "Tooltip del botón X."
+  },
+  "appComoTeLlamas": "¡Hola! ¿Cómo te llamas?",
+  "@appComoTeLlamas": {
+    "description": "Globo de Brote en el registro."
+  },
+  "appMuchoGusto": "¡Mucho gusto, {nombre}!",
+  "@appMuchoGusto": {
+    "description": "Globo de Brote al escribir el nombre.",
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "appCampoNombre": "¿Cómo te llamo?",
+  "@appCampoNombre": {
+    "description": "Campo de nombre."
+  },
+  "appCampoCorreo": "Correo electrónico",
+  "@appCampoCorreo": {
+    "description": "Campo de correo."
+  },
+  "appCampoContrasena": "Contraseña (mín. 8 caracteres)",
+  "@appCampoContrasena": {
+    "description": "Campo de contraseña."
+  },
+  "appMostrarContrasena": "Mostrar u ocultar la contraseña",
+  "@appMostrarContrasena": {
+    "description": "Tooltip del ojo."
+  },
+  "appMayorTitulo": "Tengo 18 años o más",
+  "@appMayorTitulo": {
+    "description": "Casilla de mayoría de edad."
+  },
+  "appMayorDetalle": "Si eres menor, tu representante debe autorizar.",
+  "@appMayorDetalle": {
+    "description": "Detalle de la casilla de edad."
+  },
+  "appRepresentanteTitulo": "Mi representante autoriza",
+  "@appRepresentanteTitulo": {
+    "description": "Casilla de consentimiento del representante."
+  },
+  "appRepresentanteDetalle": "Para marcar en persona: soy su padre, madre o representante y autorizo el uso de Senda.",
+  "@appRepresentanteDetalle": {
+    "description": "Detalle del consentimiento."
+  },
+  "appDatosTitulo": "Acepto el uso de mis datos",
+  "@appDatosTitulo": {
+    "description": "Casilla de tratamiento de datos."
+  },
+  "appDatosDetalle": "Mis respuestas arman mi perfil. El DECE solo las ve si doy permiso.",
+  "@appDatosDetalle": {
+    "description": "Detalle del tratamiento de datos."
+  },
+  "appPrivacidad": "Tus respuestas se guardan solo en este teléfono. Puedes borrar tus datos cuando quieras.",
+  "@appPrivacidad": {
+    "description": "Aviso de privacidad."
+  },
+  "appCrearCuenta": "Crear cuenta",
+  "@appCrearCuenta": {
+    "description": "Botón del registro."
+  },
+  "appCorreoInvalido": "Escribe un correo válido",
+  "@appCorreoInvalido": {
+    "description": "Error del campo de correo."
+  },
+  "appContrasenaCorta": "Mínimo 8 caracteres",
+  "@appContrasenaCorta": {
+    "description": "Error del campo de contraseña."
+  },
+  "appEntrarTitulo": "¡Qué bueno que volviste!",
+  "@appEntrarTitulo": {
+    "description": "Título de la pantalla de ingreso."
+  },
+  "appEntrar": "Entrar",
+  "@appEntrar": {
+    "description": "Botón de ingreso."
+  },
+  "appEntrarError": "El correo o la contraseña no coinciden.",
+  "@appEntrarError": {
+    "description": "Error de ingreso."
+  },
+  "appSinCuenta": "En este teléfono todavía no hay una cuenta.",
+  "@appSinCuenta": {
+    "description": "Aviso al intentar entrar sin cuenta."
+  },
+  "appTabSenda": "Senda",
+  "@appTabSenda": {
+    "description": "Pestaña de inicio."
+  },
+  "appTabBrote": "Brote",
+  "@appTabBrote": {
+    "description": "Pestaña del tutor."
+  },
+  "appTabPerfil": "Perfil",
+  "@appTabPerfil": {
+    "description": "Pestaña del perfil RIASEC."
+  },
+  "appTabCarreras": "Carreras",
+  "@appTabCarreras": {
+    "description": "Pestaña de carreras."
+  },
+  "appRacha": "{n, plural, =1{Racha de 1 día} other{Racha de {n} días}}",
+  "@appRacha": {
+    "description": "Etiqueta accesible de la racha.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "appPuntos": "{n} puntos",
+  "@appPuntos": {
+    "description": "Etiqueta accesible de los puntos.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "appApoyo": "Apoyo y ayuda",
+  "@appApoyo": {
+    "description": "Tooltip del corazón."
+  },
+  "appHola": "¡Hola, {nombre}!",
+  "@appHola": {
+    "description": "Saludo del inicio.",
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "appHoyToca": "Hoy toca: {tema}. ¿Vamos?",
+  "@appHoyToca": {
+    "description": "Sesión pendiente en el inicio.",
+    "placeholders": {
+      "tema": {
+        "type": "String"
+      }
+    }
+  },
+  "appSendaCompleta": "Completaste las cinco sesiones. Mira tu perfil y tus carreras.",
+  "@appSendaCompleta": {
+    "description": "Inicio con todo terminado."
+  },
+  "appBroteCrece": "Brote crece con cada sesión · {n} de {total}",
+  "@appBroteCrece": {
+    "description": "Progreso bajo las hojas.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "appRetoRapido": "RETO RÁPIDO",
+  "@appRetoRapido": {
+    "description": "Rótulo de la tarjeta de reto."
+  },
+  "appXp": "+{n} XP",
+  "@appXp": {
+    "description": "Puntos que da un reto.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "appRetosListos": "Respondiste todos los mini retos. ¡Bien hecho!",
+  "@appRetosListos": {
+    "description": "Tarjeta sin retos pendientes."
+  },
+  "appTuSenda": "Tu senda",
+  "@appTuSenda": {
+    "description": "Título del camino de sesiones."
+  },
+  "appNDeTotal": "{n} de {total}",
+  "@appNDeTotal": {
+    "description": "Contador.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "appSesionBloqueada": "Termina la sesión anterior para abrir esta.",
+  "@appSesionBloqueada": {
+    "description": "Aviso al tocar una sesión bloqueada."
+  },
+  "appEstadoTerminada": "Terminada",
+  "@appEstadoTerminada": {
+    "description": "Estado accesible de una sesión."
+  },
+  "appEstadoActual": "En curso",
+  "@appEstadoActual": {
+    "description": "Estado accesible de una sesión."
+  },
+  "appEstadoPendiente": "Pendiente",
+  "@appEstadoPendiente": {
+    "description": "Estado accesible de una sesión."
+  },
+  "appModoGuiado": "Modo guiado sin IA · elige una opción",
+  "@appModoGuiado": {
+    "description": "Aviso amarillo de la sesión."
+  },
+  "appIntroGuiado": "{saludo} Elige la opción que más se parezca a ti.",
+  "@appIntroGuiado": {
+    "description": "Primer mensaje de la sesión.",
+    "placeholders": {
+      "saludo": {
+        "type": "String"
+      }
+    }
+  },
+  "appContarAlgo": "Quiero contarle algo a Brote",
+  "@appContarAlgo": {
+    "description": "Enlace que abre el campo de texto."
+  },
+  "appAnotado": "Gracias por contármelo, lo anoté. Para armar tu perfil, elige la opción que más se parezca a ti.",
+  "@appAnotado": {
+    "description": "Respuesta de Brote a un texto libre."
+  },
+  "appMensajeApoyo": "Gracias por confiar en mí. Lo que sientes importa y no tienes que cargarlo a solas. Habla hoy con el DECE de tu colegio o con un adulto de confianza. Si estás en peligro, llama al 911.",
+  "@appMensajeApoyo": {
+    "description": "Derivación ante una frase de riesgo."
+  },
+  "appSesionTerminada": "¡Sesión terminada! Tu perfil ya se actualizó.",
+  "@appSesionTerminada": {
+    "description": "Cierre de una sesión."
+  },
+  "appVerPerfil": "Ver mi perfil",
+  "@appVerPerfil": {
+    "description": "Botón al terminar una sesión."
+  },
+  "appVolverSenda": "Volver a mi senda",
+  "@appVolverSenda": {
+    "description": "Botón al terminar una sesión."
+  },
+  "appRepetirSesion": "Cambiar mis respuestas",
+  "@appRepetirSesion": {
+    "description": "Botón para repetir una sesión."
+  },
+  "appTambienTienes": "También tienes mucho de {a} y {b}. Se completa con cada sesión.",
+  "@appTambienTienes": {
+    "description": "Subtítulo del perfil.",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "appTop": "Top",
+  "@appTop": {
+    "description": "Etiqueta de los tres tipos más altos."
+  },
+  "appPerfilVacioTitulo": "Tu radar está por crecer",
+  "@appPerfilVacioTitulo": {
+    "description": "Perfil sin respuestas."
+  },
+  "appPerfilVacioDetalle": "Responde tu primera sesión con Brote y aquí verás tu perfil.",
+  "@appPerfilVacioDetalle": {
+    "description": "Perfil sin respuestas."
+  },
+  "appEmpezarSesion": "Ir a mi sesión",
+  "@appEmpezarSesion": {
+    "description": "Botón de los estados vacíos."
+  },
+  "appCarrerasTitulo": "Carreras que van contigo",
+  "@appCarrerasTitulo": {
+    "description": "Título de la pestaña de carreras."
+  },
+  "appCarrerasVacioTitulo": "Todavía no hay recomendaciones",
+  "@appCarrerasVacioTitulo": {
+    "description": "Carreras sin sesiones terminadas."
+  },
+  "appCarrerasVacioDetalle": "Termina tu primera sesión y Brote te propondrá tres carreras.",
+  "@appCarrerasVacioDetalle": {
+    "description": "Carreras sin sesiones terminadas."
+  },
+  "appPuestoSemestres": "#{puesto} · {semestres}",
+  "@appPuestoSemestres": {
+    "description": "Puesto y duración de una carrera.",
+    "placeholders": {
+      "puesto": {
+        "type": "int"
+      },
+      "semestres": {
+        "type": "String"
+      }
+    }
+  },
+  "appDuracionConsultar": "duración por consultar",
+  "@appDuracionConsultar": {
+    "description": "Carrera sin duración publicada."
+  },
+  "appPorQue": "Tu lado {a} y {b} encaja con esta carrera.",
+  "@appPorQue": {
+    "description": "Explicación de una recomendación.",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "appElegiste": "En la sesión {n} elegiste «{opcion}».",
+  "@appElegiste": {
+    "description": "Respuesta que sustenta la recomendación.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "opcion": {
+        "type": "String"
+      }
+    }
+  },
+  "appFueraDeAlcance": "Ojo: ninguna opción registrada encaja con tu presupuesto o modalidad.",
+  "@appFueraDeAlcance": {
+    "description": "Aviso de presupuesto."
+  },
+  "appVerDondeEstudiar": "¿Dónde estudiar?",
+  "@appVerDondeEstudiar": {
+    "description": "Botón hacia las ofertas."
+  },
+  "appAvisoOrientacion": "Senda orienta, no decide. Los perfiles de las carreras son provisionales.",
+  "@appAvisoOrientacion": {
+    "description": "Nota al pie de carreras."
+  },
+  "appMisCarreras": "Mis carreras",
+  "@appMisCarreras": {
+    "description": "Botón atrás de la ficha."
+  },
+  "appFichaPuesto": "FICHA DE CARRERA · #{puesto}",
+  "@appFichaPuesto": {
+    "description": "Rótulo de la ficha.",
+    "placeholders": {
+      "puesto": {
+        "type": "int"
+      }
+    }
+  },
+  "appMiCuenta": "Mi cuenta y privacidad",
+  "@appMiCuenta": {
+    "description": "Título de la cuenta."
+  },
+  "appCodigo": "Tu código: {codigo}",
+  "@appCodigo": {
+    "description": "Código anónimo.",
+    "placeholders": {
+      "codigo": {
+        "type": "String"
+      }
+    }
+  },
+  "appIdioma": "Idioma",
+  "@appIdioma": {
+    "description": "Fila de idioma."
+  },
+  "appCopiarResumen": "Copiar mi resumen para el DECE",
+  "@appCopiarResumen": {
+    "description": "Botón de copiar."
+  },
+  "appResumenCopiado": "Resumen copiado. Pégalo donde quieras compartirlo.",
+  "@appResumenCopiado": {
+    "description": "Confirmación de copiado."
+  },
+  "appResumenTitulo": "Resumen de Senda · {codigo}",
+  "@appResumenTitulo": {
+    "description": "Encabezado del resumen.",
+    "placeholders": {
+      "codigo": {
+        "type": "String"
+      }
+    }
+  },
+  "appResumenSesiones": "Sesiones terminadas: {n} de 5",
+  "@appResumenSesiones": {
+    "description": "Línea del resumen.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "appCerrarSesion": "Cerrar sesión",
+  "@appCerrarSesion": {
+    "description": "Botón de salir."
+  },
+  "appBorrarDatos": "Borrar mis datos",
+  "@appBorrarDatos": {
+    "description": "Botón de borrar."
+  },
+  "appBorrarPregunta": "¿Borrar tu cuenta y todas tus respuestas de este teléfono? No se puede deshacer.",
+  "@appBorrarPregunta": {
+    "description": "Confirmación de borrado."
+  },
+  "appCancelar": "Cancelar",
+  "@appCancelar": {
+    "description": "Botón cancelar."
+  },
+  "appBorrar": "Borrar",
+  "@appBorrar": {
+    "description": "Botón de confirmar borrado."
+  },
+  "appApoyoTitulo": "¿Necesitas hablar con alguien?",
+  "@appApoyoTitulo": {
+    "description": "Título de la hoja de apoyo."
+  },
+  "appApoyoDece": "Acércate al DECE de tu colegio: su trabajo es escucharte y orientarte, con confidencialidad.",
+  "@appApoyoDece": {
+    "description": "Texto de apoyo."
+  },
+  "appApoyoEmergencia": "Si estás en peligro o piensas en hacerte daño, llama al 911 ahora.",
+  "@appApoyoEmergencia": {
+    "description": "Texto de emergencia."
+  },
+  "appApoyoLimite": "Senda no es un servicio de salud y no detecta todas las situaciones.",
+  "@appApoyoLimite": {
+    "description": "Límite de la app."
+  },
+  "appEntendido": "Entendido",
+  "@appEntendido": {
+    "description": "Cerrar la hoja de apoyo."
+  },
+  "appPorQueUno": "Tu lado {a} encaja con esta carrera.",
+  "appPorQueCerca": "Por ahora es de las más cercanas a tus respuestas.",
+  "@appPorQueUno": {
+    "description": "Explicación cuando solo coincide un tipo.",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "@appPorQueCerca": {
+    "description": "Explicación cuando no coincide ningún tipo fuerte."
+  },
+  "appDesdeCatacocha": "Desde Catacocha",
+  "@appDesdeCatacocha": {
+    "description": "Subtítulo de las ofertas en la app real."
   }
 }
