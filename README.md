@@ -144,11 +144,11 @@ disponible, no por el tipo de dispositivo.
 
 | Elemento | Claro (texto / fondo) | Razón | Oscuro (texto / fondo) | Razón |
 |---|---|---|---|---|
-| Texto principal sobre fondo | #1F4A33 / #FBF8EF | 9.48:1 | #E1E4D9 / #11140F | 14.42:1 |
-| Texto secundario sobre fondo | #4F6B59 / #FBF8EF | 5.52:1 | #C3C8BB / #11140F | 10.88:1 |
+| Texto principal sobre fondo | #1F4A33 / #F7FBF1 | 9.60:1 | #E1E4D9 / #11140F | 14.42:1 |
+| Texto secundario sobre fondo | #4F6B59 / #F7FBF1 | 5.59:1 | #C3C8BB / #11140F | 10.88:1 |
 | Texto principal sobre tarjeta | #1F4A33 / #FFFFFF | 10.07:1 | #E1E4D9 / #191D16 | 13.27:1 |
 | Texto secundario sobre tarjeta | #4F6B59 / #FFFFFF | 5.87:1 | #C3C8BB / #191D16 | 10.01:1 |
-| Títulos verdes sobre fondo | #3F7A24 / #FBF8EF | 4.92:1 | #A9D291 / #11140F | 10.89:1 |
+| Títulos verdes sobre fondo | #3F7A24 / #F7FBF1 | 4.98:1 | #A9D291 / #11140F | 10.89:1 |
 | Texto de botón (onPrimary/primary) | #FFFFFF / #3F7A24 | 5.22:1 | #173807 / #A9D291 | 7.67:1 |
 | Cifras (onSecondaryContainer) | #2F5D43 / #EEF5E4 | 6.80:1 | #D8E7CB / #3E4A36 | 7.25:1 |
 | Aviso de error (onErrorContainer) | #93000A / #FFDAD6 | 7.24:1 | #FFDAD6 / #93000A | 7.24:1 |
